@@ -3,7 +3,6 @@
 
   const STORAGE_KEY = "hubcollective-community-posts-v1";
   const ONBOARDING_KEY = "hubcollective-onboarding:v1";
-  const CITY_STORAGE_KEY = "hubcollective-city:v1";
   const CATEGORY_VISITS_KEY = "hubcollective-category-visits:v1";
   const CATEGORY_MIN_POSTS = 5;
   const CATEGORY_DEFINITIONS = [
@@ -45,11 +44,6 @@
   let activeCategory = CATEGORY_IDS.has(initialParams.get("category")) ? initialParams.get("category") : "";
   let activeCity = initialParams.get("city") || "";
   let categoryBucketCache = null;
-  try {
-    if (!activeCity) activeCity = localStorage.getItem(CITY_STORAGE_KEY) || "";
-  } catch (error) {
-    console.error("Could not load the saved city preference.", error);
-  }
   let searchText = "";
   let siteSearchIndexPromise = null;
   let siteSearchRequestId = 0;
@@ -811,12 +805,6 @@
 
   function selectFeedCity(city) {
     activeCity = availableCities().find((availableCity) => availableCity.toLowerCase() === String(city || "").toLowerCase()) || "";
-    try {
-      if (activeCity) localStorage.setItem(CITY_STORAGE_KEY, activeCity);
-      else localStorage.removeItem(CITY_STORAGE_KEY);
-    } catch (error) {
-      console.error("Could not save the selected city.", error);
-    }
     if (activeCategory) {
       const url = categoryUrl(activeCategory, activeCity);
       history.pushState({ category: activeCategory, city: activeCity }, "", url);
@@ -1289,9 +1277,6 @@
       const matchedCity = availableCities().find((city) => city.toLowerCase() === requestedCity.toLowerCase());
       if (matchedCity) {
         activeCity = matchedCity;
-        try { localStorage.setItem(CITY_STORAGE_KEY, activeCity); } catch (error) {
-          console.error("Could not save the selected city.", error);
-        }
       } else if (activeCategory) {
         activeCity = "";
       }
@@ -1563,11 +1548,6 @@
     if (composerContextCategory) {
       activeCategory = categoryForFeed(post);
       activeCity = post.city || activeCity;
-      if (activeCity) {
-        try { localStorage.setItem(CITY_STORAGE_KEY, activeCity); } catch (error) {
-          console.error("Could not save the selected city.", error);
-        }
-      }
       history.pushState({ category: activeCategory, city: activeCity }, "", categoryUrl(activeCategory, activeCity));
     }
     updateHubBanner();
