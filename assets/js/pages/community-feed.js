@@ -3,6 +3,22 @@
 
   const STORAGE_KEY = "hubcollective-community-posts-v1";
   const ONBOARDING_KEY = "hubcollective-onboarding:v1";
+  const CITY_STORAGE_KEY = "hubcollective-city:v1";
+  const CATEGORY_VISITS_KEY = "hubcollective-category-visits:v1";
+  const CATEGORY_MIN_POSTS = 5;
+  const CATEGORY_DEFINITIONS = [
+    { id: "deals", name: "Deals", icon: "fa-tags", description: "Local offers and finds" },
+    { id: "events", name: "Events", icon: "fa-calendar-days", description: "What's happening nearby" },
+    { id: "food", name: "Food", icon: "fa-utensils", description: "Places to eat and share" },
+    { id: "movies", name: "Movies", icon: "fa-film", description: "Films, shows and watch lists" },
+    { id: "education", name: "Education", icon: "fa-graduation-cap", description: "Learning and school resources" },
+    { id: "stocks", name: "Stocks", icon: "fa-chart-line", description: "Markets, portfolios and analysis" },
+    { id: "travel", name: "Travel", icon: "fa-plane", description: "Guides, trips and travel tips" },
+    { id: "notices", name: "Notices", icon: "fa-bullhorn", description: "Important neighborhood updates" },
+    { id: "more", name: "More", icon: "fa-compass", description: "More community topics" },
+  ];
+  const CITY_NAMES = ["Mississauga", "North York", "Noida", "Bangalore", "Delhi", "Pune"];
+  const CATEGORY_IDS = new Set(CATEGORY_DEFINITIONS.map((category) => category.id));
   const seedEl = document.getElementById("civicSeedData");
   const feedPageTitle = document.title;
   const replyCountRequests = new Set();
@@ -24,10 +40,20 @@
   }));
   let activeHub = "all";
   let activeType = "all";
-  let activeSort = "engagement";
+  let activeSort = "newest";
+  const initialParams = new URLSearchParams(location.search);
+  let activeCategory = CATEGORY_IDS.has(initialParams.get("category")) ? initialParams.get("category") : "";
+  let activeCity = initialParams.get("city") || "";
+  let categoryBucketCache = null;
+  try {
+    if (!activeCity) activeCity = localStorage.getItem(CITY_STORAGE_KEY) || "";
+  } catch (error) {
+    console.error("Could not load the saved city preference.", error);
+  }
   let searchText = "";
   let siteSearchIndexPromise = null;
   let siteSearchRequestId = 0;
+  let composerContextCategory = "";
   let savedOnly = new URLSearchParams(location.search).get("saved") === "1";
   let selectedPostType = "broadcast";
   let publishedPostId = null;
@@ -45,6 +71,15 @@
     posts = posts
       .map((post) => normalizeSeedPost(post))
       .filter(isPostWithinVisibilityWindow);
+    if (activeCity) {
+      activeCity = availableCities().find((city) => city.toLowerCase() === activeCity.toLowerCase()) || "";
+    }
+    categoryBucketCache = null;
+  }
+
+  function isRecent(value) {
+    const age = Date.now() - new Date(value).getTime();
+    return age >= 0 && age <= 7 * 86400000;
   }
 
   const BROADCAST_VISIBILITY_MS = 5 * 24 * 60 * 60 * 1000;
@@ -87,6 +122,8 @@
       summary: readableText(post.summary).replace(/\s+/g, " ").trim(),
       details: readableText(post.details),
       hub: decodeText(post.hub),
+      category: resolvePrimaryCategory(post),
+      city: resolvePostCity(post),
       pageKey,
       pageUrl: decodeText(post.pageUrl || seedPost?.pageUrl || ""),
       communityKey,
@@ -236,6 +273,7 @@
           if (!migration.ok) throw new Error(`Community archive sync failed (${migration.status}).`);
         }
       }
+      categoryBucketCache = null;
       persist();
       render();
       openLinkedPost();
@@ -327,8 +365,136 @@
     return timestamps.length ? Math.max(...timestamps) : 0;
   }
 
+  function resolvePrimaryCategory(post) {
+    const explicit = String(post.category || post.primaryCategory || post.primary_category || "")
+      .toLowerCase().replace(/[^a-z]/g, "");
+    const aliases = {
+      deal: "deals", deals: "deals", offers: "deals", events: "events", event: "events",
+      food: "food", movies: "movies", movie: "movies", education: "education",
+      stocks: "stocks", stock: "stocks", travel: "travel", notice: "notices",
+      notices: "notices", more: "more",
+    };
+    if (aliases[explicit]) return aliases[explicit];
+
+    const topic = [post.tags, post.category_tags, post.title, post.summary, post.hub]
+      .flat()
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    if (/\b(deal|deals|sale|discount|offer|offers|coupon|black friday)\b/.test(topic)) return "deals";
+    if (/\b(stock|stocks|stock market|investor|investors|portfolio|portfolios|shares|equity)\b/.test(topic)) return "stocks";
+    if (/\b(event|events|festival|parade|concert|fair|market|happening)\b/.test(topic)) return "events";
+    if (/\b(food|eat|eats|restaurant|restaurants|recipe|cafe|cafes|grocery|groceries)\b/.test(topic)) return "food";
+    if (/\b(movie|movies|film|films|cinema|watching|shows|streaming)\b/.test(topic)) return "movies";
+    if (/\b(education|school|schools|learning|course|courses|student|students|kids|cadet|exam|exams)\b/.test(topic)) return "education";
+    if (/\b(travel|trip|trips|visa|passport|tourism|itinerary|flight|flights)\b/.test(topic)) return "travel";
+    if (post.type === "notification" || /\b(notice|notices|alert|alerts|advisory|advisories|reminder|reminders|closure|closures|sweeping)\b/.test(topic)) return "notices";
+    return "more";
+  }
+
+  function resolvePostCity(post) {
+    const explicit = String(post.city || post.cityTag || post.city_tag || "").trim();
+    const explicitCity = CITY_NAMES.find((city) => city.toLowerCase() === explicit.toLowerCase());
+    if (explicitCity) return explicitCity;
+    if (explicit) return explicit;
+    const topic = [post.tags, post.title, post.summary, post.hub, post.pickupArea]
+      .flat().filter(Boolean).join(" ").toLowerCase();
+    return CITY_NAMES.find((city) => new RegExp(`\\b${city.toLowerCase()}\\b`).test(topic)) || "";
+  }
+
+  function availableCities() {
+    const known = new Map(CITY_NAMES.map((city) => [city.toLowerCase(), city]));
+    posts.forEach((post) => {
+      const city = String(post.city || "").trim();
+      if (city && !known.has(city.toLowerCase())) known.set(city.toLowerCase(), city);
+    });
+    const preferred = CITY_NAMES.filter((city) => known.has(city.toLowerCase()));
+    const additional = Array.from(known.values())
+      .filter((city) => !CITY_NAMES.some((knownCity) => knownCity.toLowerCase() === city.toLowerCase()))
+      .sort((a, b) => a.localeCompare(b));
+    return [...preferred, ...additional];
+  }
+
+  function syncCitySelect(select, selectedCity) {
+    if (!select) return;
+    const options = ['<option value="">All cities</option>', ...availableCities().map((city) =>
+      `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`
+    )];
+    select.innerHTML = options.join("");
+    const normalized = availableCities().find((city) => city.toLowerCase() === String(selectedCity || "").toLowerCase()) || "";
+    select.value = normalized;
+  }
+
+  function categoryForFeed(post) {
+    const smallCategories = categoryBucketCache || categoryActivity().smallCategories;
+    return smallCategories.has(post.category) ? "more" : post.category;
+  }
+
+  function categoryActivity() {
+    const counts = new Map(CATEGORY_DEFINITIONS.filter((item) => item.id !== "more").map((item) => [item.id, 0]));
+    posts.forEach((post) => counts.set(post.category, (counts.get(post.category) || 0) + 1));
+    const smallCategories = new Set(Array.from(counts)
+      .filter(([category, count]) => category !== "stocks" && count > 0 && count < CATEGORY_MIN_POSTS)
+      .map(([category]) => category));
+    let visible = CATEGORY_DEFINITIONS.filter((item) => item.id !== "more" && !smallCategories.has(item.id));
+    let moreCount = Array.from(smallCategories).reduce((total, category) => total + (counts.get(category) || 0), counts.get("more") || 0);
+    if (moreCount && visible.length >= 8) {
+      const leastActive = [...visible]
+        .filter((category) => category.id !== "stocks")
+        .sort((a, b) => counts.get(a.id) - counts.get(b.id))[0];
+      smallCategories.add(leastActive.id);
+      moreCount += counts.get(leastActive.id) || 0;
+      visible = visible.filter((category) => category.id !== leastActive.id);
+    }
+    categoryBucketCache = smallCategories;
+    const feedCategory = (post) => smallCategories.has(post.category) ? "more" : post.category;
+    if (moreCount) visible.push(CATEGORY_DEFINITIONS.find((item) => item.id === "more"));
+    return {
+      counts,
+      smallCategories,
+      categories: visible.map((category) => ({
+        ...category,
+        count: category.id === "more" ? moreCount : counts.get(category.id) || 0,
+        posts: posts.filter((post) => feedCategory(post) === category.id),
+      })).sort((a, b) => {
+        if (a.id === "more") return 1;
+        if (b.id === "more") return -1;
+        const activityA = a.posts.filter((post) => isRecent(post.createdAt)).length;
+        const activityB = b.posts.filter((post) => isRecent(post.createdAt)).length;
+        return activityB - activityA || b.count - a.count || a.name.localeCompare(b.name);
+      }),
+    };
+  }
+
+  function categoryNewCount(categoryId, categoryPosts) {
+    let visitedAt = 0;
+    try {
+      const visits = JSON.parse(localStorage.getItem(CATEGORY_VISITS_KEY) || "{}");
+      visitedAt = Number(visits[categoryId]) || 0;
+    } catch (error) {
+      console.error("Could not read category visit history.", error);
+    }
+    const since = visitedAt || Date.now() - 7 * 86400000;
+    return categoryPosts.filter((post) => new Date(post.createdAt).getTime() > since).length;
+  }
+
+  function markCategoryVisited(categoryId) {
+    try {
+      const visits = JSON.parse(localStorage.getItem(CATEGORY_VISITS_KEY) || "{}");
+      visits[categoryId] = Date.now();
+      localStorage.setItem(CATEGORY_VISITS_KEY, JSON.stringify(visits));
+    } catch (error) {
+      console.error("Could not save category visit history.", error);
+    }
+  }
+
   function filteredPosts() {
-    let list = posts.filter((post) => (activeHub === "all" || post.hubId === activeHub) && (!savedOnly || post.saved));
+    let list = posts.filter((post) =>
+      (activeHub === "all" || post.hubId === activeHub) &&
+      (!savedOnly || post.saved) &&
+      (!activeCategory || categoryForFeed(post) === activeCategory) &&
+      (!activeCategory || !activeCity || post.city === activeCity),
+    );
     if (activeType !== "all") list = list.filter((post) => post.type === activeType);
     const query = searchText.toLowerCase();
     if (query) {
@@ -548,13 +714,126 @@
     </article>`;
   }
 
+  function categoryLabel(categoryId) {
+    return CATEGORY_DEFINITIONS.find((category) => category.id === categoryId)?.name || "More";
+  }
+
+  function categoryUrl(categoryId, city) {
+    const url = new URL(window.location.href);
+    url.pathname = document.body.dataset.baseurl ? `${document.body.dataset.baseurl}/` : "/";
+    url.search = "";
+    url.hash = "";
+    if (categoryId) url.searchParams.set("category", categoryId);
+    if (city) url.searchParams.set("city", city);
+    return url;
+  }
+
+  function renderCategoryNavigation() {
+    const activity = categoryActivity();
+    const tiles = document.getElementById("categoryTiles");
+    const home = document.getElementById("categoryHome");
+    const categoryView = document.getElementById("categoryView");
+    const citySelect = document.getElementById("homeCitySelect");
+    const categoryViewActive = Boolean(activeCategory);
+    home.hidden = categoryViewActive;
+    categoryView.hidden = !categoryViewActive;
+    document.getElementById("hubBanner").hidden = categoryViewActive;
+    document.getElementById("pinnedBroadcast").hidden = categoryViewActive || !posts.some((post) => post.type === "broadcast" && post.pinned);
+    document.getElementById("globalStreamHeading").hidden = categoryViewActive;
+    document.getElementById("feedBreadcrumbs").innerHTML = categoryViewActive
+      ? `<button type="button" data-home-feed>Home</button><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(categoryLabel(activeCategory))}</span>`
+      : "";
+
+    syncCitySelect(citySelect, activeCity);
+    document.title = categoryViewActive ? `${categoryLabel(activeCategory)} | HubCollective` : feedPageTitle;
+    tiles.innerHTML = activity.categories.map((category) => {
+      const latest = [...category.posts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
+      const freshCount = categoryNewCount(category.id, category.posts);
+      return `<article class="civic-category-tile-wrap">
+        <button type="button" class="civic-category-tile" data-open-category="${category.id}" aria-label="Open ${escapeHtml(category.name)} feed, ${category.count} posts">
+          <span class="civic-category-tile__top"><span class="civic-category-tile__icon"><i class="fa-solid ${category.icon}" aria-hidden="true"></i></span><span class="civic-category-tile__count">${category.count} ${category.count === 1 ? "post" : "posts"}</span></span>
+          <h3>${escapeHtml(category.name)}</h3><span class="civic-category-tile__latest">${escapeHtml(latest?.title || category.description)}</span>
+          <span class="civic-new-badge">${freshCount ? `${freshCount} new since your last visit` : "No new posts since your last visit"}</span>
+        </button>
+        <button type="button" class="civic-category-tile__add" data-add-category="${category.id}" aria-label="Create a post in ${escapeHtml(category.name)}">+</button>
+      </article>`;
+    }).join("");
+
+    if (!categoryViewActive) return;
+    const category = activity.categories.find((item) => item.id === activeCategory);
+    if (!category) {
+      activeCategory = "";
+      renderCategoryNavigation();
+      return;
+    }
+    document.getElementById("categoryFeedTitle").textContent = category.name;
+    const visiblePostCount = activeCity ? category.posts.filter((post) => post.city === activeCity).length : category.count;
+    document.getElementById("categoryFeedDescription").textContent =
+      `${category.description} · ${visiblePostCount} ${visiblePostCount === 1 ? "post" : "posts"}${activeCity ? ` in ${activeCity}` : " across all cities"}`;
+    syncCitySelect(document.getElementById("categoryCitySelect"), activeCity);
+    const trending = category.posts
+      .filter((post) => isRecent(post.createdAt))
+      .filter((post) => !activeCity || post.city === activeCity)
+      .sort((a, b) => score(b) - score(a) || new Date(b.createdAt) - new Date(a.createdAt))
+      .slice(0, 3);
+    document.getElementById("categoryTrending").innerHTML = `<span class="civic-trending__label">Trending this week</span>${trending.length
+      ? trending.map((post) => `<button type="button" data-open-post="${escapeHtml(post.id)}">${escapeHtml(post.title)}</button>`).join("")
+      : `<span class="civic-trending__empty">No trending posts for this city yet.</span>`}`;
+    const sortTop = document.querySelector('#sortSwitch [data-sort="engagement"]');
+    const sortNewest = document.querySelector('#sortSwitch [data-sort="newest"]');
+    if (sortTop) sortTop.textContent = "Top";
+    if (sortNewest) sortNewest.textContent = "Newest";
+  }
+
+  function openCategory(categoryId) {
+    if (!CATEGORY_IDS.has(categoryId)) return;
+    activeCategory = categoryId;
+    activeHub = "all";
+    activeType = "all";
+    activeSort = "newest";
+    savedOnly = false;
+    const url = categoryUrl(activeCategory, activeCity);
+    history.pushState({ category: activeCategory, city: activeCity }, "", url);
+    markCategoryVisited(activeCategory);
+    showFeedPage();
+    updateHubBanner();
+    render();
+  }
+
+  function openHomeFeed() {
+    activeCategory = "";
+    const url = categoryUrl("", "");
+    history.pushState({}, "", url);
+    showFeedPage();
+    updateHubBanner();
+    render();
+  }
+
+  function selectFeedCity(city) {
+    activeCity = availableCities().find((availableCity) => availableCity.toLowerCase() === String(city || "").toLowerCase()) || "";
+    try {
+      if (activeCity) localStorage.setItem(CITY_STORAGE_KEY, activeCity);
+      else localStorage.removeItem(CITY_STORAGE_KEY);
+    } catch (error) {
+      console.error("Could not save the selected city.", error);
+    }
+    if (activeCategory) {
+      const url = categoryUrl(activeCategory, activeCity);
+      history.pushState({ category: activeCategory, city: activeCity }, "", url);
+    }
+    render();
+  }
+
   function render() {
     renderHubs();
+    renderCategoryNavigation();
     document.querySelectorAll("#typeFilter [data-type]").forEach((button) => {
       const active = button.dataset.type === activeType;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
+    document.getElementById("typeFilter").hidden = Boolean(activeCategory);
+    document.querySelector('#sortSwitch [data-sort="discussed"]').hidden = Boolean(activeCategory);
     const list = filteredPosts();
     document.getElementById("resultCount").textContent = `${list.length} post${list.length === 1 ? "" : "s"}`;
     const grid = document.getElementById("feedGrid");
@@ -774,6 +1053,13 @@
     const replyCount = post.replyCount === null ? "…" : post.replyCount;
     page.dataset.postId = post.id;
     const facts = post.facts || {};
+    const detailCategory = categoryForFeed(post);
+    document.getElementById("postBreadcrumbs").innerHTML =
+      `<button type="button" data-home-feed>Home</button><span aria-hidden="true">/</span><button type="button" data-open-category="${detailCategory}">${escapeHtml(categoryLabel(detailCategory))}</button><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(post.title)}</span>`;
+    const related = posts
+      .filter((item) => item.id !== post.id && categoryForFeed(item) === detailCategory)
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+      .slice(0, 3);
     const extraImage = !post.pageUrl && post.image
       ? `<figure class="civic-post-image"><img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" referrerpolicy="no-referrer" data-fallback="true"></figure>`
       : "";
@@ -803,7 +1089,11 @@
           <button type="submit" class="civic-btn civic-btn--primary">Post Reply</button>
         </form>
       </section>
-      </article>`;
+      </article>
+      <section class="civic-related-posts" aria-labelledby="relatedPostsTitle">
+        <h2 id="relatedPostsTitle">Related posts in ${escapeHtml(categoryLabel(detailCategory))}</h2>
+        <div class="civic-feed-grid">${related.map(card).join("") || "<p>No related posts yet.</p>"}</div>
+      </section>`;
     syncReplyToggles(content.querySelector("#replyList"));
     bindImageFallbacks();
     void loadPostPageContent(post, page, content);
@@ -993,6 +1283,20 @@
     const post = posts.find((item) => item.id === postId) ||
       posts.find((item) => canonicalPostUrl(item)?.pathname === currentUrl.pathname);
     if (!post) {
+      const requestedCategory = currentUrl.searchParams.get("category") || "";
+      activeCategory = CATEGORY_IDS.has(requestedCategory) ? requestedCategory : "";
+      const requestedCity = currentUrl.searchParams.get("city") || "";
+      const matchedCity = availableCities().find((city) => city.toLowerCase() === requestedCity.toLowerCase());
+      if (matchedCity) {
+        activeCity = matchedCity;
+        try { localStorage.setItem(CITY_STORAGE_KEY, activeCity); } catch (error) {
+          console.error("Could not save the selected city.", error);
+        }
+      } else if (activeCategory) {
+        activeCity = "";
+      }
+      if (activeCategory) markCategoryVisited(activeCategory);
+      render();
       showFeedPage();
       return;
     }
@@ -1007,6 +1311,21 @@
   function setupActions() {
     window.addEventListener("popstate", openLinkedPost);
     document.addEventListener("click", (event) => {
+      const addCategory = event.target.closest("[data-add-category]");
+      if (addCategory) {
+        event.stopPropagation();
+        openComposer(addCategory.dataset.addCategory, activeCity);
+        return;
+      }
+      if (event.target.closest("[data-home-feed]")) {
+        openHomeFeed();
+        return;
+      }
+      const categoryTile = event.target.closest("[data-open-category]");
+      if (categoryTile) {
+        openCategory(categoryTile.dataset.openCategory);
+        return;
+      }
       const replyToggle = event.target.closest("[data-reply-toggle]");
       if (replyToggle) {
         const message = replyToggle.previousElementSibling;
@@ -1044,16 +1363,19 @@
         void postAction(post, "resolve", { resolved: post.resolved });
         render();
       }
-      if (event.target.closest("[data-share-post-open]")) openComposer();
+      if (event.target.closest("[data-share-post-open]")) openComposer(activeCategory, activeCity);
       if (event.target.closest("[data-composer-close]")) closeComposer();
     });
 
     document.addEventListener("change", (event) => {
       const hubSelect = event.target.closest("#mobileHubSelect");
-      if (!hubSelect) return;
-      activeHub = hubSelect.value;
-      updateHubBanner();
-      render();
+      if (hubSelect) {
+        activeHub = hubSelect.value;
+        updateHubBanner();
+        render();
+        return;
+      }
+      if (event.target.closest("#homeCitySelect, #categoryCitySelect")) selectFeedCity(event.target.value);
     });
 
     const feedSearch = document.getElementById("feedSearch");
@@ -1135,9 +1457,9 @@
 
   function updateHubBanner() {
     if (activeHub === "all") {
-      document.getElementById("hubLocation").textContent = "Global Civic Network · One community, worldwide";
-      document.getElementById("hubTitle").textContent = "All Community Hubs";
-      document.getElementById("hubPurpose").textContent = "A fast, edge-cached community broadsheet uniting regional neighborhoods with global knowledge and local exchange.";
+      document.getElementById("hubLocation").textContent = "A global civic community network";
+      document.getElementById("hubTitle").textContent = "One community, worldwide";
+      document.getElementById("hubPurpose").textContent = "Discover local deals, events, food, learning and neighborhood notices.";
       if (typeof window.applyFestivalGreeting === "function") {
         window.applyFestivalGreeting();
       }
@@ -1153,9 +1475,13 @@
     }
   }
 
-  function openComposer() {
+  function openComposer(requestedCategory = "", requestedCity = "") {
     const dialog = document.getElementById("shareComposer");
-    populateComposerHubs();
+    composerContextCategory = requestedCategory || "";
+    populateComposerHubs(requestedCity || activeCity);
+    if (requestedCategory) document.getElementById("composerCategory").value = requestedCategory;
+    else if (activeCategory) document.getElementById("composerCategory").value = activeCategory;
+    syncCitySelect(document.getElementById("composerCity"), requestedCity || activeCity);
     if (typeof dialog.showModal === "function") dialog.showModal();
   }
 
@@ -1163,10 +1489,14 @@
     document.getElementById("shareComposer").close();
   }
 
-  function populateComposerHubs() {
+  function populateComposerHubs(city) {
     const select = document.getElementById("composerHub");
     select.innerHTML = hubs.map((hub) => `<option value="${escapeHtml(hub.id)}">${escapeHtml(hub.name)}</option>`).join("");
     if (activeHub !== "all") select.value = activeHub;
+    else if (city) {
+      const cityHub = hubs.find((hub) => hub.name.toLowerCase().includes(city.toLowerCase()));
+      if (cityHub) select.value = cityHub.id;
+    }
   }
 
   function selectComposerType(type) {
@@ -1193,6 +1523,8 @@
     const post = normalizeSeedPost({
       id,
       type: selectedPostType,
+      category: data.get("category"),
+      city: data.get("city") || "",
       hub: hub?.name || "Community",
       hubId,
       title: data.get("headline").trim(),
@@ -1223,14 +1555,26 @@
       canResolve: selectedPostType === "ask",
     });
     posts.unshift(post);
+    categoryBucketCache = null;
     persist();
     activeHub = hubId;
     activeType = "all";
     searchText = "";
+    if (composerContextCategory) {
+      activeCategory = categoryForFeed(post);
+      activeCity = post.city || activeCity;
+      if (activeCity) {
+        try { localStorage.setItem(CITY_STORAGE_KEY, activeCity); } catch (error) {
+          console.error("Could not save the selected city.", error);
+        }
+      }
+      history.pushState({ category: activeCategory, city: activeCity }, "", categoryUrl(activeCategory, activeCity));
+    }
     updateHubBanner();
     closeComposer();
     form.reset();
     selectComposerType("broadcast");
+    composerContextCategory = "";
     render();
     publishedPostId = id;
     const confirmation = document.getElementById("publishConfirmation");
@@ -1255,7 +1599,7 @@
     clearPostPageTheme(page);
     page.hidden = true;
     document.getElementById("civicFeed").hidden = false;
-    document.title = feedPageTitle;
+    document.title = activeCategory ? `${categoryLabel(activeCategory)} | HubCollective` : feedPageTitle;
   }
 
   function restoreOnboardingPreferences() {

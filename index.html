@@ -8,30 +8,49 @@ saved_view: false
   <aside class="civic-mobile-hubs" id="mobileHubSwitcher" aria-label="Community hubs"></aside>
 
   <section class="civic-stream">
+    <nav class="civic-breadcrumbs" id="feedBreadcrumbs" aria-label="Breadcrumb"></nav>
     <header class="civic-hub-banner" id="hubBanner">
       <div class="civic-hub-banner__copy">
-        <p class="civic-hub-banner__location" id="hubLocation">Global Civic Network · One community, worldwide</p>
-        <h1 id="hubTitle">All Community Hubs</h1>
-        <p id="hubPurpose">A fast, edge-cached community broadsheet uniting regional neighborhoods with global knowledge and local exchange.</p>
-        <div class="civic-hero-actions">
-          <a class="civic-btn civic-btn--primary" href="{{ '/communities.html' | relative_url }}">Explore Living Wikis</a>
-          <a class="civic-btn civic-btn--secondary" href="{{ '/marketplace.html' | relative_url }}">Browse Verified Marketplace</a>
-          <a class="civic-hero-alert-link" href="{{ '/settings.html' | relative_url }}">Set up Weekly Digest</a>
-        </div>
+        <p class="civic-hub-banner__location" id="hubLocation">A global civic community network</p>
+        <h1 id="hubTitle">One community, worldwide</h1>
+        <p id="hubPurpose">Discover local deals, events, food, learning and neighborhood notices.</p>
       </div>
       <div class="civic-hub-banner__cover" id="hubCover" role="img" aria-label="Community neighborhood"></div>
     </header>
 
     <section class="civic-pinned" id="pinnedBroadcast" aria-label="Pinned broadcast" hidden></section>
 
-    <header class="civic-stream-heading">
+    <section class="civic-category-home" id="categoryHome" aria-labelledby="categoryHomeTitle">
+      <header class="civic-category-heading">
+        <div><p class="civic-eyebrow">One network · many neighborhoods</p><h2 id="categoryHomeTitle">Explore the community</h2>
+          <p>Find what matters across our global civic network.</p></div>
+        <label class="civic-city-preference"><span>Your city</span>
+          <select id="homeCitySelect" aria-label="Remember your city"><option value="">All cities</option></select>
+        </label>
+      </header>
+      <div class="civic-category-grid" id="categoryTiles" aria-live="polite"></div>
+    </section>
+
+    <section class="civic-category-view" id="categoryView" aria-labelledby="categoryFeedTitle" hidden>
+      <header class="civic-category-feed-heading">
+        <div><p class="civic-eyebrow">Community category</p><h2 id="categoryFeedTitle"></h2><p id="categoryFeedDescription"></p></div>
+        <button type="button" class="civic-add-category" id="categoryAddButton" data-share-post-open aria-label="Create a post in this category">+</button>
+      </header>
+      <section class="civic-trending" id="categoryTrending" aria-label="Trending this week"></section>
+      <label class="civic-city-filter" id="categoryCityFilter">
+        <span>Filter by city</span>
+        <select id="categoryCitySelect" aria-label="Filter category feed by city"><option value="">All cities</option></select>
+      </label>
+    </section>
+
+    <header class="civic-stream-heading" id="globalStreamHeading">
       <div>
         <h2>Global Civic Stream</h2>
-        <p>Signal-ranked neighborhood notices, urgent advisories, and resident discussions.</p>
+        <p>Latest posts from across the network, updated as neighbors share.</p>
       </div>
     </header>
 
-    <section class="civic-toolbar" aria-label="Feed controls">
+    <section class="civic-toolbar" id="feedToolbar" aria-label="Feed controls">
       <div class="civic-segments civic-type-filter" id="typeFilter" aria-label="Post type">
         <button type="button" class="is-active" data-type="all" aria-pressed="true">All Posts</button>
         <button type="button" data-type="broadcast">Broadcasts</button>
@@ -44,8 +63,8 @@ saved_view: false
       <div class="civic-toolbar__meta">
         <span id="resultCount" class="civic-result-count">0 posts</span>
         <div class="civic-segments" id="sortSwitch" aria-label="Sort posts">
-          <button type="button" class="is-active" data-sort="engagement" aria-pressed="true">Top Engagement</button>
-          <button type="button" data-sort="newest" aria-pressed="false">Newest</button>
+          <button type="button" data-sort="engagement" aria-pressed="false">Top</button>
+          <button type="button" class="is-active" data-sort="newest" aria-pressed="true">Newest</button>
           <button type="button" data-sort="discussed" aria-pressed="false">Most Discussed</button>
         </div>
       </div>
@@ -64,7 +83,7 @@ saved_view: false
 </main>
 
 <section class="civic-post-page" id="postPage" aria-label="Post details" hidden>
-  <a class="civic-post-page__back" href="{{ '/' | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to community feed</a>
+  <nav class="civic-breadcrumbs civic-post-breadcrumbs" id="postBreadcrumbs" aria-label="Breadcrumb"></nav>
   <div id="postPageContent"></div>
 </section>
 
@@ -115,6 +134,10 @@ saved_view: false
       </fieldset>
 
       <div class="civic-form-grid">
+        <label><span>Primary category</span><select name="category" id="composerCategory" required>
+          <option value="deals">Deals</option><option value="events">Events</option><option value="food">Food</option><option value="movies">Movies</option><option value="education">Education</option><option value="stocks">Stocks</option><option value="travel">Travel</option><option value="notices">Notices</option><option value="more">More</option>
+        </select></label>
+        <label><span>City</span><select name="city" id="composerCity"><option value="">All cities</option></select></label>
         <label><span>Target Hub</span><select name="hub" id="composerHub" required></select></label>
         <label><span>Author Name</span><input name="author" maxlength="60" required placeholder="Your name"></label>
         <label class="civic-form-wide"><span>Headline</span><input name="headline" maxlength="140" required placeholder="Clear, conversational headline"></label>
