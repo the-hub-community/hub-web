@@ -120,7 +120,8 @@
       {% assign c_key = c_slug | prepend: 'comm-' %}
       {% endif %}
       
-      {% capture c_count_output %}{% include community-page-count.html community_key=c_key %}{% endcapture %}
+      {% assign c_folder = c.path | split: '/' | slice: 1 | first %}
+      {% capture c_count_output %}{% include community-page-count.html community_key=c_key community_folder=c_folder %}{% endcapture %}
       {% assign c_count = c_count_output | strip | plus: 0 %}
       
       {% assign is_current = false %}

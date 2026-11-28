@@ -28,7 +28,7 @@ kramdown:
   parse_block_html: true
 
 # 2. Ensure Jekyll includes your content
-include: [content, assets]
+include: [_headers, content, assets]
 
 # 3. Exclude SCSS processing entirely - copy CSS files as static assets only
 exclude:

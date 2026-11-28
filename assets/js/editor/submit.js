@@ -12,6 +12,8 @@ const SUBMIT_ENDPOINT =
 const SUBMIT_TIMEOUT_MS = 30000;
 const REPO_DETAIL_PATTERN =
   /(api\.github\.com|github\.com\/|\brepos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/i;
+const RAW_HTML_TAG_PATTERN =
+  /<\/?(?:div|ul|li|p|section|span|strong|em|iframe|img|h[1-6])\b[^>]*>/i;
 
 function slugifyCommunityName(name) {
   return (name || "")
@@ -114,6 +116,16 @@ async function handleDrawerSubmit(e) {
     drawerSubmissionError.style.display = "none";
   }
 
+  if (window.ResiHubDraftRestoreFailed) {
+    const message =
+      "Some draft images could not be restored. Re-add them before submitting.";
+    if (drawerSubmissionError) {
+      drawerSubmissionError.textContent = message;
+      drawerSubmissionError.style.display = "block";
+    }
+    return;
+  }
+
   const originalText = btn.innerText;
   const requestId = `drawer-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   let progressStarted = false;
@@ -189,6 +201,11 @@ async function handleDrawerSubmit(e) {
       }
       const cleanedContent = deepCleanHTML(serializedEditor.html);
       const markdownContent = htmlToMarkdown(cleanedContent);
+      if (RAW_HTML_TAG_PATTERN.test(markdownContent)) {
+        throw new Error(
+          "Formatted content could not be converted to text. Remove pasted HTML tags and retry.",
+        );
+      }
       const normalizedContent = markdownContent.replace(/\s+/g, " ").trim();
       if (normalizedContent === "") return;
 

@@ -9,6 +9,29 @@ let trapFocusHandler = null;
 let pageScrollLock = null;
 let drawerKeyboardTrackingInitialized = false;
 let drawerCaretScrollScheduled = false;
+let draftSaveVersion = 0;
+
+function fileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error || new Error("Could not save draft image."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function fileFromDraft(media) {
+  if (!media?.dataUrl || typeof media.dataUrl !== "string") return null;
+  const response = await fetch(media.dataUrl);
+  if (!response.ok) throw new Error("Could not restore a saved draft image.");
+  const blob = await response.blob();
+  if (!blob.size || !blob.type.startsWith("image/")) {
+    throw new Error("A saved draft image is empty or invalid.");
+  }
+  return new File([blob], media.name || "draft-image", {
+    type: media.type || blob.type || "image/jpeg",
+  });
+}
 
 function keepDrawerCaretVisible() {
   const viewport = window.visualViewport;
@@ -347,7 +370,8 @@ export function addSectionToDrawer(
     window.applyTranslations(container);
 }
 
-export function saveDraft() {
+export async function saveDraft() {
+  const saveVersion = ++draftSaveVersion;
   const sections = document.querySelectorAll(
     "#drawer-sections-container .drawer-section-card",
   );
@@ -362,6 +386,7 @@ export function saveDraft() {
     const serializedEditor = window.ResiHubEditorInlineMedia?.serialize(editor);
     let editorHtml = serializedEditor?.html || editor?.innerHTML || "";
     let missingInlineImages = 0;
+    const inlineMedia = [];
     serializedEditor?.inlineMedia.forEach((media) => {
       const marker = `[[HUB_INLINE_MEDIA:${media.token}]]`;
       let replacement = "";
@@ -371,41 +396,87 @@ export function saveDraft() {
           replacement = `<div class="lh-video-container"><iframe src="https://www.youtube.com/embed/${videoId}" title="YouTube video" allowfullscreen></iframe></div>`;
         }
       } else if (media.file instanceof File) {
-        replacement = "<p>[Photo must be re-added after resuming this draft]</p>";
-        missingInlineImages += 1;
+        inlineMedia.push({
+          token: media.token,
+          type: media.type,
+          align: media.align,
+          size: media.size,
+          alt: media.alt,
+          name: media.file.name,
+          mimeType: media.file.type,
+          dataUrl: null,
+          file: media.file,
+        });
       } else {
-        const escapeAttr = (value) => String(value || "")
-          .replace(/&/g, "&amp;")
-          .replace(/"/g, "&quot;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
-        const alignment = ["left", "right"].includes(media.align) ? media.align : "center";
-        const size = ["small", "medium", "large", "full"].includes(media.size) ? media.size : "medium";
-        replacement = `<div class="lh-align-${alignment} lh-inline-image-size-${size}"><figure class="lh-image-container"><img src="${escapeAttr(media.url)}" alt="${escapeAttr(media.alt)}" title="${escapeAttr(media.alt)}" class="lh-fluid-img"></figure></div>`;
+        inlineMedia.push(media);
       }
-      editorHtml = editorHtml.replace(marker, replacement);
+      if (replacement) editorHtml = editorHtml.replace(marker, replacement);
     });
     const normalizedContent = normalizeEditorHtml(editorHtml);
     if (normalizedContent) {
+      const picker = sec.querySelector('[data-role="image-picker"]');
+      const images =
+        picker && window.ResiHubImagePicker
+          ? window.ResiHubImagePicker.getImages(picker)
+          : [];
       draft.sections.push({
         text: normalizedContent,
         video: sec.querySelector(".video-input")?.value || "",
         videoAlign: sec.querySelector(".video-align-select")?.value || "center",
         missingInlineImages,
-        align: (() => {
-          const picker = sec.querySelector('[data-role="image-picker"]');
-          const images =
-            picker && window.ResiHubImagePicker
-              ? window.ResiHubImagePicker.getImages(picker)
-              : [];
-          return images.length === 1 ? images[0].align || "center" : "center";
-        })(),
+        align: images.length === 1 ? images[0].align || "center" : "center",
+        inlineMedia,
+        images: images.map((image) => ({
+          id: image.id,
+          url: image.url || "",
+          alt: image.alt || "",
+          align: image.align || "center",
+          isLocal: Boolean(image.isLocal && image.file instanceof File),
+          ...(image.isLocal && image.file instanceof File
+            ? {
+                name: image.file.name,
+                mimeType: image.file.type,
+                dataUrl: null,
+                file: image.file,
+              }
+            : {}),
+        })),
       });
     }
   });
 
   if (draft.title || draft.sections.length > 0) {
-    localStorage.setItem(getDraftKey(), JSON.stringify(draft));
+    try {
+      const mediaFiles = [];
+      draft.sections.forEach((section) => {
+        section.inlineMedia?.forEach((media) => {
+          if (media.file instanceof File) mediaFiles.push(media);
+        });
+        section.images?.forEach((image) => {
+          if (image.file instanceof File) mediaFiles.push(image);
+        });
+      });
+      await Promise.all(
+        mediaFiles.map(async (media) => {
+          try {
+            media.dataUrl = await fileAsDataUrl(media.file);
+          } catch (error) {
+            media.dataUrl = null;
+            media.restoreFailed = true;
+            console.error("Could not persist draft media.", error);
+          }
+          delete media.file;
+        }),
+      );
+      if (saveVersion !== draftSaveVersion) return;
+      localStorage.setItem(getDraftKey(), JSON.stringify(draft));
+    } catch (error) {
+      console.error("Could not save editor draft.", error);
+      window.ResiHubSubmissionProgress?.error(
+        "Draft could not be saved",
+        "Your browser could not store this draft. Keep this page open or download the images before leaving.",
+      );
+    }
   }
 }
 
@@ -421,7 +492,7 @@ export function restoreDraft() {
     promptBox.className = "undo-toast";
     promptBox.style.bottom = "90px";
     promptBox.innerHTML = `
-      <span>You have an unsaved draft. Resume?${data.sections.some((section) => section.missingInlineImages) ? " Some local photos must be re-added after resuming." : ""}</span>
+      <span>You have an unsaved draft. Resume?${data.sections.some((section) => section.missingInlineImages || section.inlineMedia?.some((media) => media.restoreFailed) || section.images?.some((image) => image.restoreFailed)) ? " Some images could not be saved and submission will be blocked until restored." : ""}</span>
       <button id="btn-resume-draft">Resume</button>
       <button id="btn-discard-draft" style="color: #fca5a5;">Discard</button>
     `;
@@ -429,7 +500,7 @@ export function restoreDraft() {
 
     document
       .getElementById("btn-resume-draft")
-      .addEventListener("click", () => {
+      .addEventListener("click", async () => {
         if (data.title) {
           const titleInput = document.getElementById("title");
           if (titleInput) titleInput.value = data.title;
@@ -442,7 +513,44 @@ export function restoreDraft() {
         const container = document.getElementById("drawer-sections-container");
         if (container) {
           container.innerHTML = "";
-          data.sections.forEach((sec) => {
+          let restorationFailed = false;
+          for (const sec of data.sections) {
+            const inlineMedia = await Promise.all(
+              (sec.inlineMedia || []).map(async (media) => {
+                if (!media.dataUrl) {
+                  if (media.file || media.restoreFailed) restorationFailed = true;
+                  return media;
+                }
+                try {
+                  return { ...media, file: await fileFromDraft(media) };
+                } catch (error) {
+                  restorationFailed = true;
+                  console.error("Could not restore inline draft media.", error);
+                  return media;
+                }
+              }),
+            );
+            const images = await Promise.all(
+              (sec.images || []).map(async (image) => {
+                if (!image.isLocal) return image;
+                if (!image.dataUrl) {
+                  restorationFailed = true;
+                  return image;
+                }
+                try {
+                  const file = await fileFromDraft(image);
+                  return {
+                    ...image,
+                    file,
+                    previewUrl: URL.createObjectURL(file),
+                  };
+                } catch (error) {
+                  restorationFailed = true;
+                  console.error("Could not restore gallery draft media.", error);
+                  return image;
+                }
+              }),
+            );
             addSectionToDrawer(
               normalizeEditorHtml(sec.text || ""),
               sec.video,
@@ -450,7 +558,30 @@ export function restoreDraft() {
               "",
               sec.videoAlign,
             );
-          });
+            const section = container.lastElementChild;
+            const editor = section?.querySelector(".editor-area");
+            const picker = section?.querySelector('[data-role="image-picker"]');
+            if (editor && inlineMedia.length) {
+              if (!window.ResiHubEditorInlineMedia?.restore(editor, inlineMedia)) {
+                restorationFailed = true;
+              }
+            }
+            if (picker && window.ResiHubImagePicker && images.length) {
+              window.ResiHubImagePicker.setImages(picker, images);
+            }
+            if (sec.missingInlineImages || inlineMedia.some((media) => media.restoreFailed)) {
+              restorationFailed = true;
+            }
+          }
+          window.ResiHubDraftRestoreFailed = restorationFailed;
+          if (restorationFailed) {
+            const error = document.getElementById("drawerSubmissionError");
+            if (error) {
+              error.textContent =
+                "Some draft images could not be restored. Re-add them before submitting.";
+              error.style.display = "block";
+            }
+          }
         }
         promptBox.remove();
         togglePanel("edit"); // ACTUALLY OPEN THE PANEL
@@ -463,7 +594,13 @@ export function restoreDraft() {
         promptBox.remove();
       });
   } catch (_) {
-    localStorage.removeItem(getDraftKey());
+    window.ResiHubDraftRestoreFailed = true;
+    const error = document.getElementById("drawerSubmissionError");
+    if (error) {
+      error.textContent =
+        "The saved draft could not be restored. It has been kept on this device; reload the page or discard it before continuing.";
+      error.style.display = "block";
+    }
   }
 }
 
@@ -497,6 +634,21 @@ export function prepareEdit() {
           element.matches(".lh-section, .lh-image-gallery"),
         )
       : Array.from(wikiContainer.querySelectorAll(".lh-section"));
+  const pageText = contentBody?.innerText?.replace(/\s+/g, " ").trim() || "";
+  const editableText = sections
+    .map((section) => section.querySelector(".lh-text")?.innerText || "")
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (pageText.length > 100 && editableText.length < pageText.length * 0.8) {
+    const message = document.createElement("p");
+    message.className = "submission-error-inline";
+    message.setAttribute("role", "alert");
+    message.textContent =
+      "This page did not load completely, so editing is blocked to protect its content. Reload the page and try again.";
+    wikiContainer.insertAdjacentElement("beforebegin", message);
+    return;
+  }
   if (sections.length > 0) {
     sections.forEach((sec) => {
       const editableText = alertBody

@@ -307,6 +307,19 @@
     if (editor) linkifyText(editor);
   });
 
+  document.addEventListener("keydown", (event) => {
+    const videoInput = event.target.closest?.(
+      "[data-inline-video-composer] input",
+    );
+    if (!videoInput || event.key !== "Enter") return;
+    event.preventDefault();
+    event.stopPropagation();
+    videoInput
+      .closest("[data-inline-video-composer]")
+      ?.querySelector("[data-inline-video-insert]")
+      ?.click();
+  });
+
   document.addEventListener("click", (event) => {
     const imageTrigger = event.target.closest("[data-inline-image-trigger]");
     if (imageTrigger) {
@@ -414,6 +427,65 @@
   window.ResiHubEditorInlineMedia = {
     decorateExistingMedia,
     linkify: linkifyText,
+    restore(editor, mediaItems) {
+      if (!editor || !Array.isArray(mediaItems)) return false;
+      let restoredCount = 0;
+      mediaItems.forEach((media) => {
+        if (!media || typeof media.token !== "string") return;
+        const marker = `[[HUB_INLINE_MEDIA:${media.token}]]`;
+        const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
+        let textNode;
+        while ((textNode = walker.nextNode())) {
+          const value = textNode.nodeValue || "";
+          const markerIndex = value.indexOf(marker);
+          if (markerIndex < 0) continue;
+
+          const fragment = document.createDocumentFragment();
+          if (markerIndex) {
+            fragment.append(document.createTextNode(value.slice(0, markerIndex)));
+          }
+          if (media.type === "image" && (media.file instanceof File || media.url)) {
+            const imageUrl = media.file
+              ? URL.createObjectURL(media.file)
+              : media.url;
+            const block = document.createElement("figure");
+            block.className = "lh-image-container";
+            block.dataset.inlineMediaId = media.token;
+            block.dataset.inlineAlign = media.align || "center";
+            block.dataset.inlineSize = media.size || "medium";
+            const image = document.createElement("img");
+            image.src = imageUrl;
+            image.alt = media.alt || "";
+            image.title = media.alt || "";
+            image.className = "lh-fluid-img";
+            block.appendChild(image);
+            addInlineBlock(editor, block, "image", media.token);
+            if (media.file instanceof File) filesById.set(media.token, media.file);
+            fragment.appendChild(block);
+          } else if (media.type === "video" && media.url) {
+            const videoId = youtubeId(media.url);
+            if (videoId) {
+              const block = document.createElement("div");
+              block.className = "lh-video-container";
+              block.dataset.inlineUrl = media.url;
+              const iframe = document.createElement("iframe");
+              iframe.src = `https://www.youtube.com/embed/${videoId}`;
+              iframe.title = "YouTube video";
+              iframe.allowFullscreen = true;
+              block.appendChild(iframe);
+              addInlineBlock(editor, block, "video", media.token);
+              fragment.appendChild(block);
+            }
+          }
+          const afterMarker = value.slice(markerIndex + marker.length);
+          if (afterMarker) fragment.append(document.createTextNode(afterMarker));
+          textNode.replaceWith(fragment);
+          restoredCount += 1;
+          break;
+        }
+      });
+      return restoredCount === mediaItems.length;
+    },
     getFile(id) {
       return filesById.get(id) || null;
     },
