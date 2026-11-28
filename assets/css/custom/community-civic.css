@@ -28,7 +28,11 @@ button, input, select, textarea { font: inherit; }
 .header-inner { max-width: 1440px; }
 .header-center { max-width: none; }
 .header-left { min-width: 256px; }
-.header-brand-name { font-size: 1.15rem; }
+.header-brand { min-height: 40px; gap: 9px; border-radius: 8px; padding: 4px 10px 4px 6px; transition: background-color .15s ease; }
+.header-brand:hover { background: #f1f5f9; }
+.header-brand:focus-visible { outline: 2px solid var(--civic-cobalt); outline-offset: 2px; }
+.header-brand-mark { transform: none; }
+.header-brand-name { color: var(--civic-ink); font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; }
 .civic-top-nav { display: flex; align-items: stretch; justify-content: center; height: 64px; gap: 4px; }
 .civic-top-nav a { display: inline-flex; align-items: center; padding: 0 20px; border-bottom: 2px solid transparent; color: var(--civic-muted); text-decoration: none; font-weight: 700; white-space: nowrap; }
 .civic-top-nav a.is-active { color: var(--civic-cobalt); border-bottom-color: var(--civic-cobalt); }
