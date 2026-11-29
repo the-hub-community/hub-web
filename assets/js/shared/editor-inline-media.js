@@ -64,6 +64,19 @@
     }
   }
 
+  function isImageUrl(value) {
+    try {
+      const url = new URL(value, document.baseURI);
+      return (
+        url.protocol === "blob:" ||
+        url.protocol === "data:" && url.href.startsWith("data:image/") ||
+        /\.(?:avif|bmp|gif|jpe?g|png|svg|webp)$/i.test(url.pathname)
+      );
+    } catch {
+      return false;
+    }
+  }
+
   function mediaId() {
     mediaCounter += 1;
     return `hub-inline-${Date.now().toString(36)}-${mediaCounter.toString(36)}`;
@@ -292,6 +305,174 @@
     return { html: clone.innerHTML, inlineMedia };
   }
 
+  function restoreMedia(editor, mediaItems) {
+    if (!editor || !Array.isArray(mediaItems)) return false;
+    let restoredCount = 0;
+    mediaItems.forEach((media) => {
+      if (!media || typeof media.token !== "string") return;
+      const marker =
+        media.placeholder || `[[HUB_INLINE_MEDIA:${media.token}]]`;
+      const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        const value = textNode.nodeValue || "";
+        const markerIndex = value.indexOf(marker);
+        if (markerIndex < 0) continue;
+
+        const fragment = document.createDocumentFragment();
+        if (markerIndex) {
+          fragment.append(document.createTextNode(value.slice(0, markerIndex)));
+        }
+        let didRestore = false;
+        if (media.type === "html" && media.node instanceof Element) {
+          fragment.appendChild(media.node.cloneNode(true));
+          didRestore = true;
+        } else if (media.type === "image" && (media.file instanceof File || media.url)) {
+          const imageUrl = media.file
+            ? URL.createObjectURL(media.file)
+            : media.url;
+          const block = document.createElement("figure");
+          block.className = "lh-image-container";
+          block.dataset.inlineMediaId = media.token;
+          block.dataset.inlineAlign = media.align || "center";
+          block.dataset.inlineSize = media.size || "medium";
+          const image = document.createElement("img");
+          image.src = imageUrl;
+          image.alt = media.alt || "";
+          image.title = media.alt || "";
+          image.className = "lh-fluid-img";
+          block.appendChild(image);
+          addInlineBlock(editor, block, "image", media.token);
+          if (media.file instanceof File) filesById.set(media.token, media.file);
+          fragment.appendChild(block);
+          didRestore = true;
+        } else if (media.type === "video" && media.url) {
+          const videoId = youtubeId(media.url);
+          if (videoId) {
+            const block = document.createElement("div");
+            block.className = "lh-video-container";
+            block.dataset.inlineUrl = media.url;
+            const iframe = document.createElement("iframe");
+            iframe.src = `https://www.youtube.com/embed/${videoId}`;
+            iframe.title = "YouTube video";
+            iframe.allowFullscreen = true;
+            block.appendChild(iframe);
+            addInlineBlock(editor, block, "video", media.token);
+            fragment.appendChild(block);
+            didRestore = true;
+          }
+        }
+        if (!didRestore) continue;
+        const afterMarker = value.slice(markerIndex + marker.length);
+        if (afterMarker) fragment.append(document.createTextNode(afterMarker));
+        textNode.replaceWith(fragment);
+        restoredCount += 1;
+        break;
+      }
+    });
+    return restoredCount === mediaItems.length;
+  }
+
+  function prepareForFormatting(editor) {
+    if (!editor) return null;
+    decorateExistingMedia(editor);
+    const content = document.createElement("div");
+    content.innerHTML = editor.innerHTML;
+    const media = [];
+    const capture = (node) => {
+      if (!content.contains(node)) return;
+      const token = mediaId();
+      const placeholder = `HUBMEDIATOKEN${token.replace(/[^a-z0-9]/gi, "")}END`;
+      media.push({
+        token,
+        type: "html",
+        placeholder,
+        node: node.cloneNode(true),
+      });
+      node.replaceWith(document.createTextNode(placeholder));
+    };
+
+    Array.from(content.querySelectorAll("a[href]")).forEach((anchor) => {
+      if (
+        anchor.querySelector("img") ||
+        isImageUrl(anchor.getAttribute("href") || "")
+      ) {
+        capture(anchor);
+      }
+    });
+    Array.from(content.querySelectorAll(".lh-inline-media-block")).forEach(
+      (block) => capture(block),
+    );
+    Array.from(content.querySelectorAll("img, iframe")).forEach((mediaNode) => {
+      if (!content.contains(mediaNode)) return;
+      capture(
+        mediaNode.closest("picture, .lh-video-container") || mediaNode,
+      );
+    });
+    content
+      .querySelectorAll("[data-inline-media-controls], [data-inline-media-remove]")
+      .forEach((control) => control.remove());
+
+    const blockTags = new Set([
+      "BLOCKQUOTE", "DIV", "FIGURE", "H1", "H2", "H3", "H4", "LI",
+      "OL", "P", "PRE", "SECTION", "UL",
+    ]);
+    const collectText = (node, listDepth) => {
+      if (node.nodeType === Node.TEXT_NODE) return node.nodeValue || "";
+      if (node.nodeType !== Node.ELEMENT_NODE) return "";
+      if (node.tagName === "BR") return "\n";
+      if (node.tagName === "UL" || node.tagName === "OL") {
+        return Array.from(node.children)
+          .filter((child) => child.tagName === "LI")
+          .map((item, index) => {
+            const marker = node.tagName === "OL" ? `${index + 1}. ` : "- ";
+            const itemText = Array.from(item.childNodes)
+              .filter(
+                (child) =>
+                  child.tagName !== "UL" && child.tagName !== "OL",
+              )
+              .map((child) => collectText(child, listDepth + 1))
+              .join("")
+              .trim();
+            const nestedLists = Array.from(item.children)
+              .filter(
+                (child) =>
+                  child.tagName === "UL" || child.tagName === "OL",
+              )
+              .map((child) => collectText(child, listDepth + 1));
+            const indent = "  ".repeat(listDepth);
+            return `${indent}${marker}${itemText}${
+              nestedLists.length ? `\n${nestedLists.join("\n")}` : ""
+            }`;
+          })
+          .join("\n");
+      }
+      const contentText = Array.from(node.childNodes, (child) =>
+        collectText(child, listDepth),
+      ).join("");
+      return blockTags.has(node.tagName)
+        ? `\n\n${contentText}\n\n`
+        : contentText;
+    };
+
+    return {
+      text: collectText(content, 0)
+        .replace(/\r\n?/g, "\n")
+        .replace(/[ \t]+\n/g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim(),
+      media,
+      markersPreserved(text) {
+        return media.every((item) => String(text || "").split(item.placeholder).length === 2);
+      },
+      restore(formattedHtml) {
+        const formatted = document.createElement("div");
+        formatted.innerHTML = formattedHtml;
+        return restoreMedia(formatted, media) ? formatted.innerHTML : null;
+      },
+    };
+  }
+
   document.addEventListener("mousedown", (event) => {
     const control = event.target.closest("[data-inline-image-trigger], [data-inline-video-toggle]");
     if (!control) return;
@@ -427,65 +608,8 @@
   window.ResiHubEditorInlineMedia = {
     decorateExistingMedia,
     linkify: linkifyText,
-    restore(editor, mediaItems) {
-      if (!editor || !Array.isArray(mediaItems)) return false;
-      let restoredCount = 0;
-      mediaItems.forEach((media) => {
-        if (!media || typeof media.token !== "string") return;
-        const marker = `[[HUB_INLINE_MEDIA:${media.token}]]`;
-        const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
-        let textNode;
-        while ((textNode = walker.nextNode())) {
-          const value = textNode.nodeValue || "";
-          const markerIndex = value.indexOf(marker);
-          if (markerIndex < 0) continue;
-
-          const fragment = document.createDocumentFragment();
-          if (markerIndex) {
-            fragment.append(document.createTextNode(value.slice(0, markerIndex)));
-          }
-          if (media.type === "image" && (media.file instanceof File || media.url)) {
-            const imageUrl = media.file
-              ? URL.createObjectURL(media.file)
-              : media.url;
-            const block = document.createElement("figure");
-            block.className = "lh-image-container";
-            block.dataset.inlineMediaId = media.token;
-            block.dataset.inlineAlign = media.align || "center";
-            block.dataset.inlineSize = media.size || "medium";
-            const image = document.createElement("img");
-            image.src = imageUrl;
-            image.alt = media.alt || "";
-            image.title = media.alt || "";
-            image.className = "lh-fluid-img";
-            block.appendChild(image);
-            addInlineBlock(editor, block, "image", media.token);
-            if (media.file instanceof File) filesById.set(media.token, media.file);
-            fragment.appendChild(block);
-          } else if (media.type === "video" && media.url) {
-            const videoId = youtubeId(media.url);
-            if (videoId) {
-              const block = document.createElement("div");
-              block.className = "lh-video-container";
-              block.dataset.inlineUrl = media.url;
-              const iframe = document.createElement("iframe");
-              iframe.src = `https://www.youtube.com/embed/${videoId}`;
-              iframe.title = "YouTube video";
-              iframe.allowFullscreen = true;
-              block.appendChild(iframe);
-              addInlineBlock(editor, block, "video", media.token);
-              fragment.appendChild(block);
-            }
-          }
-          const afterMarker = value.slice(markerIndex + marker.length);
-          if (afterMarker) fragment.append(document.createTextNode(afterMarker));
-          textNode.replaceWith(fragment);
-          restoredCount += 1;
-          break;
-        }
-      });
-      return restoredCount === mediaItems.length;
-    },
+    prepareForFormatting,
+    restore: restoreMedia,
     getFile(id) {
       return filesById.get(id) || null;
     },

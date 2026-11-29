@@ -326,7 +326,16 @@ export function addSectionToDrawer(
   const editorArea = sectionElement.querySelector(".editor-area");
   if (aiBtn && editorArea) {
     aiBtn.addEventListener("click", async () => {
-      const rawText = editorArea.innerText.trim();
+      const inlineMedia = window.ResiHubEditorInlineMedia;
+      const prepared = inlineMedia?.prepareForFormatting(editorArea);
+      if (!prepared) {
+        window.ResiHubSubmissionProgress?.error(
+          "Formatting failed",
+          "Inline media formatter is unavailable. Reload and retry.",
+        );
+        return;
+      }
+      const rawText = prepared.text;
       if (!rawText || rawText.length < 10) return;
       const originalIcon = aiBtn.innerHTML;
       aiBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
@@ -343,12 +352,17 @@ export function addSectionToDrawer(
         const data = await res.json();
         if (!res.ok || !data.success || !data.text)
           throw new Error(data.error || "Could not format content.");
+        if (!prepared.markersPreserved(data.text))
+          throw new Error("AI changed one or more media markers. Original content was kept.");
         const formatter = window.ResiHubContentFormatter;
         if (!formatter) throw new Error("Content formatter is unavailable.");
         const formattedHtml = formatter.markdownToHtml(data.text);
         if (!formatter.preservesText(formattedHtml, rawText))
           throw new Error("Formatting changed your text. Original content was kept.");
-        editorArea.innerHTML = formattedHtml;
+        const restoredHtml = prepared.restore(formattedHtml);
+        if (restoredHtml === null)
+          throw new Error("Could not restore inline media. Original content was kept.");
+        editorArea.innerHTML = restoredHtml;
         formatter.formatEditorContent(editorArea);
         editorArea.dispatchEvent(new Event("input", { bubbles: true }));
       } catch (err) {

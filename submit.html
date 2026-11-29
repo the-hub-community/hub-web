@@ -544,17 +544,26 @@ document.addEventListener('DOMContentLoaded', function () {
   const aiFormatBtn = document.getElementById('btn-ai-format');
   if (aiFormatBtn) {
     aiFormatBtn.addEventListener('click', async () => {
-      const rawText = editor.innerText.trim();
+      const inlineMedia = window.ResiHubEditorInlineMedia;
+      const prepared = inlineMedia?.prepareForFormatting(editor);
+      if (!prepared) {
+        alert('Inline media formatter is unavailable. Reload and retry.');
+        return;
+      }
+      const rawText = prepared.text;
       if (!rawText || rawText.length < 10) return;
       const originalHtml = aiFormatBtn.innerHTML;
       aiFormatBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Formatting...';
       aiFormatBtn.disabled = true;
       try {
         const endpoint = window.ResiHubApi?.ENDPOINTS?.autoFormat || "https://api.hubcollective.ca/api/ai/auto-format";
-        const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: rawText }) });
+        const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: rawText, templateId: appliedTemplateId || undefined }) });
         const data = await res.json();
         if (!res.ok || !data.success || !data.text) {
           throw new Error(data.error || "Could not format content.");
+        }
+        if (!prepared.markersPreserved(data.text)) {
+          throw new Error("AI changed one or more media markers. Original content was kept.");
         }
         const formatter = window.ResiHubContentFormatter;
         if (!formatter) throw new Error("Content formatter is unavailable.");
@@ -562,7 +571,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!formatter.preservesText(formattedHtml, rawText)) {
           throw new Error("Formatting changed your text. Original content was kept.");
         }
-        editor.innerHTML = formattedHtml;
+        const restoredHtml = prepared.restore(formattedHtml);
+        if (restoredHtml === null) {
+          throw new Error("Could not restore inline media. Original content was kept.");
+        }
+        editor.innerHTML = restoredHtml;
         formatter.formatEditorContent(editor);
         editor.dispatchEvent(new Event('input', { bubbles: true }));
       } catch (err) {

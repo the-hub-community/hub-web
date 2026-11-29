@@ -136,6 +136,8 @@
       .replace(/^```(?:markdown|md)?\s*\n([\s\S]*?)\n```$/i, "$1")
       .replace(/(^|[\s>])((?:Price|Address|Website|Map|Date|Time|Location|What to try)):/gim, "$1**$2:**")
       .replace(/^(\s*)•\s+/gm, "$1- ");
+    const containsMediaMarkers =
+      /\bHUBMEDIATOKEN[A-Za-z0-9]+END\b/.test(source);
     if (/&lt;\/?(?:div|p|ul|ol|li|section|span)\b/i.test(source)) {
       const decoded = document.createElement("textarea");
       decoded.innerHTML = source;
@@ -151,7 +153,9 @@
     const container = document.createElement("div");
     container.className = "lh-text";
     container.innerHTML = sanitize(html);
-    normalizePresentation(container, { addDirections: false });
+    if (!containsMediaMarkers) {
+      normalizePresentation(container, { addDirections: false });
+    }
     linkify(container);
     return container.innerHTML;
   }
@@ -172,6 +176,9 @@
     };
     const normalize = (value) =>
       String(value || "")
+        .replace(/\bHUBMEDIATOKEN[A-Za-z0-9]+END\b/g, "")
+        .replace(/(^|[\r\n]|\s{2,})(?:[-*+]|\d+[.)])[ \t]+/g, "$1")
+        .replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, "")
         .replace(/\s+/g, " ")
         .replace(/([.!?])\s+(?=[A-Z])/g, "$1")
         .trim();
