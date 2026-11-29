@@ -4,10 +4,10 @@ title: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-mwefwfvj-0c6qbf7z"
-submission_id: "update-mx20mffc-fppvnolo"
+submission_id: "update-mx23dctt-qnbeq8lg"
 last_checked: "2026-11-28"
 
-date: 2026-11-29T15:50:06.808Z
+date: 2026-11-29T17:07:06.300Z
 ---
 
 # Best Deals in Mississauga This Week - Save More, Shop Smart
@@ -39,7 +39,7 @@ TOP PICKS THIS WEEK
 
 **BLACK FRIDAY - NOV 27, 2026**
 
-- **Samsung 65" S90H OLED 4K TV — $1,399.99, was $2,699.99, 48% off, Best Buy, sale Nov 18-29**
+- **Samsung 65” S90H OLED 4K TV — $1,399.99, was $2,699.99, 48% off, Best Buy, sale Nov 18-29**
   - **[https://sammyguru.com/samsung-s90h-oled-deal-best-buy/](https://sammyguru.com/samsung-s90h-oled-deal-best-buy/)**
 - **Bose Quiet Comfort headphones — $249, was $479, 48% off, Best Buy, to** Dec 3
   - [https://www.bestbuy.ca/en-ca/product/bose-quietcomfort-over-ear-noise-cancelling-bluetooth-headphones-sandstone/18189363](https://www.bestbuy.ca/en-ca/product/bose-quietcomfort-over-ear-noise-cancelling-bluetooth-headphones-sandstone/18189363)
@@ -130,11 +130,11 @@ TOP PICKS THIS WEEK
   - **[https://www.costco.ca/p/-/acer-aspire-16-ai-copilot-pc-160-in-touchcreen–laptop-intel-core-ultra-7-258v–32gb-ram-1tb-ssd/4201003942](https://www.costco.ca/p/-/acer-aspire-16-ai-copilot-pc-160-in-touchcreen–laptop-intel-core-ultra-7-258v–32gb-ram-1tb-ssd/4201003942)**
 - **ASUS Vivobook 15, Core 5 320, 16GB, 512GB — $849.99, was $1,249.99, 32% off, Costco, $400 savings to Nov 29**
   - **[https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/](https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/)**
-- **HP OmniBook 5 Next Gen AI OLED 16-inch, Core Ultra 7 355, 16GB, 512GB — $1,249.97, Costco**
+- **HP Omni Book 5 Next Gen AI OLED 16-inch, Core Ultra 7 355, 16GB, 512GB — $1,249.97, Costco**
   - **[https://www.costco.ca/p/-/hp-omnibook-5-next-gen-ai-oled-copilot-pc-16-in-laptop-intel-core-ultra-7-355—16gb-ram-512gb-ssd/4201015603](https://www.costco.ca/p/-/hp-omnibook-5-next-gen-ai-oled-copilot-pc-16-in-laptop-intel-core-ultra-7-355—16gb-ram-512gb-ssd/4201015603)**
 - **Apple iPad Air 11-inch, 128GB, M4 — $898.99, Costco**
   - **[https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/](https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/)**
-- **ASUS VivoBook S16 16-inch touchscreen, AMD Ryzen AI 9 465, 32GB, 1TB SSD — $1,899, was $3,359, save $1,460, Best Buy — strongest Ollama pick here, 50 TOPS NPU, Radeon 880M graphics. Sold by PC Heaven through Best Buy Marketplace, so returns go through the seller. Sale ends Nov 29**
+- **ASUS Vivo Book S16 16-inch touchscreen, AMD Ryzen AI 9 465, 32GB, 1TB SSD — $1,899, was $3,359, save $1,460, Best Buy — strongest Ollama pick here, 50 TOPS NPU, Radeon 880M graphics. Sold by PC Heaven through Best Buy Marketplace, so returns go through the seller. Sale ends Nov 29**
 - **Acer Aspire 14-inch touchscreen, Intel Core Ultra 9 288V, 32GB, 1TB SSD — $1,599, was $1,999, 20% off, Best Buy — strong AI pick, 48 TOPS NPU. Sold by PC Heaven through Best Buy Marketplace, so returns go through the seller**
 - **Dell Pro 3 16-inch, Intel Core 5 330, 32GB, 512GB SSD — $1,849, was $3,309, Dell.ca — durable business build, smallest SSD of the three**
 
