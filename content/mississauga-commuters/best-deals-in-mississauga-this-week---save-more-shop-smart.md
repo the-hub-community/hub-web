@@ -4,10 +4,10 @@ title: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-mwefwfvj-0c6qbf7z"
-submission_id: "update-mx20mffc-fppvnolo"
-last_checked: "2026-11-28"
+submission_id: "update-mx24ckwa-636digqc"
+last_checked: "2026-11-29"
 
-date: 2026-11-29T15:50:06.808Z
+date: 2026-11-29T17:34:26.788Z
 ---
 
 # Best Deals in Mississauga This Week - Save More, Shop Smart
@@ -29,7 +29,7 @@ date: 2026-11-29T15:50:06.808Z
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec4-img0-food.jpg" alt="Food on sale this week" title="Food on sale this week" class="lh-fluid-img">
 </figure></div>
 <div class="lh-text">
-Last checked: Nov 28, 2026. Black Friday ends Sun Nov 29, 2026. Cyber Monday is Mon Nov 30, 2026.
+Last checked: Nov 29, 2026. Black Friday ends Sun Nov 29, 2026. Cyber Monday is Mon Nov 30, 2026.
 
 TOP PICKS THIS WEEK
 
@@ -39,7 +39,7 @@ TOP PICKS THIS WEEK
 
 **BLACK FRIDAY - NOV 27, 2026**
 
-- **Samsung 65" S90H OLED 4K TV — $1,399.99, was $2,699.99, 48% off, Best Buy, sale Nov 18-29**
+- **Samsung 65” S90H OLED 4K TV — $1,399.99, was $2,699.99, 48% off, Best Buy, sale Nov 18-29**
   - **[https://sammyguru.com/samsung-s90h-oled-deal-best-buy/](https://sammyguru.com/samsung-s90h-oled-deal-best-buy/)**
 - **Bose Quiet Comfort headphones — $249, was $479, 48% off, Best Buy, to** Dec 3
   - [https://www.bestbuy.ca/en-ca/product/bose-quietcomfort-over-ear-noise-cancelling-bluetooth-headphones-sandstone/18189363](https://www.bestbuy.ca/en-ca/product/bose-quietcomfort-over-ear-noise-cancelling-bluetooth-headphones-sandstone/18189363)
@@ -124,13 +124,13 @@ TOP PICKS THIS WEEK
 
 **All prices in CAD, after deal, before tax.**
 
-- **Apple MacBook Air 13-inch, M5, 16GB, 512GB — $1,789.99, Best Buy**
+- **Apple MacBook Air 13-inch, M5, 16GB, 512GB — $1,589.99, was $1,789.99, Best Buy — sold out online**
   - **[https://www.bestbuy.ca/en-ca/product/apple-macbook-air-13-6-w-touch-id-2026-silver-apple-m5-16gb-ram-512gb-ssd-english/19791099](https://www.bestbuy.ca/en-ca/product/apple-macbook-air-13-6-w-touch-id-2026-silver-apple-m5-16gb-ram-512gb-ssd-english/19791099)**
 - **Acer Aspire 16 AI Copilot+ PC, Core Ultra 7 258V, 32GB, 1TB touchscreen — $1,499.99, was $1,699.99, 12% off, Costco, $200 savings to Nov 29**
   - **[https://www.costco.ca/p/-/acer-aspire-16-ai-copilot-pc-160-in-touchcreen–laptop-intel-core-ultra-7-258v–32gb-ram-1tb-ssd/4201003942](https://www.costco.ca/p/-/acer-aspire-16-ai-copilot-pc-160-in-touchcreen–laptop-intel-core-ultra-7-258v–32gb-ram-1tb-ssd/4201003942)**
 - **ASUS Vivobook 15, Core 5 320, 16GB, 512GB — $849.99, was $1,249.99, 32% off, Costco, $400 savings to Nov 29**
   - **[https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/](https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/)**
-- **HP OmniBook 5 Next Gen AI OLED 16-inch, Core Ultra 7 355, 16GB, 512GB — $1,249.97, Costco**
+- **HP Omni Book 5 Next Gen AI OLED 16-inch, Core Ultra 7 355, 16GB, 512GB — $1,249.97, Costco**
   - **[https://www.costco.ca/p/-/hp-omnibook-5-next-gen-ai-oled-copilot-pc-16-in-laptop-intel-core-ultra-7-355—16gb-ram-512gb-ssd/4201015603](https://www.costco.ca/p/-/hp-omnibook-5-next-gen-ai-oled-copilot-pc-16-in-laptop-intel-core-ultra-7-355—16gb-ram-512gb-ssd/4201015603)**
 - **Apple iPad Air 11-inch, 128GB, M4 — $898.99, Costco**
   - **[https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/](https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/)**
