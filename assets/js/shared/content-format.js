@@ -3,9 +3,10 @@
   if (window.ResiHubContentFormatter) return;
 
   const allowedTags = new Set([
-    "A", "B", "BLOCKQUOTE", "BR", "CODE", "EM", "H2", "H3", "H4",
-    "HR", "I", "IFRAME", "LI", "OL", "P", "PRE", "SECTION", "SPAN", "STRONG",
-    "UL", "DIV",
+    "A", "B", "BLOCKQUOTE", "BR", "CODE", "EM", "H1", "H2", "H3", "H4",
+    "H5", "H6", "HR", "I", "IFRAME", "LI", "OL", "P", "PRE", "SECTION",
+    "SPAN", "STRONG", "S", "DEL", "STRIKE", "U", "UL", "DIV", "TABLE", "THEAD", "TBODY",
+    "TR", "TH", "TD",
   ]);
   const droppedTags = new Set(["OBJECT", "SCRIPT", "STYLE", "SVG"]);
   const urlPattern = /https?:\/\/[^\s<>"']+/gi;
@@ -174,15 +175,16 @@
           : "";
       return separator + Array.from(node.childNodes, collect).join("") + separator;
     };
-    const normalize = (value) =>
-      String(value || "")
+    const tokens = (value) =>
+      (String(value || "")
         .replace(/\bHUBMEDIATOKEN[A-Za-z0-9]+END\b/g, "")
         .replace(/(^|[\r\n]|\s{2,})(?:[-*+]|\d+[.)])[ \t]+/g, "$1")
         .replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, "")
-        .replace(/\s+/g, " ")
-        .replace(/([.!?])\s+(?=[A-Z])/g, "$1")
-        .trim();
-    return normalize(collect(parsed.body)) === normalize(originalText);
+        .match(/[\p{L}\p{N}]+/gu) || [])
+        .map((token) => token.toLocaleLowerCase())
+        .sort();
+    return JSON.stringify(tokens(collect(parsed.body))) ===
+      JSON.stringify(tokens(originalText));
   }
 
   function isStandaloneUrl(value) {
@@ -708,9 +710,49 @@
     });
   }
 
+  async function formatEditorWithAI(editor, templateId) {
+    const prepared = window.ResiHubEditorInlineMedia?.prepareForFormatting(editor);
+    if (!prepared) {
+      throw new Error("Inline media formatter is unavailable. Reload and retry.");
+    }
+
+    const rawText = prepared.text;
+    if (!rawText || rawText.length < 10) return false;
+
+    const endpoint = window.ResiHubApi?.ENDPOINTS?.autoFormat ||
+      "https://api.hubcollective.ca/api/ai/auto-format";
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: rawText, templateId: templateId || undefined }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success || !data.text) {
+      throw new Error(data.error || "Could not format content.");
+    }
+    if (!prepared.markersPreserved(data.text)) {
+      throw new Error("AI changed one or more media markers. Original content was kept.");
+    }
+
+    const formattedHtml = markdownToHtml(data.text);
+    if (!preservesText(formattedHtml, rawText)) {
+      throw new Error("Formatting changed your text. Original content was kept.");
+    }
+    const restoredHtml = prepared.restore(formattedHtml);
+    if (restoredHtml === null) {
+      throw new Error("Could not restore inline media. Original content was kept.");
+    }
+
+    editor.innerHTML = restoredHtml;
+    formatEditorContent(editor);
+    editor.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+
   window.ResiHubContentFormatter = Object.freeze({
     formatLegacyContent,
     formatEditorContent,
+    formatEditorWithAI,
     linkify,
     markdownToHtml,
     preservesText,

@@ -161,7 +161,27 @@ saved_view: false
       </div>
 
       <div class="civic-form-grid">
-        <label class="civic-form-wide"><span>Full Details</span><textarea name="details" required maxlength="8000" rows="7" placeholder="Share complete details"></textarea></label>
+        <div class="civic-form-wide civic-composer-editor">
+          <label for="composerDetailsEditor">Full Details</label>
+          <div class="editor-shell">
+            <div class="editor-toolbar" role="toolbar" aria-label="Formatting">
+              <button type="button" data-composer-cmd="bold" title="Bold" aria-label="Bold"><i class="fa-solid fa-bold" aria-hidden="true"></i></button>
+              <button type="button" data-composer-cmd="italic" title="Italic" aria-label="Italic"><i class="fa-solid fa-italic" aria-hidden="true"></i></button>
+              <button type="button" data-composer-cmd="underline" title="Underline" aria-label="Underline"><i class="fa-solid fa-underline" aria-hidden="true"></i></button>
+              <button type="button" data-composer-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list"><i class="fa-solid fa-list-ul" aria-hidden="true"></i></button>
+              <button type="button" data-composer-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list"><i class="fa-solid fa-list-ol" aria-hidden="true"></i></button>
+              <button type="button" data-composer-cmd="insertTable" title="Insert table" aria-label="Insert table"><i class="fa-solid fa-table" aria-hidden="true"></i></button>
+              <button type="button" data-composer-cmd="createLink" title="Add link" aria-label="Add link"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+              <button type="button" data-composer-cmd="undo" title="Undo" aria-label="Undo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+              <button type="button" data-composer-cmd="redo" title="Redo" aria-label="Redo"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
+              <button type="button" class="btn-ai-format" data-composer-ai-format title="Auto-format with AI"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI Format</button>
+            </div>
+            <div id="composerDetailsEditor" class="editor-area" contenteditable="true" role="textbox" aria-multiline="true" aria-describedby="composerDetailsHint composerDetailsError" data-placeholder="Share complete details" data-char-limit="8000"></div>
+          </div>
+          <p class="form-hint" id="composerDetailsHint">Use formatting tools or AI Format. Maximum 8,000 characters.</p>
+          <p class="submission-error-inline" id="composerDetailsError" role="alert" hidden>Content limit is 8,000 characters. Shorten text before publishing.</p>
+          <textarea name="details" id="composerDetailsValue" hidden></textarea>
+        </div>
         <label class="civic-form-wide"><span>Cover Photo URL</span><input name="image" type="url" placeholder="https://…"></label>
         <label class="civic-form-wide"><span>Topic Tags</span><input name="tags" placeholder="Transit, Schedule, Neighbours"></label>
       </div>

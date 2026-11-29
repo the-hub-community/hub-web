@@ -249,6 +249,25 @@ export function htmlToMarkdown(html) {
       })
       .join("\n");
   };
+  const renderTable = (table) => {
+    const rows = Array.from(table.querySelectorAll("tr")).map((row) =>
+      Array.from(row.children)
+        .filter((cell) => ["TH", "TD"].includes(cell.tagName))
+        .map((cell) =>
+          renderChildren(cell)
+            .replace(/\s+/g, " ")
+            .replace(/\|/g, "\\|")
+            .trim(),
+        ),
+    ).filter((row) => row.length);
+    if (!rows.length) return "";
+    const formatRow = (cells) => `| ${cells.join(" | ")} |`;
+    const header = rows[0];
+    const divider = header.map(() => "---");
+    return `\n${formatRow(header)}\n${formatRow(divider)}${
+      rows.length > 1 ? `\n${rows.slice(1).map(formatRow).join("\n")}` : ""
+    }\n`;
+  };
   const renderNode = (node, listDepth = 0) => {
     if (node.nodeType === Node.TEXT_NODE) {
       return (node.textContent || "").replace(/\u00a0/g, " ");
@@ -264,6 +283,12 @@ export function htmlToMarkdown(html) {
       case "EM":
       case "I":
         return `*${renderChildren(node, listDepth).trim()}*`;
+      case "U":
+        return `<u>${renderChildren(node, listDepth).trim()}</u>`;
+      case "S":
+      case "STRIKE":
+      case "DEL":
+        return `~~${renderChildren(node, listDepth).trim()}~~`;
       case "CODE":
         return `\`${node.textContent || ""}\``;
       case "A": {
@@ -278,6 +303,8 @@ export function htmlToMarkdown(html) {
       case "UL":
       case "OL":
         return `\n${renderList(node, listDepth)}\n`;
+      case "TABLE":
+        return renderTable(node);
       case "HR":
         return "\n\n---\n\n";
       case "PRE":

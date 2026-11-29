@@ -1423,6 +1423,148 @@
       if (publishedPostId) openPost(publishedPostId);
       document.getElementById("publishConfirmation").hidden = true;
     });
+    setupComposerEditor();
+  }
+
+  function setupComposerEditor() {
+    const editor = document.getElementById("composerDetailsEditor");
+    const toolbar = document.querySelector("#sharePostForm .editor-toolbar");
+    const error = document.getElementById("composerDetailsError");
+    if (!editor || !toolbar || !error) return;
+
+    let savedRange = null;
+    const saveRange = () => {
+      const selection = window.getSelection();
+      if (selection?.rangeCount && editor.contains(selection.anchorNode)) {
+        savedRange = selection.getRangeAt(0).cloneRange();
+      }
+    };
+    const restoreRange = () => {
+      editor.focus();
+      const selection = window.getSelection();
+      if (savedRange && editor.contains(savedRange.commonAncestorContainer)) {
+        selection.removeAllRanges();
+        selection.addRange(savedRange);
+      } else {
+        const range = document.createRange();
+        range.selectNodeContents(editor);
+        range.collapse(false);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    };
+    const insertTable = () => {
+      restoreRange();
+      document.execCommand(
+        "insertHTML",
+        false,
+        "<table><tbody><tr><th>Header</th><th>Header</th></tr><tr><td>Cell</td><td>Cell</td></tr></tbody></table><p><br></p>",
+      );
+      savedRange = null;
+    };
+    const sanitizePaste = (html) => {
+      const parsed = new DOMParser().parseFromString(html, "text/html");
+      const allowed = new Set([
+        "A", "B", "BLOCKQUOTE", "BR", "CODE", "DEL", "DIV", "EM",
+        "H1", "H2", "H3", "H4", "H5", "H6", "I", "LI", "OL", "P",
+        "PRE", "S", "STRIKE", "STRONG", "TABLE", "TBODY", "TD", "TH",
+        "THEAD", "TR", "U", "UL",
+      ]);
+      parsed.body.querySelectorAll("*").forEach((element) => {
+        if (!allowed.has(element.tagName)) {
+          element.replaceWith(...element.childNodes);
+          return;
+        }
+        Array.from(element.attributes).forEach((attribute) => {
+          if (element.tagName !== "A" || attribute.name.toLowerCase() !== "href") {
+            element.removeAttribute(attribute.name);
+            return;
+          }
+          try {
+            const url = new URL(attribute.value, window.location.href);
+            if (!["http:", "https:", "mailto:"].includes(url.protocol)) {
+              element.removeAttribute(attribute.name);
+            }
+          } catch (_) {
+            element.removeAttribute(attribute.name);
+          }
+        });
+      });
+      return parsed.body.innerHTML;
+    };
+
+    toolbar.addEventListener("mousedown", (event) => {
+      if (event.target.closest("[data-composer-cmd]")) {
+        saveRange();
+        event.preventDefault();
+      }
+    });
+    toolbar.addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-composer-cmd], [data-composer-ai-format]");
+      if (!button) return;
+      event.preventDefault();
+
+      if (button.hasAttribute("data-composer-ai-format")) {
+        const originalHtml = button.innerHTML;
+        button.disabled = true;
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Formatting...';
+        try {
+          const formatter = window.ResiHubContentFormatter;
+          if (!formatter?.formatEditorWithAI) {
+            throw new Error("Content formatter is unavailable. Reload and retry.");
+          }
+          await formatter.formatEditorWithAI(editor);
+        } catch (formatError) {
+          console.error("Format failed:", formatError);
+          alert(formatError.message || "Could not format content.");
+        } finally {
+          button.innerHTML = originalHtml;
+          button.disabled = false;
+        }
+        return;
+      }
+
+      const command = button.dataset.composerCmd;
+      if (command === "createLink") {
+        const dialog = window.ResiHubLinkDialog;
+        if (!dialog?.open) {
+          alert("Link editor is unavailable. Reload and retry.");
+          return;
+        }
+        const href = await dialog.open();
+        if (!href) {
+          savedRange = null;
+          return;
+        }
+        restoreRange();
+        document.execCommand("createLink", false, href);
+      } else if (command === "insertTable") {
+        insertTable();
+      } else {
+        restoreRange();
+        document.execCommand(command, false, null);
+      }
+      saveRange();
+    });
+    editor.addEventListener("paste", (event) => {
+      event.preventDefault();
+      const clipboard = event.clipboardData;
+      if (!clipboard) return;
+      const html = clipboard.getData("text/html");
+      document.execCommand(
+        html ? "insertHTML" : "insertText",
+        false,
+        html ? sanitizePaste(html) : clipboard.getData("text/plain"),
+      );
+    });
+    editor.addEventListener("input", () => {
+      const overLimit = (editor.innerText || "").length > 8000;
+      error.hidden = !overLimit;
+      error.textContent = overLimit
+        ? "Content limit is 8,000 characters. Shorten text before publishing."
+        : "";
+      editor.setAttribute("aria-invalid", String(overLimit));
+    });
   }
 
   function toggleVote(id) {
@@ -1499,10 +1641,34 @@
   async function publishPost(event) {
     event.preventDefault();
     const form = event.currentTarget;
+    const editor = document.getElementById("composerDetailsEditor");
+    const detailsField = document.getElementById("composerDetailsValue");
+    if (!editor || !detailsField || typeof window.deepCleanHTML !== "function" ||
+        typeof window.htmlToMarkdown !== "function") {
+      alert("Content editor is unavailable. Reload and retry.");
+      return;
+    }
+    detailsField.value = window.htmlToMarkdown(
+      window.deepCleanHTML(editor.innerHTML),
+    );
     const data = new FormData(form);
     const hubId = String(data.get("hub") || "");
     const hub = hubs.find((item) => item.id === hubId);
-    if (!data.get("headline")?.trim() || !data.get("summary")?.trim() || !data.get("details")?.trim()) return;
+    if (!data.get("headline")?.trim() || !data.get("summary")?.trim()) return;
+    if (!data.get("details")?.trim()) {
+      const error = document.getElementById("composerDetailsError");
+      error.textContent = "Add details before publishing.";
+      error.hidden = false;
+      editor.focus();
+      return;
+    }
+    if ((editor.innerText || "").length > 8000) {
+      const error = document.getElementById("composerDetailsError");
+      error.textContent = "Content limit is 8,000 characters. Shorten text before publishing.";
+      error.hidden = false;
+      editor.focus();
+      return;
+    }
     const now = new Date().toISOString();
     const id = `post-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     const post = normalizeSeedPost({
@@ -1553,6 +1719,10 @@
     updateHubBanner();
     closeComposer();
     form.reset();
+    document.getElementById("composerDetailsEditor").replaceChildren();
+    document.getElementById("composerDetailsEditor").setAttribute("aria-invalid", "false");
+    document.getElementById("composerDetailsError").hidden = true;
+    document.getElementById("composerDetailsError").textContent = "";
     selectComposerType("broadcast");
     composerContextCategory = "";
     render();
