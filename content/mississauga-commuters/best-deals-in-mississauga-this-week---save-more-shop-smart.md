@@ -4,10 +4,10 @@ title: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-mwefwfvj-0c6qbf7z"
-submission_id: "update-mx24ckwa-636digqc"
-last_checked: "2026-11-29"
+submission_id: "update-mx3gg9kk-ee4g38sq"
+last_checked: "2026-11-30"
 
-date: 2026-11-29T17:34:26.788Z
+date: 2026-11-30T16:01:00.924Z
 ---
 
 # Best Deals in Mississauga This Week - Save More, Shop Smart
@@ -29,7 +29,7 @@ date: 2026-11-29T17:34:26.788Z
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec4-img0-food.jpg" alt="Food on sale this week" title="Food on sale this week" class="lh-fluid-img">
 </figure></div>
 <div class="lh-text">
-Last checked: Nov 29, 2026. Black Friday ends Sun Nov 29, 2026. Cyber Monday is Mon Nov 30, 2026.
+Last checked: Nov 30, 2026. Black Friday ended Sun Nov 29, 2026. Cyber Monday is Mon Nov 30, 2026.
 
 TOP PICKS THIS WEEK
 
@@ -134,9 +134,8 @@ TOP PICKS THIS WEEK
   - **[https://www.costco.ca/p/-/hp-omnibook-5-next-gen-ai-oled-copilot-pc-16-in-laptop-intel-core-ultra-7-355—16gb-ram-512gb-ssd/4201015603](https://www.costco.ca/p/-/hp-omnibook-5-next-gen-ai-oled-copilot-pc-16-in-laptop-intel-core-ultra-7-355—16gb-ram-512gb-ssd/4201015603)**
 - **Apple iPad Air 11-inch, 128GB, M4 — $898.99, Costco**
   - **[https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/](https://cocoeast.ca/costco-weekly-sales-nov-16th-22nd-2026-ontario-atlantic-canada/)**
-- **ASUS VivoBook S16 16-inch touchscreen, AMD Ryzen AI 9 465, 32GB, 1TB SSD — $1,899, was $3,359, save $1,460, Best Buy — strongest Ollama pick here, 50 TOPS NPU, Radeon 880M graphics. Sold by PC Heaven through Best Buy Marketplace, so returns go through the seller. Sale ends Nov 29**
+- **ASUS Vivo Book S16 16-inch touchscreen, AMD Ryzen AI 9 465, 32GB, 1TB SSD — $1,899, was $3,359, save $1,460, Best Buy — strongest Ollama pick here, 50 TOPS NPU, Radeon 880M graphics. Sold by PC Heaven through Best Buy Marketplace, so returns go through the seller. Sale ends Dec 3**
 - **Acer Aspire 14-inch touchscreen, Intel Core Ultra 9 288V, 32GB, 1TB SSD — $1,599, was $1,999, 20% off, Best Buy — strong AI pick, 48 TOPS NPU. Sold by PC Heaven through Best Buy Marketplace, so returns go through the seller**
-- **Dell Pro 3 16-inch, Intel Core 5 330, 32GB, 512GB SSD — $1,849, was $3,309, Dell.ca — durable business build, smallest SSD of the three**
 
 **FLIPP OFFERS - MISSISSAUGA FLYERS THIS WEEK**
 
