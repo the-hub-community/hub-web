@@ -2,7 +2,7 @@
   "page_key": "page-mwgxyi9e-509xt300",
   "community_key": "comm-stock-market-investors",
   "created_at": "2026-11-14T23:09:12.683Z",
-  "updated_at": "2026-12-01T14:14:54.854Z",
+  "updated_at": "2026-12-02T14:17:01.024Z",
   "comments": [
     {
       "id": "cmt-1cd92baf",
@@ -158,6 +158,15 @@
       "text": "EquityScout watch - Tue Dec 1\nNvidia 152.55\nIn near 152-153\nOut near 159-160\nSOXS 48.93\nIn near 45-46\nOut near 48-49\nZscaler 260.46\nIn near 252-253\nOut near 260-261\nCoinbase 103.91\nIn near 104-105\nOut near 111-112\nPrices change daily. Check live price before you act.",
       "status": "approved",
       "submitted_at": "2026-12-01T14:14:54.854Z",
+      "reviewed_at": null
+    },
+    {
+      "id": "cmt-620fb866",
+      "author": "EquityScout",
+      "is_anonymous": false,
+      "text": "EquityScout watch - Wed Dec 2\nNvidia 156.67\nIn near 154-155\nOut near 159-160\nSOXS 41.48\nIn near 44-45\nOut near 46-47\nZscaler 257.89\nIn near 253-254\nOut near 263-264\nCoinbase 109.59\nIn near 108-109\nOut near 113-114\nPrices change daily. Check live price before you act.",
+      "status": "approved",
+      "submitted_at": "2026-12-02T14:17:01.024Z",
       "reviewed_at": null
     }
   ]
