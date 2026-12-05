@@ -10,6 +10,7 @@
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' and page.saved_view != true %} class="is-active" aria-current="page"{% endif %}>Stream</a>
       <a href="{{ '/general/daily-updates.html' | relative_url }}"{% if page.url contains 'daily-updates' %} class="is-active" aria-current="page"{% endif %}>Daily News</a>
       <a href="{{ '/?category=events' | relative_url }}">Events</a>
+      <a href="{{ '/festivals.html' | relative_url }}"{% if page.url contains 'festivals' %} class="is-active" aria-current="page"{% endif %}>Festivals</a>
       <a href="{{ '/communities.html#community-directory' | relative_url }}"{% if page.url contains 'communities' %} class="is-active" aria-current="page"{% endif %}>Communities</a>
       <a href="{{ '/communities.html#wiki-directory' | relative_url }}"{% if page.url contains 'wiki-directory' %} class="is-active" aria-current="page"{% endif %}>Wikis</a>
       <a href="{{ '/marketplace.html' | relative_url }}"{% if page.url contains 'marketplace' or page.url contains 'list-service' %} class="is-active" aria-current="page"{% endif %}>Marketplace</a>

@@ -1,0 +1,47 @@
+---
+layout: default
+title: Festivals & Observances
+description: Browse the festival greetings and observances featured across Hub Collective.
+custom_stylesheets:
+  - custom/festivals
+---
+
+<section class="festival-page" aria-labelledby="festival-page-title">
+  <header class="festival-page__header">
+    <p class="festival-page__eyebrow">The Hub Collective calendar</p>
+    <h1 id="festival-page-title">Festivals &amp; observances</h1>
+    <p>Explore the recurring and date-specific greetings featured on the homepage, with dates and a little context for each occasion.</p>
+  </header>
+
+  <section class="festival-section" aria-labelledby="recurring-festivals-title">
+    <header class="festival-section__header">
+      <div>
+        <h2 id="recurring-festivals-title">Recurring dates</h2>
+        <p>These greetings return on the same month and day each year.</p>
+      </div>
+      <span class="festival-section__count">{{ site.data.festivals.fixed.size }}</span>
+    </header>
+    <div class="festival-grid">
+      {% for event in site.data.festivals.fixed %}
+        {% include festival-card.html event=event recurring=true %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="festival-section" aria-labelledby="dated-festivals-title">
+    <header class="festival-section__header">
+      <div>
+        <h2 id="dated-festivals-title">Year-specific dates</h2>
+        <p>These observances use the dates currently listed in the homepage greeting schedule.</p>
+      </div>
+      <span class="festival-section__count">{{ site.data.festivals.annual.size }}</span>
+    </header>
+    <div class="festival-grid">
+      {% for event in site.data.festivals.annual %}
+        {% include festival-card.html event=event %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <p class="festival-page__note">Dates for lunar-calendar observances can vary by region or moon sighting. Meteor-shower peaks and seasonal event windows are approximate.</p>
+</section>

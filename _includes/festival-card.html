@@ -1,0 +1,36 @@
+{% assign festival = include.event %}
+{% assign start_date = festival.date | default: festival.start %}
+{% assign display_end = nil %}
+{% assign start_parts = start_date | split: '-' %}
+{% if start_date.size == 10 %}
+  {% assign display_start = start_date | date: "%b %-d, %Y" %}
+{% else %}
+  {% assign months = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}
+  {% assign month_number = start_parts[0] | plus: 0 %}
+  {% assign month_index = month_number | minus: 1 %}
+  {% assign day_number = start_parts[1] | plus: 0 %}
+  {% capture display_start %}{{ months[month_index] }} {{ day_number }}{% endcapture %}
+{% endif %}
+
+{% if festival.end %}
+  {% assign end_parts = festival.end | split: '-' %}
+  {% if festival.end.size == 10 %}
+    {% assign display_end = festival.end | date: "%b %-d, %Y" %}
+  {% else %}
+    {% assign end_month_number = end_parts[0] | plus: 0 %}
+    {% assign end_month_index = end_month_number | minus: 1 %}
+    {% assign end_day_number = end_parts[1] | plus: 0 %}
+    {% capture display_end %}{{ months[end_month_index] }} {{ end_day_number }}{% endcapture %}
+  {% endif %}
+{% endif %}
+
+<article class="festival-card">
+  <p class="festival-card__date">
+    {{ display_start | strip }}
+    {% if display_end %}<span aria-hidden="true">–</span><span class="sr-only"> through </span>{{ display_end | strip }}{% endif %}
+    {% if include.recurring %}<span class="festival-card__recurrence">Every year</span>{% endif %}
+  </p>
+  <p class="festival-card__eyebrow">{{ festival.eyebrow | escape }}</p>
+  <h3>{{ festival.title | escape }}</h3>
+  <p class="festival-card__description">{{ festival.subtitle | escape }}</p>
+</article>

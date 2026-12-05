@@ -1,0 +1,138 @@
+.festival-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 0 32px;
+}
+
+.festival-page__header {
+  margin: 0 0 32px;
+  border-bottom: 1px solid var(--civic-border);
+  padding: 0 0 24px;
+}
+
+.festival-page__eyebrow,
+.festival-card__eyebrow {
+  margin: 0 0 6px;
+  color: var(--civic-cobalt);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.festival-page__header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -.035em;
+}
+
+.festival-page__header > p:last-child {
+  max-width: 68ch;
+  margin: 10px 0 0;
+  color: var(--civic-muted);
+}
+
+.festival-section {
+  margin: 0 0 36px;
+}
+
+.festival-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 14px;
+}
+
+.festival-section__header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.festival-section__header p {
+  margin: 3px 0 0;
+  color: var(--civic-muted);
+}
+
+.festival-section__count {
+  min-width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--civic-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--civic-muted);
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+
+.festival-card {
+  min-width: 0;
+  border: 1px solid var(--civic-border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 16px;
+}
+
+.festival-card__date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 18px;
+  color: var(--civic-muted);
+  font-size: .8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.festival-card__recurrence {
+  margin-left: auto;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--civic-cobalt);
+  padding: 3px 8px;
+  font-size: .7rem;
+}
+
+.festival-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.festival-card__description {
+  margin: 0;
+  color: var(--civic-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.festival-page__note {
+  border-left: 3px solid var(--civic-border);
+  margin: 0;
+  color: var(--civic-muted);
+  padding: 4px 0 4px 12px;
+  font-size: .85rem;
+}
+
+@media (max-width: 600px) {
+  .festival-page {
+    padding-top: 0;
+  }
+
+  .festival-page__header {
+    margin-bottom: 24px;
+  }
+
+  .festival-section__header {
+    align-items: flex-start;
+  }
+}

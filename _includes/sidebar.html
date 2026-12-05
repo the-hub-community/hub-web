@@ -13,6 +13,10 @@
         <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-regular fa-calendar"></i></span>
         <span class="sidebar-nav__label-text">Events</span>
       </a>
+      <a href="{{ '/festivals.html' | relative_url }}" class="sidebar-nav__item{% if page.url contains 'festivals' %} is-active{% endif %}"{% if page.url contains 'festivals' %} aria-current="page"{% endif %}>
+        <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+        <span class="sidebar-nav__label-text">Festivals</span>
+      </a>
       <a href="{{ '/communities.html#community-directory' | relative_url }}" class="sidebar-nav__item{% if page.url contains 'communities' %} is-active{% endif %}">
         <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></span>
         <span class="sidebar-nav__label-text">Communities</span>

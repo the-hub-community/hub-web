@@ -678,8 +678,8 @@
   function categoryActivity() {
     const categories = CATEGORY_DEFINITIONS.map((category) => {
       const categoryPosts = posts.filter((post) => categoryForFeed(post) === category.id);
-      const categoryWikis = (seed.wikis || []).filter((wiki) => wikiCategory(wiki) === category.id);
-      const categoryHubs = hubs.filter((hub) => (hub.category || "more") === category.id);
+      const categoryWikis = (seed.wikis || []).filter((wiki) => wikiCategory(wiki) === category.id && wiki.url);
+      const categoryHubs = hubs.filter((hub) => (hub.category || "more") === category.id && hub.url);
       const newCount = categoryNewCount(category.id, categoryPosts);
       return {
         ...category,
@@ -1019,16 +1019,22 @@
     const activity = categoryActivity();
     const tiles = document.getElementById("categoryTiles");
     const citySelect = document.getElementById("homeCitySelect");
+    const categoryTitle = document.getElementById("categoryHomeTitle");
+    const globalStreamHeading = document.getElementById("globalStreamHeading");
     syncCitySelect(citySelect, activeCity);
     document.querySelector("[data-clear-category]").hidden = !activeCategory;
+    categoryTitle.textContent = activeCategory ? categoryLabel(activeCategory) : "Browse by category";
+    tiles.hidden = Boolean(activeCategory);
+    globalStreamHeading.hidden = Boolean(activeCategory);
     tiles.innerHTML = activity.categories.map((category) => {
       const itemMeta = category.postCount
-        ? `${category.postCount} ${category.postCount === 1 ? "item" : "items"} · ${category.newCount} new`
+        ? `${category.count} ${category.count === 1 ? "item" : "items"} · ${category.newCount} new`
         : `${category.communityCount} ${category.communityCount === 1 ? "hub" : "hubs"}${category.wikiCount ? ` · ${category.wikiCount} ${category.wikiCount === 1 ? "guide" : "guides"}` : ""}`;
       const selected = activeCategory === category.id;
-      return `<button type="button" class="civic-category-tile${selected ? " is-active" : ""}" data-open-category="${category.id}" aria-pressed="${selected}" aria-label="${selected ? "Show all categories" : `Filter by ${escapeHtml(category.name)}`}">
+      return `<button type="button" class="civic-category-tile${selected ? " is-active" : ""}" data-open-category="${category.id}" aria-pressed="${selected}" aria-label="${selected ? "Show all categories" : `Filter by ${escapeHtml(category.name)}. ${escapeHtml(category.description)}. ${escapeHtml(itemMeta)}.`}">
         <span class="civic-category-tile__top"><span class="civic-category-tile__icon"><i class="fa-solid ${category.icon}" aria-hidden="true"></i></span></span>
-        <h3>${escapeHtml(category.name)}</h3>
+        <h3>${escapeHtml(category.name)}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></h3>
+        <span class="civic-category-tile__description">${escapeHtml(category.description)}</span>
         <span class="civic-category-tile__count">${escapeHtml(itemMeta)}</span>
       </button>`;
     }).join("");
@@ -1044,6 +1050,7 @@
     if (activeCategory) markCategoryVisited(activeCategory);
     showFeedPage();
     render();
+    window.scrollTo(0, 0);
   }
 
   function openHomeFeed() {
