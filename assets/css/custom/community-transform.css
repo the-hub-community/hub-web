@@ -93,6 +93,7 @@
   background: var(--surface-container-lowest, #fff); color: var(--on-surface, #1f2937); text-decoration: none; font: inherit; cursor: pointer;
 }
 .wiki-render { background: var(--surface-container-lowest, #fff); border: 1px solid var(--border-subtle, #dde3ec); border-radius: 16px; padding: clamp(20px, 4vw, 36px); }
+.content-card > .wiki-render { padding-inline: clamp(16px, 4vw, 36px) !important; }
 .wiki-render > h1 { border: 0; padding: 0; margin: 0 0 16px; font-size: clamp(2rem, 5vw, 3rem); }
 .wiki-render h2 { border: 0; margin-top: 28px; padding: 12px 0 8px; border-bottom: 1px solid var(--border-subtle, #dde3ec); }
 .wiki-render .lh-align-center { border-radius: 14px; overflow: hidden; }

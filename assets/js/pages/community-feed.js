@@ -182,7 +182,7 @@
     const hasExternalComments = Boolean(
       pageKey &&
       communityKey &&
-      (post.pageUrl || seedPost?.pageUrl),
+      (post.pageUrl || seedPost?.pageUrl || ["wiki", "guide-update"].includes(normalizedType)),
     );
     return {
       ...post,
