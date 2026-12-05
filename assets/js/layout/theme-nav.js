@@ -600,7 +600,7 @@ function initGlobalLightbox() {
   document.addEventListener("click", (e) => {
     // Catches images in wiki pages, marketplace detail galleries, and standard content blocks
     const targetImg = e.target.closest(
-      ".detail-gallery__hero img, .wiki-render img, .lh-content-body img",
+      ".detail-gallery__hero img, .wiki-render img, .lh-content-body img, .civic-detail-prose img, .civic-post-image img",
     );
 
     if (

@@ -3,7 +3,7 @@
   if (window.ResiHubContentFormatter) return;
 
   const allowedTags = new Set([
-    "A", "B", "BLOCKQUOTE", "BR", "CODE", "EM", "H1", "H2", "H3", "H4",
+    "A", "B", "BLOCKQUOTE", "BR", "CODE", "EM", "H1", "H2", "H3", "H4", "IMG",
     "H5", "H6", "HR", "I", "IFRAME", "LI", "OL", "P", "PRE", "SECTION",
     "SPAN", "STRONG", "S", "DEL", "STRIKE", "U", "UL", "DIV", "TABLE", "THEAD", "TBODY",
     "TR", "TH", "TD",
@@ -16,8 +16,9 @@
     /^(?:Price|Address|Website|Map|Date|Time|Location|What to try):?$/i;
 
   function safeUrl(value) {
+    if (!value) return "";
     try {
-      const url = new URL(value);
+      const url = new URL(value, document.baseURI);
       return url.protocol === "http:" || url.protocol === "https:"
         ? url.href
         : "";
@@ -87,9 +88,19 @@
         const href = element.tagName === "A"
           ? safeUrl(element.getAttribute("href") || "")
           : "";
+        const imageSrc = element.tagName === "IMG"
+          ? safeUrl(element.getAttribute("src") || "")
+          : "";
+        const imageAlt = element.tagName === "IMG"
+          ? element.getAttribute("alt") || ""
+          : "";
         const iframeSrc = element.tagName === "IFRAME"
           ? safeUrl(element.getAttribute("src") || "")
           : "";
+        if (element.tagName === "IMG" && !imageSrc) {
+          element.remove();
+          return;
+        }
         const safeIframe = iframeSrc
           ? ["www.youtube.com", "youtube.com", "player.vimeo.com"].includes(
               new URL(iframeSrc).hostname,
@@ -116,6 +127,10 @@
             element.target = "_blank";
             element.rel = "noopener noreferrer";
           }
+        } else if (element.tagName === "IMG") {
+          element.src = imageSrc;
+          element.alt = imageAlt;
+          element.loading = "lazy";
         } else if (element.tagName === "IFRAME") {
           element.src = iframeSrc;
           element.title = "Embedded video";

@@ -168,7 +168,7 @@
       type: normalizedType,
       title,
       summary: readableText(post.summary).replace(/\s+/g, " ").trim(),
-      details: readableText(post.details),
+      details: decodeText(post.source || post.details),
       hub: decodeText(post.hub),
       category: isRetailDeal ? "deals" : isEvent ? "events" : resolvePrimaryCategory(post),
       listingType: isRetailDeal ? "Local Deals" : post.listingType,
@@ -249,7 +249,8 @@
   }
 
   function isSamplePost(post) {
-    return String(post?.id || "").startsWith("seed-");
+    const id = String(post?.id || "");
+    return id.startsWith("seed-") || id === "marketplace-solid-wood-entry-bench";
   }
 
   async function postAction(post, action, extra) {
