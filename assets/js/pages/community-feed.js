@@ -79,7 +79,28 @@
       console.error("Could not load saved community posts.", error);
       showPersistenceWarning(error, false);
     }
-    if (!posts.length) posts = (seed.posts || []).map(normalizeSeedPost);
+    if (!posts.length) {
+      posts = (seed.posts || []).map(normalizeSeedPost);
+    } else {
+      const currentSeedPosts = new Map((seed.posts || [])
+        .filter((post) => String(post.id || "").startsWith("civic-seed-"))
+        .map((post) => [String(post.id), post]));
+      posts = posts.map((post) => {
+        const id = String(post.id || "");
+        const currentSeed = currentSeedPosts.get(id);
+        if (!currentSeed) return post;
+        currentSeedPosts.delete(id);
+        const merged = { ...post, ...currentSeed };
+        ["upvotes", "replies", "saved", "voted", "pinned", "resolved"].forEach((key) => {
+          if (post[key] !== undefined) merged[key] = post[key];
+        });
+        return merged;
+      });
+      const savedIds = new Set(posts.map((post) => String(post.id || "")));
+      const newSeedPosts = Array.from(currentSeedPosts.values())
+        .filter((post) => !savedIds.has(String(post.id)));
+      posts = [...newSeedPosts.map(normalizeSeedPost), ...posts];
+    }
     posts = posts
       .map((post) => normalizeSeedPost(post))
       .filter((post) => !isSamplePost(post) && isPostWithinVisibilityWindow(post));
@@ -146,7 +167,7 @@
     const topic = `${title} ${readableText(post.summary)}`.toLowerCase();
     const isRetailDeal = /\bamazon appliances\b|\bflipkart\b|\bajio winterwear\b|\bblack friday\b|\bhay!\s*offer\b/i.test(topic);
     const isEvent = post.category !== "deals" &&
-      /\bchristmas market\b|\bfestival of trees\b|\blight up the port\b|\bsanta claus parade\b|\byuvan shankar raja\b|\bsufi qawwali\b|\bdastkari haat\b|\bconcert\b|\bparade\b|\bfestival\b|\bmarket\b/i.test(topic);
+      /\bchristmas market\b|\bchristmas in the village\b|\bseasons christmas show\b|\bfestival of trees\b|\blight up the port\b|\bsanta claus parade\b|\byuvan shankar raja\b|\bsufi qawwali\b|\bdastkari haat\b|\bconcert\b|\bparade\b|\bfestival\b|\bmarket\b/i.test(topic);
     const normalizedType = isRetailDeal
       ? "listing"
       : post.type === "evergreen" ? "wiki" : post.type;
@@ -311,9 +332,15 @@
       const payload = await response.json();
       if (!Array.isArray(payload.posts)) return;
       const serverPosts = payload.posts.filter((post) => !isSamplePost(post));
-      const byId = new Map(serverPosts.map((post) => [post.id, normalizeSeedPost(post)]));
+      const civicSeedIds = new Set((seed.posts || [])
+        .filter((post) => String(post.id || "").startsWith("civic-seed-"))
+        .map((post) => String(post.id)));
+      const byId = new Map(serverPosts
+        .filter((post) => !civicSeedIds.has(String(post.id)))
+        .map((post) => [post.id, normalizeSeedPost(post)]));
       posts = posts.map((post) => byId.get(post.id) || post);
       serverPosts.forEach((post) => {
+        if (civicSeedIds.has(String(post.id))) return;
         if (!posts.some((item) => item.id === post.id)) posts.unshift(normalizeSeedPost(post));
       });
       posts = posts.filter(isPostWithinVisibilityWindow);
@@ -637,14 +664,18 @@
     return CATEGORY_IDS.has(post.category) ? post.category : "more";
   }
 
+  function wikiCategory(wiki) {
+    if (CATEGORY_IDS.has(wiki.category)) return wiki.category;
+    const topic = `${wiki.title || ""} ${wiki.category || ""}`.toLowerCase();
+    if (/rockies|india.*canada|travel|itinerar/.test(topic)) return "travel";
+    if (/stock|invest/.test(topic)) return "stocks";
+    if (/food|recipe|cuisine/.test(topic)) return "food";
+    if (/education|course|school|learning/.test(topic)) return "education";
+    if (/photography/.test(topic)) return "more";
+    return "more";
+  }
+
   function categoryActivity() {
-    const wikiCategory = (wiki) => {
-      if (CATEGORY_IDS.has(wiki.category)) return wiki.category;
-      const title = String(wiki.title || "").toLowerCase();
-      if (/rockies|india.*canada|travel/.test(title)) return "travel";
-      if (/photography/.test(title)) return "more";
-      return "more";
-    };
     const categories = CATEGORY_DEFINITIONS.map((category) => {
       const categoryPosts = posts.filter((post) => categoryForFeed(post) === category.id);
       const categoryWikis = (seed.wikis || []).filter((wiki) => wikiCategory(wiki) === category.id);
@@ -668,6 +699,27 @@
         return itemCountB - itemCountA || a.name.localeCompare(b.name);
       });
     return { categories };
+  }
+
+  function categoryResources(categoryId) {
+    if (!categoryId) return [];
+    const wikiCards = (seed.wikis || [])
+      .filter((wiki) => wikiCategory(wiki) === categoryId && wiki.url)
+      .map((wiki) => resourceCard(wiki.title, "Community guide", wiki.url, "Wiki guide"));
+    const hubCards = hubs
+      .filter((hub) => (hub.category || "more") === categoryId && hub.url)
+      .map((hub) => resourceCard(hub.name, hub.purpose || "Local updates and shared community knowledge.", hub.url, "Community hub"));
+    return [...wikiCards, ...hubCards];
+  }
+
+  function resourceCard(title, summary, url, label) {
+    return `<article class="civic-card civic-resource-card">
+      <div class="civic-card__body">
+        <div class="civic-card__meta"><span>${escapeHtml(label)}</span></div>
+        <h2><a href="${escapeHtml(url)}">${escapeHtml(title)}</a></h2>
+        <p>${escapeHtml(summary)}</p>
+      </div>
+    </article>`;
   }
 
   function categoryNewCount(categoryId, categoryPosts) {
@@ -714,7 +766,7 @@
     let list = posts.filter((post) =>
       matchesHubScope(post) &&
       (!savedOnly || post.saved) &&
-      (activeCategory || (post.type !== "wiki" && post.category !== "deals")) &&
+      (activeCategory || activeType === "deals" || (post.type !== "wiki" && post.category !== "deals")) &&
       (!activeCategory || categoryForFeed(post) === activeCategory) &&
       (!activeCity || post.city === activeCity),
     );
@@ -1029,10 +1081,13 @@
     topWindowControl.hidden = activeSort !== "top";
     topWindowSelect.value = String(topWindowDays);
     const list = filteredPosts();
-    document.getElementById("resultCount").textContent = `${list.length} post${list.length === 1 ? "" : "s"}`;
+    const resources = categoryResources(activeCategory);
+    document.getElementById("resultCount").textContent = resources.length
+      ? `${list.length + resources.length} result${list.length + resources.length === 1 ? "" : "s"}`
+      : `${list.length} post${list.length === 1 ? "" : "s"}`;
     const grid = document.getElementById("feedGrid");
-    grid.innerHTML = list.map(card).join("");
-    document.getElementById("feedEmpty").hidden = list.length !== 0;
+    grid.innerHTML = [...resources, ...list.map(card)].join("");
+    document.getElementById("feedEmpty").hidden = list.length + resources.length !== 0;
     observeReplyCounts(grid, list);
     bindImageFallbacks();
     renderPinned();

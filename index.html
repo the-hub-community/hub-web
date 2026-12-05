@@ -235,11 +235,29 @@ saved_view: false
         {% when 'comm-delhi-events-festive-deals' %}{% assign seed_hub_category = 'events' %}
       {% endcase %}
       {% assign seed_hub_members = hub.member_count | default: 0 | plus: 0 %}
-      {"id":"{{ seed_hub_id }}","name":"{{ seed_hub_name | escape }}","purpose":"{{ hub.tagline | default: 'Local updates and shared community knowledge.' | escape }}","type":"{{ hub.hub_type | default: 'regional' }}","category":"{{ seed_hub_category }}"{% if seed_hub_members > 0 %},"members":{{ seed_hub_members }}{% endif %}}{% unless forloop.last %},{% endunless %}
+      {"id":"{{ seed_hub_id }}","name":"{{ seed_hub_name | escape }}","url":{{ hub.url | relative_url | jsonify }},"purpose":"{{ hub.tagline | default: 'Local updates and shared community knowledge.' | escape }}","type":"{{ hub.hub_type | default: 'regional' }}","category":"{{ seed_hub_category }}"{% if seed_hub_members > 0 %},"members":{{ seed_hub_members }}{% endif %}}{% unless forloop.last %},{% endunless %}
     {% endfor %}
+    {% assign seed_travel_hub_exists = hub_pages | where: "community_key", "comm-travel-community" | size %}
+    {% assign seed_general_hub_exists = hub_pages | where_exp: "hub", "hub.community_key == 'comm-general' or hub.title == 'General'" | size %}
+    {% assign seed_hub_separator = false %}
+    {% if hub_pages.size > 0 %}{% assign seed_hub_separator = true %}{% endif %}
+    {% if seed_travel_hub_exists == 0 %}
+      {% if seed_hub_separator %},{% endif %}
+      {"id":"comm-travel-community","name":"Travel & Itineraries","url":{{ '/content/canadian-rockies-family-adventure/' | relative_url | jsonify }},"purpose":"Travel planning and shared itineraries.","type":"interest","category":"travel"}
+      {% assign seed_hub_separator = true %}
+    {% endif %}
+    {% if seed_general_hub_exists == 0 %}
+      {% if seed_hub_separator %},{% endif %}
+      {"id":"comm-general","name":"General","url":{{ '/communities.html' | relative_url | jsonify }},"purpose":"General community listings and local updates.","type":"regional","category":"more"}
+    {% endif %}
   ],
   "posts": [
     {% assign post_index = 0 %}
+    {"id":"civic-seed-stock-q4-etf-tax","pageKey":"civic-seed-stock-q4-etf-tax","communityKey":"comm-stock-market-investors","type":"update","category":"stocks","hub":"Stock Market Investors","hubId":"comm-stock-market-investors","city":"Mississauga","title":"Q4 ETF distributions and year-end tax planning","summary":"What are you comparing for Q4 2026: broad-index ETFs, dividend funds, or cash? Share how you are thinking about distributions and year-end tax slips. General discussion, not financial advice.","details":"","author":"Stock Market Investors","createdAt":"2026-12-04T15:00:00Z","tags":["ETF","Q4","tax"],"upvotes":0,"replies":[],"saved":false,"status":"Active"},
+    {"id":"civic-seed-mississauga-transit-thread","pageKey":"civic-seed-mississauga-transit-thread","communityKey":"comm-mississauga-commuters","type":"update","category":"notices","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Mississauga-to-Union winter commute: which routes are working?","summary":"With winter service changes approaching, which Mississauga-to-Union route and departure times have been most reliable? Share transfer and GO train observations with other commuters.","details":"","author":"Mississauga Commuters","createdAt":"2026-12-04T14:00:00Z","tags":["transit","commute","GO"],"upvotes":0,"replies":[],"saved":false,"status":"Active"},
+    {"id":"civic-seed-travel-rockies-planning","pageKey":"civic-seed-travel-rockies-planning","communityKey":"comm-travel-community","type":"ask","category":"travel","hub":"Travel & Itineraries","hubId":"comm-travel-community","city":"Mississauga","title":"Planning a family Canadian Rockies trip","summary":"We are planning a family Rockies trip for next summer. Which stops, reservation windows, or kid-friendly breaks should we compare before settling on an itinerary?","details":"","author":"Travel & Itineraries","createdAt":"2026-12-04T13:00:00Z","tags":["travel","Canadian Rockies","family"],"upvotes":0,"replies":[],"saved":false,"status":"Active"},
+    {"id":"civic-seed-veg-foodies-recipe-swap","pageKey":"civic-seed-veg-foodies-recipe-swap","communityKey":"comm-veg-foodies","type":"offer","category":"food","hub":"Veg Foodies","hubId":"comm-veg-foodies","city":"Mississauga","title":"Veg Foodies: batch-cook recipe swap","summary":"I can share a simple batch-cook plan and coordinate a recipe swap. What vegetarian dishes freeze well and reheat for busy weeknights?","details":"","author":"Veg Foodies","createdAt":"2026-12-04T12:00:00Z","tags":["vegetarian","recipes","community"],"upvotes":0,"replies":[],"saved":false,"status":"Active"}
+    {% assign post_index = 4 %}
     {% for hub in hub_pages %}
       {% assign hub_name = hub.condo | default: hub.title %}
       {% assign hub_id = hub.community_key | default: hub_name | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' %}
@@ -252,7 +270,9 @@ saved_view: false
           {% if post_title_lower contains 'amazon appliances' or post_title_lower contains 'flipkart' or post_title_lower contains 'ajio' or post_title_lower contains 'black friday' or post_title_lower contains 'hay! offer' or post_title_lower contains 'sale' or post_title_lower contains 'deals' %}
             {% assign post_feed_type = 'listing' %}
             {% assign post_feed_category = 'deals' %}
-          {% elsif post_title_lower contains 'christmas market' or post_title_lower contains 'festival of trees' or post_title_lower contains 'light up the port' or post_title_lower contains 'santa claus parade' or post_title_lower contains 'yuvan shankar raja' or post_title_lower contains 'sufi qawwali' or post_title_lower contains 'dastkari haat' or post_title_lower contains 'concert' or post_title_lower contains 'parade' or post_title_lower contains 'festival' or post_title_lower contains 'market' %}
+          {% elsif post_title_lower contains 'top online courses' %}
+            {% assign post_feed_category = 'education' %}
+          {% elsif post_title_lower contains 'christmas in the village' or post_title_lower contains 'seasons christmas show' or post_title_lower contains 'christmas market' or post_title_lower contains 'festival of trees' or post_title_lower contains 'light up the port' or post_title_lower contains 'santa claus parade' or post_title_lower contains 'yuvan shankar raja' or post_title_lower contains 'sufi qawwali' or post_title_lower contains 'dastkari haat' or post_title_lower contains 'concert' or post_title_lower contains 'parade' or post_title_lower contains 'festival' or post_title_lower contains 'market' %}
             {% assign post_feed_category = 'events' %}
           {% endif %}
           {% if post_index > 0 %},{% endif %}
@@ -292,6 +312,12 @@ saved_view: false
       {% assign wiki_feed_category = 'more' %}
       {% if wiki_title_lower contains 'rockies' or wiki_title_lower contains 'india' or wiki_title_lower contains 'travel' %}
         {% assign wiki_feed_category = 'travel' %}
+      {% elsif guide.wiki_category contains 'Stock' or guide.wiki_category contains 'Invest' %}
+        {% assign wiki_feed_category = 'stocks' %}
+      {% elsif guide.wiki_category contains 'Food' %}
+        {% assign wiki_feed_category = 'food' %}
+      {% elsif guide.wiki_category contains 'Education' %}
+        {% assign wiki_feed_category = 'education' %}
       {% elsif wiki_title_lower contains 'photography' %}
         {% assign wiki_feed_category = 'more' %}
       {% elsif guide.wiki_category contains 'Travel' %}

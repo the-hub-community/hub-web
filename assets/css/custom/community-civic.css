@@ -110,6 +110,8 @@ button, input, select, textarea { font: inherit; }
 .civic-card__meta { min-height: 20px; display: flex; align-items: flex-start; gap: 6px; color: var(--civic-muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
 .civic-card h2 { margin: 10px 0 8px; font-size: 1.15rem; text-wrap: balance; }
 .civic-card h2 button { border: 0; padding: 0; background: transparent; color: var(--civic-ink); font: inherit; font-weight: 800; text-align: left; cursor: pointer; }
+.civic-resource-card h2 a { color: var(--civic-ink); font-weight: 800; text-decoration: none; }
+.civic-resource-card h2 a:hover, .civic-resource-card h2 a:focus-visible { text-decoration: underline; }
 .civic-card__body > p { display: -webkit-box; margin: 0 0 12px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: var(--civic-muted); line-height: 1.55; }
 .civic-card__footer { display: flex; align-items: center; gap: 4px; min-height: 48px; border-top: 1px solid var(--civic-border); padding: 6px 10px; }
 .civic-card__footer button { min-height: 36px; border: 0; background: transparent; color: var(--civic-muted); padding: 0 8px; font-weight: 750; cursor: pointer; }
