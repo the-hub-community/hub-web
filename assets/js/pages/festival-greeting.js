@@ -67,6 +67,10 @@
         subtitleEl.textContent = festival.subtitle;
         subtitleEl.hidden = false;
       }
+      const workspaceHeader = titleEl.closest(".civic-workspace-heading");
+      if (workspaceHeader) {
+        workspaceHeader.dataset.festivalTheme = festival.theme || "celebration";
+      }
       const heroEl = titleEl.closest(".community-hero");
       if (heroEl && festival.theme) {
         heroEl.dataset.festivalTheme = festival.theme;
