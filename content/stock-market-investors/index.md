@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Stock Market Investors - Daily Analysis, Portfolios and Learning"
-condo: "stock-market-investors"
+condo: "Stock Market Investors"
 community_key: "comm-stock-market-investors"
 hub_type: interest
 page_key: "page-mwgxus2m-ngbmflig"

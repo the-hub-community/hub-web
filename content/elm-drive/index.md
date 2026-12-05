@@ -3,6 +3,7 @@ layout: default
 title: "Welcome to Elm Drive"
 condo: "Elm Drive"
 community_key: "comm-elm-drive"
+hub_type: local
 page_key: "page-elm-drive-home"
 date: 2026-10-24T04:39:20.753Z
 ---

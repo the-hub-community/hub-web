@@ -3,6 +3,8 @@ layout: default
 title: "Vegetarian eateries in GTA"
 condo: "Veg Foodies"
 community_key: "comm-veg-foodies"
+hub_type: interest
+community_category: food
 page_key: "page-mvn5guo0-1qq6ds7j"
 date: 2026-10-25T12:36:56.081Z
 ---

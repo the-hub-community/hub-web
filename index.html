@@ -4,7 +4,7 @@ title: All Community Hubs
 saved_view: false
 ---
 
-<main class="civic-feed" id="civicFeed">
+<div class="civic-feed" id="civicFeed">
   <aside class="civic-mobile-hubs" id="mobileHubSwitcher" aria-label="Community hubs"></aside>
 
   <section class="civic-stream">
@@ -12,8 +12,8 @@ saved_view: false
     <header class="civic-workspace-heading">
       <div>
         <p class="civic-eyebrow" id="workspaceGreetingEyebrow">The Hub Collective</p>
-        <h1 id="workspaceGreetingTitle">Useful, local, and worth your attention.</h1>
-        <p id="workspaceGreetingSubtitle" hidden></p>
+        <h1 id="workspaceGreetingTitle">One community, worldwide</h1>
+        <p id="workspaceGreetingSubtitle">Local civic information, conversations, and upcoming events.</p>
       </div>
       <label class="civic-scope-switcher">
         <span>Hub scope</span>
@@ -23,38 +23,17 @@ saved_view: false
         </select>
       </label>
     </header>
-    <header class="civic-hub-banner" id="hubBanner">
-      <div class="civic-hub-banner__copy">
-        <p class="civic-hub-banner__location" id="hubLocation">A global civic community network</p>
-        <h1 id="hubTitle">One community, worldwide</h1>
-        <p id="hubPurpose">Discover local deals, events, food, learning and neighborhood notices.</p>
-      </div>
-      <div class="civic-hub-banner__cover" id="hubCover" role="img" aria-label="Community neighborhood"></div>
-    </header>
-
     <section class="civic-pinned" id="pinnedBroadcast" aria-label="Urgent civic alert" hidden></section>
 
-    <section class="civic-category-home" id="categoryHome" aria-labelledby="categoryHomeTitle" hidden>
+    <section class="civic-category-home" id="categoryHome" aria-labelledby="categoryHomeTitle">
       <header class="civic-category-heading">
-        <div><p class="civic-eyebrow">One network · many neighborhoods</p><h2 id="categoryHomeTitle">Explore the community</h2>
-          <p>Find what matters across our global civic network.</p></div>
+        <div><h2 id="categoryHomeTitle">Browse by category</h2></div>
         <label class="civic-city-preference"><span>Filter by city</span>
           <select id="homeCitySelect" aria-label="Filter by city"><option value="">All cities</option></select>
         </label>
+        <button type="button" class="civic-all-categories" data-clear-category hidden>All Categories</button>
       </header>
       <div class="civic-category-grid" id="categoryTiles" aria-live="polite"></div>
-    </section>
-
-    <section class="civic-category-view" id="categoryView" aria-labelledby="categoryFeedTitle" hidden>
-      <header class="civic-category-feed-heading">
-        <div><p class="civic-eyebrow">Community category</p><h2 id="categoryFeedTitle"></h2><p id="categoryFeedDescription"></p></div>
-        <button type="button" class="civic-add-category" id="categoryAddButton" data-share-post-open aria-label="Create a post in this category">+</button>
-      </header>
-      <section class="civic-trending" id="categoryTrending" aria-label="Trending this week"></section>
-      <label class="civic-city-filter" id="categoryCityFilter">
-        <span>Filter by city</span>
-        <select id="categoryCitySelect" aria-label="Filter category feed by city"><option value="">All cities</option></select>
-      </label>
     </section>
 
     <header class="civic-stream-heading" id="globalStreamHeading">
@@ -71,6 +50,7 @@ saved_view: false
         <button type="button" data-type="discussion">Discussions</button>
         <button type="button" data-type="event">Events</button>
         <button type="button" data-type="request">Requests</button>
+        <button type="button" data-type="deals">Deals</button>
       </div>
       <div class="civic-toolbar__meta">
         <span id="resultCount" class="civic-result-count">0 posts</span>
@@ -126,7 +106,7 @@ saved_view: false
       <div id="contextWikis" class="civic-context-list"></div>
     </section>
   </aside>
-</main>
+</div>
 
 <section class="civic-post-page" id="postPage" aria-label="Post details" hidden>
   <nav class="civic-breadcrumbs civic-post-breadcrumbs" id="postBreadcrumbs" aria-label="Breadcrumb"></nav>
@@ -243,7 +223,19 @@ saved_view: false
   "hubs": [
     {% assign hub_pages = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | where_exp: "p", "p.wiki_category == nil or p.wiki_category == ''" | where_exp: "p", "p.content_kind == nil or p.content_kind != 'event-roundup'" | sort: "title" %}
     {% for hub in hub_pages %}
-      {"id":"{{ hub.community_key | default: hub.title | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' }}","name":"{{ hub.condo | default: hub.title | escape }}","purpose":"{{ hub.tagline | default: 'Local updates and shared community knowledge.' | escape }}","type":"{{ hub.hub_type | default: 'regional' }}","category":"{{ hub.community_category | default: '' }}","members":{{ hub.member_count | default: 0 }}}{% unless forloop.last %},{% endunless %}
+      {% assign seed_hub_id = hub.community_key | default: hub.title | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' %}
+      {% assign seed_hub_name = hub.condo | default: hub.title %}
+      {% assign seed_hub_category = hub.community_category | default: '' %}
+      {% case seed_hub_id %}
+        {% when 'comm-stock-market-investors' %}{% assign seed_hub_name = 'Stock Market Investors' %}{% assign seed_hub_category = 'stocks' %}
+        {% when 'comm-education-kids-activities' %}{% assign seed_hub_category = 'education' %}
+        {% when 'comm-veg-foodies' %}{% assign seed_hub_category = 'food' %}
+        {% when 'comm-gta-events' %}{% assign seed_hub_category = 'events' %}
+        {% when 'comm-photography-collective' %}{% assign seed_hub_category = 'more' %}
+        {% when 'comm-delhi-events-festive-deals' %}{% assign seed_hub_category = 'events' %}
+      {% endcase %}
+      {% assign seed_hub_members = hub.member_count | default: 0 | plus: 0 %}
+      {"id":"{{ seed_hub_id }}","name":"{{ seed_hub_name | escape }}","purpose":"{{ hub.tagline | default: 'Local updates and shared community knowledge.' | escape }}","type":"{{ hub.hub_type | default: 'regional' }}","category":"{{ seed_hub_category }}"{% if seed_hub_members > 0 %},"members":{{ seed_hub_members }}{% endif %}}{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ],
   "posts": [
@@ -254,8 +246,17 @@ saved_view: false
       {% assign hub_posts = site.pages | where: "community_key", hub_id %}
       {% for post in hub_posts %}
         {% if post.path contains '/broadcasts/' or post.layout == 'broadcast' or post.layout == 'notification' %}
+          {% assign post_title_lower = post.title | downcase %}
+          {% assign post_feed_type = post.layout | default: 'broadcast' %}
+          {% assign post_feed_category = post.notice_category | default: post.category | default: '' %}
+          {% if post_title_lower contains 'amazon appliances' or post_title_lower contains 'flipkart' or post_title_lower contains 'ajio' or post_title_lower contains 'black friday' or post_title_lower contains 'hay! offer' or post_title_lower contains 'sale' or post_title_lower contains 'deals' %}
+            {% assign post_feed_type = 'listing' %}
+            {% assign post_feed_category = 'deals' %}
+          {% elsif post_title_lower contains 'christmas market' or post_title_lower contains 'festival of trees' or post_title_lower contains 'light up the port' or post_title_lower contains 'santa claus parade' or post_title_lower contains 'yuvan shankar raja' or post_title_lower contains 'sufi qawwali' or post_title_lower contains 'dastkari haat' or post_title_lower contains 'concert' or post_title_lower contains 'parade' or post_title_lower contains 'festival' or post_title_lower contains 'market' %}
+            {% assign post_feed_category = 'events' %}
+          {% endif %}
           {% if post_index > 0 %},{% endif %}
-          {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"{{ post.layout | default: 'broadcast' }}","category":"{{ post.notice_category | default: post.category | default: '' | escape }}","hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Hub Moderator' | escape }}","authorRole":"Hub Moderator","createdAt":"{{ post.date | default: '2026-11-18' | date_to_xmlschema }}","expiresAt":"{{ post.expires_at | default: '' }}","pinnedUntilUtc":"{{ post.pinned_until_utc | default: post.expires_at | default: '' }}","effectiveWindow":"{{ post.valid_until | default: '' | escape }}","priority":"{{ post.urgency | default: 'Standard' | escape }}","pinned":{{ post.pinned | default: false | jsonify }},"tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"status":"Active","image":"{{ post.image_url | default: '' | escape }}"}
+          {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"{{ post_feed_type }}","category":"{{ post_feed_category | escape }}","hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Hub Moderator' | escape }}","authorRole":"Hub Moderator","createdAt":"{{ post.date | default: '2026-11-18' | date_to_xmlschema }}","expiresAt":"{{ post.expires_at | default: '' }}","pinnedUntilUtc":"{{ post.pinned_until_utc | default: post.expires_at | default: '' }}","eventEndAt":"{{ post.event_end_at | default: '' }}","effectiveWindow":"{{ post.valid_until | default: '' | escape }}","priority":"{{ post.urgency | default: 'Standard' | escape }}","pinned":{{ post.pinned | default: false | jsonify }},"tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"status":"Active","image":"{{ post.image_url | default: '' | escape }}"{% if post_feed_type == 'listing' %},"listingType":"Local Deals","price":"","pickupArea":"{{ hub_name | escape }}"{% endif %}}
           {% assign post_index = post_index | plus: 1 %}
         {% elsif post.path contains 'content/' and post.guide_updated == true %}
           {% if post_index > 0 %},{% endif %}
@@ -267,8 +268,10 @@ saved_view: false
     {% for ad in site.pros %}
       {% assign ad_hub = ad.target_community | default: ad.condo | default: 'General' %}
       {% assign ad_image = ad.image_url | default: '' | split: ',' | first | strip %}
+      {% assign ad_feed_category = 'more' %}
+      {% if ad.listing_type == 'local_deals' %}{% assign ad_feed_category = 'deals' %}{% endif %}
       {% if post_index > 0 %},{% endif %}
-      {"id":"{{ ad.page_key | default: ad.url | slugify }}","pageKey":"{{ ad.page_key | default: ad.url | slugify }}","pageUrl":{{ ad.url | relative_url | jsonify }},"communityKey":"comm-{{ ad_hub | slugify }}","type":"listing","hub":"{{ ad_hub | escape }}","hubId":"comm-{{ ad_hub | slugify }}","title":"{{ ad.title | escape }}","summary":{% if ad.description %}{{ ad.description | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ ad.content | jsonify | replace: '</', '<\/' }},"author":"{{ ad.author | default: 'Community Member' | escape }}","authorRole":"Neighbor","createdAt":"{{ ad.date | default: '2026-11-18' | date_to_xmlschema }}","listingType":"{{ ad.listing_type | default: 'For Sale' | escape }}","price":"{{ ad.price | default: '' | escape }}","pickupArea":"{{ ad.pickup_area | default: ad.condo | default: ad_hub | escape }}","status":"{{ ad.listing_status | default: 'Available' | escape }}","tags":[{% for tag in ad.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"image":"{{ ad_image | escape }}"}
+      {"id":"{{ ad.page_key | default: ad.url | slugify }}","pageKey":"{{ ad.page_key | default: ad.url | slugify }}","pageUrl":{{ ad.url | relative_url | jsonify }},"communityKey":"comm-{{ ad_hub | slugify }}","type":"listing","category":"{{ ad_feed_category }}","hub":"{{ ad_hub | escape }}","hubId":"comm-{{ ad_hub | slugify }}","title":"{{ ad.title | escape }}","summary":{% if ad.description %}{{ ad.description | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ ad.content | jsonify | replace: '</', '<\/' }},"author":"{{ ad.author | default: 'Community Member' | escape }}","authorRole":"Neighbor","createdAt":"{{ ad.date | default: '2026-11-18' | date_to_xmlschema }}","expiresAt":"{{ ad.valid_until | default: '' }}","listingType":"{{ ad.listing_type | default: 'For Sale' | escape }}","price":"{{ ad.price | default: '' | escape }}","pickupArea":"{{ ad.pickup_area | default: ad.condo | default: ad_hub | escape }}","status":"{{ ad.listing_status | default: 'Available' | escape }}","tags":[{% for tag in ad.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"image":"{{ ad_image | escape }}"}
       {% assign post_index = post_index | plus: 1 %}
     {% endfor %}
     {% assign event_roundups = site.pages | where: "content_kind", "event-roundup" | sort: "date" | reverse %}
@@ -281,11 +284,31 @@ saved_view: false
         {% assign post_index = post_index | plus: 1 %}
       {% endif %}
     {% endfor %}
+    {% if post_index > 0 %},{% endif %}
+    {"id":"seed-stock-portfolio-review","type":"update","category":"stocks","hub":"Stock Market Investors","hubId":"comm-stock-market-investors","title":"Portfolio review: balancing large-cap exposure","summary":"How are you thinking about concentration and risk as markets close out 2026? Share a position and the reason behind it.","details":"A community discussion about portfolio balance, time horizons, and how investors evaluate concentration risk. Please share educational perspectives, not personalized financial advice.","author":"Community Member","createdAt":"2026-12-03T16:30:00Z","upvotes":4,"replies":[],"status":"Active"},
+    {"id":"seed-mississauga-transit-thread","type":"update","category":"notices","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Transit thread: what is working on your commute?","summary":"Compare route changes, transfer timing, and reliable connections around Square One this week.","details":"A neighbor discussion to collect current commute tips and route experiences around central Mississauga.","author":"Community Member","createdAt":"2026-12-03T14:00:00Z","upvotes":6,"replies":[],"status":"Active"},
+    {"id":"seed-veg-foodies-potluck","type":"update","category":"food","hub":"Veg Foodies","hubId":"comm-veg-foodies","title":"What is your go-to make-ahead vegetarian potluck dish?","summary":"Share a dependable recipe that travels well and works for a mixed-age gathering.","details":"We are collecting vegetarian dishes that are easy to prepare ahead, label for common allergens, and share at community gatherings.","author":"Community Member","createdAt":"2026-12-02T18:00:00Z","upvotes":3,"replies":[],"status":"Active"},
+    {"id":"seed-water-main-notice","type":"broadcast","category":"notices","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Water main work near Hurontario this weekend","summary":"Scheduled city work may affect curbside access and water pressure on Dec 5. Check posted municipal notices before travel.","details":"Community notice: scheduled utility work is expected near Hurontario on Dec 5, 2026. Follow on-site city signage for exact timing and service updates.","author":"Community Moderator","createdAt":"2026-12-04T10:00:00Z","expiresAt":"2026-12-06T23:59:59Z","priority":"Community Notice","pinned":false,"upvotes":0,"replies":[],"status":"Active"},
+    {"id":"seed-winter-market-event","type":"broadcast","category":"events","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Community Winter Market at Celebration Square","summary":"Local makers, warm drinks, and family activities on Dec 6, 2026. Check the organizer's page for schedule details.","details":"A community event listing for a local winter market on Dec 6, 2026. Confirm accessibility, hours, and vendor details with the organizer before attending.","author":"Community Editor","createdAt":"2026-12-03T12:00:00Z","expiresAt":"2026-12-07T04:59:59Z","eventEndAt":"2026-12-07T04:59:59Z","priority":"Community Notice","pinned":false,"upvotes":0,"replies":[],"status":"Active"},
+    {"id":"seed-step-ladder-request-jan-2027","type":"ask","category":"more","hub":"Elm Drive","hubId":"comm-elm-drive","city":"Mississauga","title":"Could I borrow a step ladder this January?","summary":"Looking to borrow a stable household step ladder for a short indoor task; happy to return it cleaned the same day.","details":"I can pick up locally and return the ladder the same day. Please reply with the height and a convenient pickup window.","author":"Community Member","createdAt":"2026-12-30T17:00:00Z","expiresAt":"2027-01-31T00:00:00Z","upvotes":0,"replies":[],"status":"Open"},
+    {"id":"seed-winter-coat-offer-jan-2027","type":"offer","category":"more","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Warm winter coats available for pickup","summary":"Offering two clean adult coats in good condition. Message with size and a safe public pickup time.","details":"Please arrange pickup in daylight at a public location. First come, first served; no payment requested.","author":"Community Member","createdAt":"2026-12-30T13:00:00Z","expiresAt":"2027-02-28T00:00:00Z","upvotes":0,"replies":[],"status":"Open"},
+    {"id":"seed-january-transit-notice","type":"broadcast","category":"notices","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Transit service update: January weekend detours","summary":"Check current transit notices before travelling; routes and stop access can change during winter work.","details":"A community reminder to confirm weekend detours and stop accessibility through the official transit service before departure.","author":"Community Moderator","createdAt":"2026-12-30T10:00:00Z","expiresAt":"2027-01-31T23:59:59Z","priority":"Community Notice","pinned":false,"upvotes":0,"replies":[],"status":"Active"},
+    {"id":"seed-january-winter-clothing-swap","type":"broadcast","category":"events","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Community winter clothing swap meetup","summary":"A neighbor-organized January clothing swap; confirm host, venue, accessibility, and schedule before attending.","details":"Planned for January 17, 2027. Contact the organizers to confirm the location, accessibility, and participation details.","author":"Community Editor","createdAt":"2026-12-28T12:00:00Z","expiresAt":"2027-01-18T04:59:59Z","eventEndAt":"2027-01-18T04:59:59Z","priority":"Community Notice","pinned":false,"upvotes":0,"replies":[],"status":"Active"},
+    {"id":"seed-january-grocery-basket-discount","type":"listing","category":"deals","listingType":"Local Deals","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Neighborhood grocery basket discount","summary":"A local market is offering a seasonal discount on pantry staples; confirm eligible items and redemption terms with the seller.","details":"Community-posted neighborhood offer. Ask the seller to confirm current availability, eligible items, and any purchase requirements before arranging pickup.","author":"Community Member","createdAt":"2026-12-30T12:00:00Z","expiresAt":"2027-02-28T23:59:59Z","price":"$10 off","upvotes":0,"replies":[],"status":"Available"}
   ],
   "wikis": [
     {% assign wiki_guides = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.wiki_category != nil and p.wiki_category != ''" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | sort: "title" %}
     {% for guide in wiki_guides %}
-      {"title":"{{ guide.title | escape }}","url":{{ guide.url | relative_url | jsonify }},"category":"{{ guide.wiki_category | escape }}","createdAt":"{{ guide.date | date_to_xmlschema }}","lastVerifiedAt":"{{ guide.last_checked | default: guide.date | date_to_xmlschema }}"}{% unless forloop.last %},{% endunless %}
+      {% assign wiki_title_lower = guide.title | downcase %}
+      {% assign wiki_feed_category = 'more' %}
+      {% if wiki_title_lower contains 'rockies' or wiki_title_lower contains 'india' or wiki_title_lower contains 'travel' %}
+        {% assign wiki_feed_category = 'travel' %}
+      {% elsif wiki_title_lower contains 'photography' %}
+        {% assign wiki_feed_category = 'more' %}
+      {% elsif guide.wiki_category contains 'Travel' %}
+        {% assign wiki_feed_category = 'travel' %}
+      {% endif %}
+      {"title":"{{ guide.title | escape }}","url":{{ guide.url | relative_url | jsonify }},"category":"{{ wiki_feed_category }}","createdAt":"{{ guide.date | date_to_xmlschema }}","lastVerifiedAt":"{{ guide.last_checked | default: guide.date | date_to_xmlschema }}"}{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ]
 }

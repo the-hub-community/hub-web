@@ -283,12 +283,12 @@
                         </section>
                         {% endif %}
                         
-                        <div class="wiki-render" data-raw-md="{{ page.content | escape }}" data-ugc-type="wiki"
+                        <div class="wiki-render" data-raw-md="{{ content | escape }}" data-ugc-type="wiki"
                             data-ugc-id="{{ page.page_key | default: fallback_page_id }}"
                             data-community-key="{{ page_community_key }}"
                             data-page-key="{{ page.page_key | default: fallback_page_id }}"
                             data-valid-until="{{ page.valid_until | default: '' | escape }}"
-                            data-ugc-text="{{ page.content | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 220 | escape }}">
+                            data-ugc-text="{{ content | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 220 | escape }}">
                             {{ content }}
                         </div>
                         {% if page.url contains '/content/' and page.condo %}
@@ -316,7 +316,7 @@
                         <div class="ugc-report-wrap ugc-report-wrap--detail" data-ugc-type="wiki"
                             data-ugc-id="{{ page.page_key }}" data-community-key="{{ page.community_key }}"
                             data-page-key="{{ page.page_key }}"
-                            data-ugc-text="{{ page.content | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 220 | escape }}">
+                            data-ugc-text="{{ content | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 220 | escape }}">
                             <button type="button" class="report-content-btn" aria-label="Report this page content" data-i18n-aria-label="trust_safety.report_page_aria" data-i18n="trust_safety.report_content">Report Content</button>
                         </div>
                         {% endif %}

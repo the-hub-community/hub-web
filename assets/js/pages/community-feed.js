@@ -4,6 +4,7 @@
   const STORAGE_KEY = "hubcollective-community-posts-v1";
   const ONBOARDING_KEY = "hubcollective-onboarding:v1";
   const CATEGORY_VISITS_KEY = "hubcollective-category-visits:v1";
+  const SAVED_CITY_KEY = "hubcollective:saved-city:v1";
   const CATEGORY_DEFINITIONS = [
     { id: "deals", name: "Deals", icon: "fa-tags", description: "Local offers and finds" },
     { id: "events", name: "Events", icon: "fa-calendar-days", description: "What's happening nearby" },
@@ -53,7 +54,8 @@
   let topWindowDays = 7;
   const initialParams = new URLSearchParams(location.search);
   let activeCategory = CATEGORY_IDS.has(initialParams.get("category")) ? initialParams.get("category") : "";
-  let activeCity = initialParams.get("city") || "";
+  let activeCity = initialParams.get("city") || getSavedCity();
+  if (activeCity || getFollowedHubIds().length) activeSort = "forYou";
   let searchText = "";
   let siteSearchIndexPromise = null;
   let siteSearchRequestId = 0;
@@ -78,6 +80,7 @@
     if (activeCity) {
       activeCity = availableCities().find((city) => city.toLowerCase() === activeCity.toLowerCase()) || "";
     }
+    if (!activeCity && !getFollowedHubIds().length && activeSort === "forYou") activeSort = "latest";
   }
 
   function isRecent(value) {
@@ -89,23 +92,57 @@
   const NOTICE_VISIBILITY_MS = 48 * 60 * 60 * 1000;
 
   function isPostWithinVisibilityWindow(post) {
-    if (!post || !["broadcast", "notification"].includes(post.type)) return true;
+    if (!post) return false;
+    const now = Date.now();
+    const explicitExpiries = [post.expiresAt, post.pinnedUntilUtc, post.eventEndAt]
+      .filter(Boolean)
+      .map((value) => new Date(value).getTime());
+    if (explicitExpiries.some((expiry) => !Number.isFinite(expiry) || expiry <= now)) return false;
+
+    if (["events", "deals"].includes(post.category)) {
+      const activityEndAt = parseEventEndAt(post);
+      if (activityEndAt !== null && activityEndAt <= now) return false;
+    }
+
+    if (!["broadcast", "notification"].includes(post.type) || explicitExpiries.length) return true;
     const createdAt = new Date(post.createdAt).getTime();
     if (!Number.isFinite(createdAt)) return false;
-    const expiresAt = post.expiresAt
-      ? new Date(post.expiresAt).getTime()
-      : createdAt + (
-          post.type === "notification"
-            ? NOTICE_VISIBILITY_MS
-            : BROADCAST_VISIBILITY_MS
-        );
-    return Number.isFinite(expiresAt) && expiresAt > Date.now();
+    const expiresAt = createdAt + (
+      post.type === "notification" ? NOTICE_VISIBILITY_MS : BROADCAST_VISIBILITY_MS
+    );
+    return expiresAt > now;
+  }
+
+  function parseEventEndAt(post) {
+    const text = `${post.title || ""} ${post.summary || ""} ${post.details || ""}`;
+    const monthNames = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+    const pattern = new RegExp(
+      `\\b(${monthNames})\\s+(\\d{1,2})(?:\\s*(?:-|–|to)\\s*(?:(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\\s+)?(${monthNames})?\\s*(\\d{1,2}))?(?:,?\\s*(20\\d{2}))?`,
+      "i",
+    );
+    const match = text.match(pattern);
+    if (!match) return null;
+    const endMonth = match[3] || match[1];
+    const endDay = Number(match[4] || match[2]);
+    const createdYear = new Date(post.createdAt).getFullYear();
+    const year = Number(match[5]) || (Number.isFinite(createdYear) ? createdYear : new Date().getFullYear());
+    const date = new Date(`${endMonth} ${endDay}, ${year} 23:59:59`);
+    const timestamp = date.getTime();
+    return Number.isFinite(timestamp) ? timestamp : null;
   }
 
   function normalizeSeedPost(post) {
     const source = decodeText(post.source);
     const imageFromSource = source.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1];
     const rawStatus = String(post.status || "").toLowerCase();
+    const title = decodeText(post.title);
+    const topic = `${title} ${readableText(post.summary)}`.toLowerCase();
+    const isRetailDeal = /\bamazon appliances\b|\bflipkart\b|\bajio winterwear\b|\bblack friday\b|\bhay!\s*offer\b/i.test(topic);
+    const isEvent = post.category !== "deals" &&
+      /\bchristmas market\b|\bfestival of trees\b|\blight up the port\b|\bsanta claus parade\b|\byuvan shankar raja\b|\bsufi qawwali\b|\bdastkari haat\b|\bconcert\b|\bparade\b|\bfestival\b|\bmarket\b/i.test(topic);
+    const normalizedType = isRetailDeal
+      ? "listing"
+      : post.type === "evergreen" ? "wiki" : post.type;
     const pageKey = decodeText(post.pageKey || post.page_key || post.id);
     const seedPost = seedPostById.get(String(post.id)) || seedPostById.get(pageKey);
     const communityKey = decodeText(post.communityKey || post.community_key || post.hubId || "");
@@ -121,12 +158,13 @@
     );
     return {
       ...post,
-      type: post.type === "evergreen" ? "wiki" : post.type,
-      title: decodeText(post.title),
+      type: normalizedType,
+      title,
       summary: readableText(post.summary).replace(/\s+/g, " ").trim(),
       details: readableText(post.details),
       hub: decodeText(post.hub),
-      category: resolvePrimaryCategory(post),
+      category: isRetailDeal ? "deals" : isEvent ? "events" : resolvePrimaryCategory(post),
+      listingType: isRetailDeal ? "Local Deals" : post.listingType,
       city: resolvePostCity(post),
       pageKey,
       pageUrl: decodeText(post.pageUrl || seedPost?.pageUrl || ""),
@@ -136,7 +174,7 @@
       image: decodeText(post.image || imageFromSource || ""),
       priority: String(post.priority || "").toLowerCase() === "high" ||
         String(post.priority || "").toLowerCase() === "critical" ? "Urgent" : post.priority,
-      status: post.type === "listing"
+      status: normalizedType === "listing"
         ? ["sold", "claimed"].includes(rawStatus) ? "Claimed"
           : ["pending", "reserved"].includes(rawStatus) ? "Pending" : "Available"
         : post.status || "Active",
@@ -265,6 +303,7 @@
       payload.posts.forEach((post) => {
         if (!posts.some((item) => item.id === post.id)) posts.unshift(normalizeSeedPost(post));
       });
+      posts = posts.filter(isPostWithinVisibilityWindow);
       const storedIds = new Set(payload.posts.map((post) => post.id));
       const missingPosts = posts.filter((post) => !storedIds.has(post.id));
       if (missingPosts.length) {
@@ -431,6 +470,7 @@
     }
     if (activeType === "discussion") return ["update", "guide-update"].includes(post.type);
     if (activeType === "event") return post.category === "events";
+    if (activeType === "deals") return post.category === "deals";
     if (activeType === "request") {
       return ["ask", "offer"].includes(post.type) ||
         (post.type === "listing" && /wanted|mutual aid|request/i.test(post.listingType || ""));
@@ -585,25 +625,34 @@
   }
 
   function categoryActivity() {
-    const counts = new Map(CATEGORY_DEFINITIONS.filter((item) => item.id !== "more").map((item) => [item.id, 0]));
-    posts.forEach((post) => counts.set(post.category, (counts.get(post.category) || 0) + 1));
-    counts.set("more", posts.filter((post) => post.category === "more").length);
-    return {
-      counts,
-      categories: CATEGORY_DEFINITIONS.map((category) => {
-        const categoryHubs = hubs.filter((hub) => hub.category === category.id);
-        return {
-          ...category,
-          count: counts.get(category.id) || 0,
-          communityCount: categoryHubs.length,
-          posts: posts.filter((post) => post.category === category.id),
-        };
-      }).sort((a, b) => {
+    const wikiCategory = (wiki) => {
+      if (CATEGORY_IDS.has(wiki.category)) return wiki.category;
+      const title = String(wiki.title || "").toLowerCase();
+      if (/rockies|india.*canada|travel/.test(title)) return "travel";
+      if (/photography/.test(title)) return "more";
+      return "more";
+    };
+    const categories = CATEGORY_DEFINITIONS.map((category) => {
+      const categoryPosts = posts.filter((post) => categoryForFeed(post) === category.id);
+      const categoryWikis = (seed.wikis || []).filter((wiki) => wikiCategory(wiki) === category.id);
+      const categoryHubs = hubs.filter((hub) => (hub.category || "more") === category.id);
+      const newCount = categoryNewCount(category.id, categoryPosts);
+      return {
+        ...category,
+        count: categoryPosts.length + categoryWikis.length + categoryHubs.length,
+        postCount: categoryPosts.length,
+        wikiCount: categoryWikis.length,
+        communityCount: categoryHubs.length,
+        newCount,
+        posts: categoryPosts,
+      };
+    }).filter((category) => category.count > 0)
+      .sort((a, b) => {
         const activityA = a.posts.filter((post) => isRecent(post.createdAt)).length;
         const activityB = b.posts.filter((post) => isRecent(post.createdAt)).length;
         return activityB - activityA || b.count - a.count || a.name.localeCompare(b.name);
-      }),
-    };
+      });
+    return { categories };
   }
 
   function categoryNewCount(categoryId, categoryPosts) {
@@ -628,13 +677,31 @@
     }
   }
 
+  function getSavedCity() {
+    try {
+      return localStorage.getItem(SAVED_CITY_KEY) || "";
+    } catch (error) {
+      console.error("Could not read the saved city preference.", error);
+      return "";
+    }
+  }
+
+  function saveCity(city) {
+    try {
+      if (city) localStorage.setItem(SAVED_CITY_KEY, city);
+      else localStorage.removeItem(SAVED_CITY_KEY);
+    } catch (error) {
+      console.error("Could not save the city preference.", error);
+    }
+  }
+
   function filteredPosts() {
     let list = posts.filter((post) =>
       matchesHubScope(post) &&
       (!savedOnly || post.saved) &&
       (activeCategory || (post.type !== "wiki" && post.category !== "deals")) &&
       (!activeCategory || categoryForFeed(post) === activeCategory) &&
-      (!activeCategory || !activeCity || post.city === activeCity),
+      (!activeCity || post.city === activeCity),
     );
     list = list.filter(matchesTypeFilter);
     const query = searchText.toLowerCase();
@@ -884,69 +951,31 @@
   function renderCategoryNavigation() {
     const activity = categoryActivity();
     const tiles = document.getElementById("categoryTiles");
-    const home = document.getElementById("categoryHome");
-    const categoryView = document.getElementById("categoryView");
     const citySelect = document.getElementById("homeCitySelect");
-    const categoryViewActive = Boolean(activeCategory);
-    home.hidden = categoryViewActive;
-    categoryView.hidden = !categoryViewActive;
-    document.getElementById("hubBanner").hidden = categoryViewActive;
-    document.getElementById("pinnedBroadcast").hidden = categoryViewActive || !posts.some((post) => post.type === "broadcast" && post.pinned);
-    document.getElementById("globalStreamHeading").hidden = categoryViewActive;
-    document.getElementById("feedBreadcrumbs").innerHTML = categoryViewActive
-      ? `<button type="button" data-home-feed>Home</button><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(categoryLabel(activeCategory))}</span>`
-      : "";
-
     syncCitySelect(citySelect, activeCity);
-    document.title = categoryViewActive ? `${categoryLabel(activeCategory)} | HubCollective` : feedPageTitle;
+    document.querySelector("[data-clear-category]").hidden = !activeCategory;
     tiles.innerHTML = activity.categories.map((category) => {
-      const latest = [...category.posts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
-      const freshCount = categoryNewCount(category.id, category.posts);
-      return `<article class="civic-category-tile-wrap">
-        <button type="button" class="civic-category-tile" data-open-category="${category.id}" aria-label="Open ${escapeHtml(category.name)} feed, ${category.count} posts">
-          <span class="civic-category-tile__top"><span class="civic-category-tile__icon"><i class="fa-solid ${category.icon}" aria-hidden="true"></i></span><span class="civic-category-tile__count">${category.count} ${category.count === 1 ? "post" : "posts"}</span></span>
-          <h3>${escapeHtml(category.name)}</h3><span class="civic-category-tile__latest">${escapeHtml(latest?.title || category.description)}</span>
-          <span class="civic-category-tile__communities">${category.communityCount} ${category.communityCount === 1 ? "community" : "communities"}</span>
-          <span class="civic-new-badge">${freshCount ? `${freshCount} new since your last visit` : "No new posts since your last visit"}</span>
-        </button>
-        <button type="button" class="civic-category-tile__add" data-add-category="${category.id}" aria-label="Create a post in ${escapeHtml(category.name)}">+</button>
-      </article>`;
+      const itemMeta = category.postCount
+        ? `${category.postCount} ${category.postCount === 1 ? "item" : "items"} · ${category.newCount} new`
+        : `${category.communityCount} ${category.communityCount === 1 ? "hub" : "hubs"}${category.wikiCount ? ` · ${category.wikiCount} ${category.wikiCount === 1 ? "guide" : "guides"}` : ""}`;
+      const selected = activeCategory === category.id;
+      return `<button type="button" class="civic-category-tile${selected ? " is-active" : ""}" data-open-category="${category.id}" aria-pressed="${selected}" aria-label="${selected ? "Show all categories" : `Filter by ${escapeHtml(category.name)}`}">
+        <span class="civic-category-tile__top"><span class="civic-category-tile__icon"><i class="fa-solid ${category.icon}" aria-hidden="true"></i></span></span>
+        <h3>${escapeHtml(category.name)}</h3>
+        <span class="civic-category-tile__count">${escapeHtml(itemMeta)}</span>
+      </button>`;
     }).join("");
-
-    if (!categoryViewActive) return;
-    const category = activity.categories.find((item) => item.id === activeCategory);
-    if (!category) {
-      activeCategory = "";
-      renderCategoryNavigation();
-      return;
-    }
-    document.getElementById("categoryFeedTitle").textContent = category.name;
-    const visiblePostCount = activeCity ? category.posts.filter((post) => post.city === activeCity).length : category.count;
-    document.getElementById("categoryFeedDescription").textContent =
-      `${category.description} · ${visiblePostCount} ${visiblePostCount === 1 ? "post" : "posts"}${activeCity ? ` in ${activeCity}` : " across all cities"}`;
-    syncCitySelect(document.getElementById("categoryCitySelect"), activeCity);
-    const trending = category.posts
-      .filter((post) => isRecent(post.createdAt))
-      .filter((post) => !activeCity || post.city === activeCity)
-      .sort((a, b) => score(b) - score(a) || new Date(b.createdAt) - new Date(a.createdAt))
-      .slice(0, 3);
-    document.getElementById("categoryTrending").innerHTML = `<span class="civic-trending__label">Trending this week</span>${trending.length
-      ? trending.map((post) => `<button type="button" data-open-post="${escapeHtml(post.id)}">${escapeHtml(post.title)}</button>`).join("")
-      : `<span class="civic-trending__empty">No trending posts for this city yet.</span>`}`;
+    document.title = activeCategory ? `${categoryLabel(activeCategory)} | HubCollective` : feedPageTitle;
   }
 
   function openCategory(categoryId) {
     if (!CATEGORY_IDS.has(categoryId)) return;
-    activeCategory = categoryId;
-    activeHub = "all";
-    activeType = "all";
-    activeSort = "latest";
-    savedOnly = false;
+    if (!categoryActivity().categories.some((category) => category.id === categoryId)) return;
+    activeCategory = activeCategory === categoryId ? "" : categoryId;
     const url = categoryUrl(activeCategory, activeCity);
     history.pushState({ category: activeCategory, city: activeCity }, "", url);
-    markCategoryVisited(activeCategory);
+    if (activeCategory) markCategoryVisited(activeCategory);
     showFeedPage();
-    updateHubBanner();
     render();
   }
 
@@ -961,14 +990,14 @@
 
   function selectFeedCity(city) {
     activeCity = availableCities().find((availableCity) => availableCity.toLowerCase() === String(city || "").toLowerCase()) || "";
-    if (activeCategory) {
-      const url = categoryUrl(activeCategory, activeCity);
-      history.pushState({ category: activeCategory, city: activeCity }, "", url);
-    }
+    saveCity(activeCity);
+    const url = categoryUrl(activeCategory, activeCity);
+    history.pushState({ category: activeCategory, city: activeCity }, "", url);
     render();
   }
 
   function render() {
+    posts = posts.filter(isPostWithinVisibilityWindow);
     renderHubs();
     renderCategoryNavigation();
     document.querySelectorAll("#typeFilter [data-type]").forEach((button) => {
@@ -976,7 +1005,6 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
-    document.getElementById("typeFilter").hidden = Boolean(activeCategory);
     document.querySelectorAll("#sortSwitch [data-sort]").forEach((button) => {
       button.classList.toggle("is-active", button.dataset.sort === activeSort);
       button.setAttribute("aria-pressed", String(button.dataset.sort === activeSort));
@@ -1070,8 +1098,7 @@
     const scopedHubIds = getScopedHubIds();
     const pinned = posts.filter((post) =>
       postIsUrgent(post) &&
-      scopedHubIds.length > 0 &&
-      scopedHubIds.includes(post.hubId),
+      (activeHub === "all" || scopedHubIds.includes(post.hubId)),
     ).sort((a, b) => new Date(a.pinnedUntilUtc || a.expiresAt) - new Date(b.pinnedUntilUtc || b.expiresAt))[0];
     const el = document.getElementById("pinnedBroadcast");
     if (!el) return;
@@ -1506,6 +1533,13 @@
   function setupActions() {
     window.addEventListener("popstate", openLinkedPost);
     document.addEventListener("click", (event) => {
+      if (event.target.closest("[data-clear-category]")) {
+        activeCategory = "";
+        history.pushState({ city: activeCity }, "", categoryUrl("", activeCity));
+        showFeedPage();
+        render();
+        return;
+      }
       const addCategory = event.target.closest("[data-add-category]");
       if (addCategory) {
         event.stopPropagation();
@@ -1570,7 +1604,7 @@
       if (hubSelect) {
         return;
       }
-      if (event.target.closest("#homeCitySelect, #categoryCitySelect")) selectFeedCity(event.target.value);
+      if (event.target.closest("#homeCitySelect")) selectFeedCity(event.target.value);
     });
 
     const feedSearch = document.getElementById("feedSearch");
@@ -1816,10 +1850,13 @@
   }
 
   function updateHubBanner() {
+    const eyebrow = document.getElementById("workspaceGreetingEyebrow");
+    const title = document.getElementById("workspaceGreetingTitle");
+    const subtitle = document.getElementById("workspaceGreetingSubtitle");
     if (activeHub === "all") {
-      document.getElementById("hubLocation").textContent = "A global civic community network";
-      document.getElementById("hubTitle").textContent = "One community, worldwide";
-      document.getElementById("hubPurpose").textContent = "Discover local deals, events, food, learning and neighborhood notices.";
+      eyebrow.textContent = "The Hub Collective";
+      title.textContent = "One community, worldwide";
+      subtitle.textContent = "Local civic information, conversations, and upcoming events.";
       if (typeof window.applyFestivalGreeting === "function") {
         window.applyFestivalGreeting();
       }
@@ -1827,9 +1864,9 @@
     }
     const hub = hubs.find((item) => item.id === activeHub);
     if (!hub) return;
-    document.getElementById("hubLocation").textContent = "Community hub";
-    document.getElementById("hubTitle").textContent = hub.name;
-    document.getElementById("hubPurpose").textContent = hub.purpose;
+    eyebrow.textContent = hub.type === "interest" ? "Global interest collective" : "Community hub";
+    title.textContent = hub.name;
+    subtitle.textContent = hub.purpose;
     if (typeof window.applyFestivalGreeting === "function") {
       window.applyFestivalGreeting();
     }
