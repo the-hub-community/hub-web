@@ -9,6 +9,20 @@ saved_view: false
 
   <section class="civic-stream">
     <nav class="civic-breadcrumbs" id="feedBreadcrumbs" aria-label="Breadcrumb"></nav>
+    <header class="civic-workspace-heading">
+      <div>
+        <p class="civic-eyebrow" id="workspaceGreetingEyebrow">The Hub Collective</p>
+        <h1 id="workspaceGreetingTitle">Useful, local, and worth your attention.</h1>
+        <p id="workspaceGreetingSubtitle" hidden></p>
+      </div>
+      <label class="civic-scope-switcher">
+        <span>Hub scope</span>
+        <select id="homeScopeSwitcher" aria-label="Choose community scope">
+          <option value="my">My Collective</option>
+          <option value="all" selected>All Global Hubs</option>
+        </select>
+      </label>
+    </header>
     <header class="civic-hub-banner" id="hubBanner">
       <div class="civic-hub-banner__copy">
         <p class="civic-hub-banner__location" id="hubLocation">A global civic community network</p>
@@ -18,9 +32,9 @@ saved_view: false
       <div class="civic-hub-banner__cover" id="hubCover" role="img" aria-label="Community neighborhood"></div>
     </header>
 
-    <section class="civic-pinned" id="pinnedBroadcast" aria-label="Pinned broadcast" hidden></section>
+    <section class="civic-pinned" id="pinnedBroadcast" aria-label="Urgent civic alert" hidden></section>
 
-    <section class="civic-category-home" id="categoryHome" aria-labelledby="categoryHomeTitle">
+    <section class="civic-category-home" id="categoryHome" aria-labelledby="categoryHomeTitle" hidden>
       <header class="civic-category-heading">
         <div><p class="civic-eyebrow">One network · many neighborhoods</p><h2 id="categoryHomeTitle">Explore the community</h2>
           <p>Find what matters across our global civic network.</p></div>
@@ -45,27 +59,38 @@ saved_view: false
 
     <header class="civic-stream-heading" id="globalStreamHeading">
       <div>
-        <h2>Global Civic Stream</h2>
-        <p>Latest posts from across the network, updated as neighbors share.</p>
+        <h2>Community stream</h2>
+        <p>Local civic information, conversations, and upcoming events.</p>
       </div>
     </header>
 
     <section class="civic-toolbar" id="feedToolbar" aria-label="Feed controls">
       <div class="civic-segments civic-type-filter" id="typeFilter" aria-label="Post type">
-        <button type="button" class="is-active" data-type="all" aria-pressed="true">All Posts</button>
+        <button type="button" class="is-active" data-type="all" aria-pressed="true">All</button>
         <button type="button" data-type="broadcast">Broadcasts</button>
-        <button type="button" data-type="listing">Listings</button>
-        <button type="button" data-type="update">Updates</button>
-        <button type="button" data-type="evergreen">Evergreen Info</button>
-        <button type="button" data-type="ask">Asks</button>
-        <button type="button" data-type="offer">Offers</button>
+        <button type="button" data-type="discussion">Discussions</button>
+        <button type="button" data-type="event">Events</button>
+        <button type="button" data-type="request">Requests</button>
       </div>
       <div class="civic-toolbar__meta">
         <span id="resultCount" class="civic-result-count">0 posts</span>
-        <div class="civic-segments" id="sortSwitch" aria-label="Sort posts">
-          <button type="button" data-sort="engagement" aria-pressed="false">Top</button>
-          <button type="button" class="is-active" data-sort="newest" aria-pressed="true">Newest</button>
-          <button type="button" data-sort="discussed" aria-pressed="false">Most Discussed</button>
+        <div class="civic-sort-controls">
+          <div class="civic-segments" id="sortSwitch" aria-label="Sort posts">
+            <button type="button" data-sort="forYou" aria-pressed="false">For You</button>
+            <button type="button" data-sort="urgent" aria-pressed="false">Urgent Near Me</button>
+            <button type="button" data-sort="nearby" aria-pressed="false">Nearby</button>
+            <button type="button" data-sort="discussions" aria-pressed="false">Active Discussions</button>
+            <button type="button" class="is-active" data-sort="latest" aria-pressed="true">Latest</button>
+            <button type="button" data-sort="top" aria-pressed="false">Top Verified</button>
+          </div>
+          <label class="civic-top-window" id="topWindowControl" hidden>
+            <span class="sr-only">Top posts time window</span>
+            <select id="topWindowSelect" aria-label="Top posts time window">
+              <option value="24">24 hours</option>
+              <option value="7" selected>7 days</option>
+              <option value="30">30 days</option>
+            </select>
+          </label>
         </div>
       </div>
     </section>
@@ -80,6 +105,27 @@ saved_view: false
       </div>
     </section>
   </section>
+
+  <aside class="civic-context-rail" aria-label="Your community context">
+    <section class="civic-context-section" aria-labelledby="pinned-favorites-title">
+      <header><h2 id="pinned-favorites-title">Pinned favorites</h2><a href="{{ '/favorites.html' | relative_url }}">See all</a></header>
+      <div id="contextFavorites" class="civic-context-list"></div>
+      <p class="civic-context-empty" id="contextFavoritesEmpty" hidden>Save a guide or hub to keep it close.</p>
+    </section>
+    <section class="civic-context-section" aria-labelledby="upcoming-events-title">
+      <header><h2 id="upcoming-events-title">Upcoming local events</h2><span>Next 7 days</span></header>
+      <div class="civic-context-location">
+        <p id="locationStatus" role="status" aria-live="polite">Allow location access to prioritize nearby events and posts.</p>
+        <button type="button" id="requestLocationButton">Use my location</button>
+      </div>
+      <div id="contextEvents" class="civic-context-list"></div>
+      <p class="civic-context-empty" id="contextEventsEmpty" hidden>No upcoming events in this scope.</p>
+    </section>
+    <section class="civic-context-section" aria-labelledby="verified-wikis-title">
+      <header><h2 id="verified-wikis-title">Recently verified wikis</h2><a href="{{ '/communities.html#wiki-directory' | relative_url }}">Browse all</a></header>
+      <div id="contextWikis" class="civic-context-list"></div>
+    </section>
+  </aside>
 </main>
 
 <section class="civic-post-page" id="postPage" aria-label="Post details" hidden>
@@ -99,12 +145,10 @@ saved_view: false
       <label><span>What interests you?</span>
         <select name="interest" id="onboardingInterest">
           <option value="all">Everything</option>
-          <option value="broadcast">Events and alerts</option>
-          <option value="listing">Local marketplace</option>
-          <option value="update">Community updates</option>
-          <option value="evergreen">Guides and local knowledge</option>
-          <option value="ask">Questions from neighbors</option>
-          <option value="offer">Offers from neighbors</option>
+          <option value="broadcast">Civic broadcasts</option>
+          <option value="discussion">Discussions</option>
+          <option value="event">Events</option>
+          <option value="request">Requests &amp; mutual aid</option>
         </select>
       </label>
       <p data-onboarding-status role="status" aria-live="polite"></p>
@@ -125,17 +169,15 @@ saved_view: false
     <div class="civic-composer__body">
       <fieldset class="civic-composer__types">
         <legend>Post type</legend>
-        <button type="button" class="is-active" data-compose-type="broadcast"><strong>Broadcast</strong><span>Urgent or scheduled notice</span></button>
-        <button type="button" data-compose-type="listing"><strong>Marketplace Listing</strong><span>Sell, give, rent, or request</span></button>
-        <button type="button" data-compose-type="update"><strong>Community Update</strong><span>Recommendation or observation</span></button>
-        <button type="button" data-compose-type="evergreen"><strong>Evergreen Info</strong><span>Long-term community resource</span></button>
-        <button type="button" data-compose-type="ask"><strong>Ask</strong><span>Get local help or recommendations</span></button>
-        <button type="button" data-compose-type="offer"><strong>Offer</strong><span>Share help, a skill, or an item</span></button>
+        <button type="button" class="is-active" data-compose-type="update" aria-pressed="true"><strong>Discussion</strong><span>Start a neighbor conversation</span></button>
+        <button type="button" data-compose-type="broadcast" aria-pressed="false"><strong>Civic Broadcast</strong><span>Share a time-sensitive civic notice</span></button>
+        <button type="button" data-compose-type="wiki" aria-pressed="false"><strong>Wiki Guide</strong><span>Publish lasting community knowledge</span></button>
+        <button type="button" data-compose-type="listing" aria-pressed="false"><strong>Marketplace Listing</strong><span>Goods, services, rentals, or mutual aid</span></button>
       </fieldset>
 
       <div class="civic-form-grid">
         <label><span>Primary category</span><select name="category" id="composerCategory" required>
-          <option value="deals">Deals</option><option value="events">Events</option><option value="food">Food</option><option value="movies">Movies</option><option value="education">Education</option><option value="stocks">Stocks</option><option value="travel">Travel</option><option value="notices">Notices</option><option value="more">More</option>
+          <option value="more" selected>Community</option><option value="transit">Transit</option><option value="utilities">Utilities</option><option value="weather">Weather</option><option value="safety">Safety</option><option value="events">Events</option><option value="education">Education</option><option value="travel">Travel</option><option value="food">Food</option>
         </select></label>
         <label><span>City</span><select name="city" id="composerCity"><option value="">All cities</option></select></label>
         <label><span>Target Hub</span><select name="hub" id="composerHub" required></select></label>
@@ -145,19 +187,18 @@ saved_view: false
       </div>
 
       <div class="civic-form-grid civic-type-fields" id="broadcastFields" hidden>
-        <label><span>Priority</span><select name="priority"><option>Standard</option><option>Urgent</option></select></label>
+        <label><span>Severity</span><select name="priority"><option>Community Notice</option><option>Urgent</option></select></label>
         <label><span>Effective Date / Window</span><input name="effectiveWindow" placeholder="Nov 21, 9 AM–2 PM"></label>
+        <label class="civic-form-wide"><span>Urgent alert expiry (your local time)</span><input type="datetime-local" name="pinnedUntilUtc" aria-describedby="urgentExpiryHint"></label>
+        <p class="form-hint civic-form-wide" id="urgentExpiryHint">Urgent Civic Alerts require a Transit, Utilities, Weather, or Safety category. Expiry is stored in UTC.</p>
       </div>
       <div class="civic-form-grid civic-type-fields" id="listingFields" hidden>
         <label><span>Listing Type</span><select name="listingType"><option>For Sale</option><option>Free</option><option>Service</option><option>Wanted</option><option>Rental</option></select></label>
         <label><span>Price</span><input name="price" placeholder="$0"></label>
         <label class="civic-form-wide"><span>Pickup Area</span><input name="pickupArea" placeholder="Elm Drive lobby or nearby intersection"></label>
       </div>
-      <div class="civic-form-grid civic-type-fields" id="evergreenFields" hidden>
-        <label><span>Key Fact 1 Label</span><input name="fact1Label" placeholder="Applies To"></label>
-        <label><span>Key Fact 1 Value</span><input name="fact1Value" placeholder="Elm Drive residents"></label>
-        <label><span>Key Fact 2 Label</span><input name="fact2Label" placeholder="Key Contact"></label>
-        <label><span>Key Fact 2 Value</span><input name="fact2Value" placeholder="Building office"></label>
+      <div class="civic-form-grid civic-type-fields" id="wikiFields" hidden>
+        <label class="civic-form-wide"><span>Wiki category</span><select name="wikiCategory"><option>Local Guides</option><option>Travel &amp; Itineraries</option><option>Cross-Border &amp; Relocation</option><option>Creative Guides</option></select></label>
       </div>
 
       <div class="civic-form-grid">
@@ -200,9 +241,9 @@ saved_view: false
 <script type="application/json" id="civicSeedData">
 {
   "hubs": [
-    {% assign hub_pages = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | sort: "title" %}
+    {% assign hub_pages = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | where_exp: "p", "p.wiki_category == nil or p.wiki_category == ''" | where_exp: "p", "p.content_kind == nil or p.content_kind != 'event-roundup'" | sort: "title" %}
     {% for hub in hub_pages %}
-      {"id":"{{ hub.community_key | default: hub.title | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' }}","name":"{{ hub.condo | default: hub.title | escape }}","purpose":"{{ hub.tagline | default: 'Local updates and shared community knowledge.' | escape }}","members":{{ hub.member_count | default: 0 }}}{% unless forloop.last %},{% endunless %}
+      {"id":"{{ hub.community_key | default: hub.title | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' }}","name":"{{ hub.condo | default: hub.title | escape }}","purpose":"{{ hub.tagline | default: 'Local updates and shared community knowledge.' | escape }}","type":"{{ hub.hub_type | default: 'regional' }}","category":"{{ hub.community_category | default: '' }}","members":{{ hub.member_count | default: 0 }}}{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ],
   "posts": [
@@ -214,11 +255,11 @@ saved_view: false
       {% for post in hub_posts %}
         {% if post.path contains '/broadcasts/' or post.layout == 'broadcast' or post.layout == 'notification' %}
           {% if post_index > 0 %},{% endif %}
-          {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"{{ post.layout | default: 'broadcast' }}","hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Hub Moderator' | escape }}","authorRole":"Hub Moderator","createdAt":"{{ post.date | default: '2026-11-18' | date_to_xmlschema }}","expiresAt":"{{ post.expires_at | default: '' }}","effectiveWindow":"{{ post.valid_until | default: '' | escape }}","priority":"{{ post.urgency | default: 'Standard' | escape }}","pinned":{{ post.pinned | default: false | jsonify }},"tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"status":"Active","image":"{{ post.image_url | default: '' | escape }}"}
+          {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"{{ post.layout | default: 'broadcast' }}","category":"{{ post.notice_category | default: post.category | default: '' | escape }}","hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Hub Moderator' | escape }}","authorRole":"Hub Moderator","createdAt":"{{ post.date | default: '2026-11-18' | date_to_xmlschema }}","expiresAt":"{{ post.expires_at | default: '' }}","pinnedUntilUtc":"{{ post.pinned_until_utc | default: post.expires_at | default: '' }}","effectiveWindow":"{{ post.valid_until | default: '' | escape }}","priority":"{{ post.urgency | default: 'Standard' | escape }}","pinned":{{ post.pinned | default: false | jsonify }},"tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"status":"Active","image":"{{ post.image_url | default: '' | escape }}"}
           {% assign post_index = post_index | plus: 1 %}
-        {% elsif post.path contains 'content/' %}
+        {% elsif post.path contains 'content/' and post.guide_updated == true %}
           {% if post_index > 0 %},{% endif %}
-          {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"evergreen","isCommunityHome":{% if post.name == 'index.md' or post.name == 'index.html' %}true{% else %}false{% endif %},"hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Posted by Community Member' | escape }}","authorRole":"Verified Neighbor","createdAt":"{{ post.date | default: '2026-11-18' | date_to_xmlschema }}","lastVerifiedAt":"{{ post.last_checked | default: post.date | default: '2026-11-18' | date_to_xmlschema }}","tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"facts":{},"upvotes":0,"replies":[],"saved":false,"status":"Evergreen","image":"{{ post.image_url | default: '' | escape }}"}
+          {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"guide-update","hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Community Steward' | escape }}","createdAt":"{{ post.last_checked | default: post.date | date_to_xmlschema }}","lastVerifiedAt":"{{ post.last_checked | default: post.date | date_to_xmlschema }}","tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"status":"Verified","image":"{{ post.image_url | default: '' | escape }}"}
           {% assign post_index = post_index | plus: 1 %}
         {% endif %}
       {% endfor %}
@@ -229,6 +270,22 @@ saved_view: false
       {% if post_index > 0 %},{% endif %}
       {"id":"{{ ad.page_key | default: ad.url | slugify }}","pageKey":"{{ ad.page_key | default: ad.url | slugify }}","pageUrl":{{ ad.url | relative_url | jsonify }},"communityKey":"comm-{{ ad_hub | slugify }}","type":"listing","hub":"{{ ad_hub | escape }}","hubId":"comm-{{ ad_hub | slugify }}","title":"{{ ad.title | escape }}","summary":{% if ad.description %}{{ ad.description | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ ad.content | jsonify | replace: '</', '<\/' }},"author":"{{ ad.author | default: 'Community Member' | escape }}","authorRole":"Neighbor","createdAt":"{{ ad.date | default: '2026-11-18' | date_to_xmlschema }}","listingType":"{{ ad.listing_type | default: 'For Sale' | escape }}","price":"{{ ad.price | default: '' | escape }}","pickupArea":"{{ ad.pickup_area | default: ad.condo | default: ad_hub | escape }}","status":"{{ ad.listing_status | default: 'Available' | escape }}","tags":[{% for tag in ad.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"image":"{{ ad_image | escape }}"}
       {% assign post_index = post_index | plus: 1 %}
+    {% endfor %}
+    {% assign event_roundups = site.pages | where: "content_kind", "event-roundup" | sort: "date" | reverse %}
+    {% for event in event_roundups %}
+      {% if event.expires_at %}
+        {% if post_index > 0 %},{% endif %}
+        {% assign event_hub = event.condo | default: 'Global Events' %}
+        {% assign event_hub_id = event.community_key | default: event_hub | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' %}
+        {"id":"{{ event.page_key | default: event.url | slugify }}","pageKey":"{{ event.page_key | default: event.url | slugify }}","pageUrl":{{ event.url | relative_url | jsonify }},"communityKey":"{{ event.community_key | default: event_hub_id }}","type":"broadcast","category":"events","hub":"{{ event_hub | escape }}","hubId":"{{ event_hub_id }}","title":"{{ event.title | escape }}","summary":{% if event.description or event.excerpt %}{{ event.description | default: event.excerpt | markdownify | xml_unescape | strip_html | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ event.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ event.content | xml_unescape | strip_html | strip | jsonify }},"source":{{ event.content | jsonify | replace: '</', '<\/' }},"author":"{{ event.author | default: 'Community Editor' | escape }}","createdAt":"{{ event.date | date_to_xmlschema }}","expiresAt":"{{ event.expires_at | date_to_xmlschema }}","priority":"Community Notice","pinned":false,"tags":["Events"],"upvotes":0,"replies":[],"saved":false,"status":"Active"}
+        {% assign post_index = post_index | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  ],
+  "wikis": [
+    {% assign wiki_guides = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.wiki_category != nil and p.wiki_category != ''" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | sort: "title" %}
+    {% for guide in wiki_guides %}
+      {"title":"{{ guide.title | escape }}","url":{{ guide.url | relative_url | jsonify }},"category":"{{ guide.wiki_category | escape }}","createdAt":"{{ guide.date | date_to_xmlschema }}","lastVerifiedAt":"{{ guide.last_checked | default: guide.date | date_to_xmlschema }}"}{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ]
 }

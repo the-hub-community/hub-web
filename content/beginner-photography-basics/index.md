@@ -4,6 +4,7 @@ title: "Beginner Photography Basics"
 condo: "Beginner Photography Basics"
 community_key: "comm-beginner-photography-basics"
 page_key: "page-mvlcuwwl-2i09y2ox"
+wiki_category: "Creative Guides"
 date: 2026-10-23T21:13:09.458Z
 ---
 

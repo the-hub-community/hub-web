@@ -10,7 +10,12 @@
      data-community-slug="{{ ad.target_community | default: ad.condo | default: 'General' | slugify }}"
      data-status="{{ ad.listing_status | default: 'available' | downcase }}"
      data-date="{{ ad.date | date: '%s' }}"
-     data-valid-until="{{ ad.valid_until | escape }}">
+     data-valid-until="{{ ad.valid_until | escape }}"
+     data-distance="{{ ad.distance_km | default: 10 }}"
+     data-trust-tier="{{ ad.trust_tier | default: 'email' }}"
+     data-seller-actor-id="{{ ad.owner_actor_id | default: '' }}"
+     data-listing-id="{{ ad.page_key | default: ad.url | slugify }}"
+     data-completed-exchanges="{{ ad.completed_exchanges | default: 0 }}">
 
   <a href="{{ ad.url | relative_url }}" class="mp-card-v2">
 

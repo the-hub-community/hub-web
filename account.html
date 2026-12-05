@@ -1,0 +1,69 @@
+---
+layout: default
+title: Account Sign In
+robots: noindex, follow
+---
+<main class="main-content progressive-identity-page">
+  <section>
+    <p class="progressive-identity__eyebrow">Hub Collective account</p>
+    <h1>Completing sign-in</h1>
+    <p id="accountSignInStatus" role="status" aria-live="polite">Verifying your secure link…</p>
+  </section>
+</main>
+<script>
+(async function completeMagicLinkSignIn() {
+  const status = document.getElementById("accountSignInStatus");
+  const token = new URLSearchParams(location.hash.replace(/^#/,"")).get("confirm");
+  const endpoint = window.ResiHubApi?.ENDPOINTS?.communityPosts;
+  if (!token || !endpoint) {
+    status.textContent = "This sign-in link is incomplete or Cloud Sync is unavailable.";
+    return;
+  }
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        action: "account-magic-confirm",
+        token,
+        deviceState: window.ResiHubIdentity?.getDeviceState?.() || {},
+      }),
+    });
+    const payload = await response.json();
+    if (!response.ok || !payload.success) throw new Error(payload.error || "Sign-in link is invalid or expired.");
+    localStorage.setItem("hubcollective:account-session:v1", JSON.stringify({
+      accountId: payload.accountId,
+      sessionToken: payload.sessionToken,
+      email: payload.email,
+    }));
+    if (window.ResiHubIdentity?.applyState) {
+      window.ResiHubIdentity.applyState(payload.state);
+    } else {
+      try {
+        if (Array.isArray(payload.state?.pins)) {
+          localStorage.setItem("resihub_favorites", JSON.stringify(
+            payload.state.pins.map((url) => ({ type: "page", title: url, community: "Hub Collective", url })),
+          ));
+        }
+        if (Array.isArray(payload.state?.follows)) {
+          payload.state.follows.forEach((hubId) => {
+            localStorage.setItem(`hubcollective:community-follow:v1:${hubId}`, "true");
+          });
+        }
+        if (payload.state?.notificationPreferences) {
+          localStorage.setItem(
+            "hubcollective:notification-preferences:v1",
+            JSON.stringify(payload.state.notificationPreferences),
+          );
+        }
+      } catch (error) {
+        console.error("Could not apply merged account state.", error);
+      }
+    }
+    history.replaceState(null, "", location.pathname);
+    status.textContent = "Signed in. Your pins, followed hubs, and preferences were merged.";
+  } catch (error) {
+    status.textContent = error.message || "Could not complete sign-in.";
+  }
+})();
+</script>

@@ -216,6 +216,9 @@
     try {
       favorites = next;
       persist();
+      if (shouldSave && next.length === 2) {
+        window.ResiHubIdentity?.offerMerge();
+      }
       toggleStatuses().forEach((status) => {
         status.textContent = shouldSave ? "Added to favorites." : "Removed from favorites.";
         status.hidden = false;

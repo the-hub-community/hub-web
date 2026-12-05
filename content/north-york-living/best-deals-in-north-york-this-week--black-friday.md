@@ -6,6 +6,8 @@ community_key: "comm-north-york-living"
 page_key: "page-mwjyklqa-xio82y8c"
 submission_id: "update-mx9faob8-gk9wxowp"
 last_checked: "2026-12-04"
+marketplace_category: local-deal
+expires_at: 2026-12-11T23:59:59Z
 
 date: 2026-12-04T20:15:15.631Z
 ---

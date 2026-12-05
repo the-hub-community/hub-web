@@ -3,6 +3,7 @@ layout: default
 title: "What Are You Watching in Pune - Movies and Shows"
 condo: "Pune Living"
 community_key: "comm-pune-living"
+hub_type: local
 page_key: "page-mweehw4j-whmb0t6b"
 date: 2026-11-17T00:34:25.124Z
 ---

@@ -1,226 +1,67 @@
 <aside class="sidebar civic-hub-rail" id="appSidebar" data-civic-hub-rail>
-
-  <nav class="sidebar-nav" id="sideNav">
-
-    <!-- Main nav -->
+  <nav class="sidebar-nav" id="sideNav" aria-label="Primary">
     <div class="sidebar-nav__group">
-    <a href="{{ site.baseurl }}/" class="sidebar-nav__item {% if page.url == '/' %}is-active{% endif %}" {% if page.url == '/' %}aria-current="page"{% endif %}>
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-table-cells-large"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Dashboard</span>
-    </a>
-
-    <a href="{{ site.baseurl }}/general/daily-updates.html"
-       class="sidebar-nav__item {% if page.url contains 'daily-updates' %}is-active{% endif %}"
-       {% if page.url contains 'daily-updates' %}aria-current="page"{% endif %}>
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-tower-cell"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Daily Updates</span>
-    </a>
-
-    <a href="{{ site.baseurl }}/favorites.html"
-       class="sidebar-nav__item {% if page.url == '/favorites.html' %}is-active{% endif %}"
-       {% if page.url == '/favorites.html' %}aria-current="page"{% endif %}>
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-star"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Favorites</span>
-    </a>
-
-    {% if current_condo %}
-    <a href="{{ site.baseurl }}/marketplace.html?community={{ current_condo | slugify }}"
-       class="sidebar-nav__item {% if page.url contains 'marketplace' %}is-active{% endif %}">
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-shop"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Marketplace</span>
-    </a>
-    {% else %}
-    <a href="{{ site.baseurl }}/marketplace.html"
-       class="sidebar-nav__item {% if page.url contains 'marketplace' %}is-active{% endif %}">
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-shop"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Marketplace</span>
-    </a>
-    {% endif %}
-
-    <!-- <a href="{{ site.baseurl }}/marketplace.html"
-       class="sidebar-nav__item {% if page.url contains 'marketplace' %}is-active{% endif %}"
-       {% if page.url contains 'marketplace' %}aria-current="page"{% endif %}>
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-shop"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Marketplace</span>
-    </a> -->
-
-    <!-- <a href="{{ site.baseurl }}/my-submissions.html"
-       class="sidebar-nav__item {% if page.url == '/my-submissions.html' %}is-active{% endif %}"
-       {% if page.url == '/my-submissions.html' %}aria-current="page"{% endif %}>
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-regular fa-file-lines"></i>
-      </span>
-      <span class="sidebar-nav__label-text">My Submissions</span>
-      <span class="sidebar-nav__badge" id="navSubmissionCount" hidden>0</span>
-    </a> -->
-
-    <a href="{{ site.baseurl }}/broadcast.html"
-       class="sidebar-nav__item {% if page.url contains 'broadcast' %}is-active{% endif %}"
-       {% if page.url contains 'broadcast' %}aria-current="page"{% endif %}>
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-bullhorn"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Neighbourhood Alerts</span>
-    </a>
-
-    <a href="{{ site.baseurl }}/status.html"
-       class="sidebar-nav__item {% if page.url == '/status.html' %}is-active{% endif %}"
-       {% if page.url == '/status.html' %}aria-current="page"{% endif %}>
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-circle-check"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Track submissions</span>
-    </a>
-
-    <a href="{{ site.baseurl }}/settings.html"
-       class="sidebar-nav__item {% if page.url == '/settings.html' %}is-active{% endif %}"
-       {% if page.url == '/settings.html' %}aria-current="page"{% endif %}>
-      <span class="sidebar-nav__icon" aria-hidden="true">
-        <i class="fa-solid fa-gear"></i>
-      </span>
-      <span class="sidebar-nav__label-text">Settings</span>
-    </a>
-  </div>
+      <a href="{{ '/' | relative_url }}" class="sidebar-nav__item{% if page.url == '/' %} is-active{% endif %}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+        <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-solid fa-house"></i></span>
+        <span class="sidebar-nav__label-text">Stream</span>
+      </a>
+      <a href="{{ '/communities.html#community-directory' | relative_url }}" class="sidebar-nav__item{% if page.url contains 'communities' %} is-active{% endif %}">
+        <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-solid fa-people-group"></i></span>
+        <span class="sidebar-nav__label-text">Communities</span>
+      </a>
+      <a href="{{ '/communities.html#wiki-directory' | relative_url }}" class="sidebar-nav__item">
+        <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+        <span class="sidebar-nav__label-text">Wikis</span>
+      </a>
+      <a href="{{ '/marketplace.html' | relative_url }}" class="sidebar-nav__item{% if page.url contains 'marketplace' or page.url contains 'list-service' %} is-active{% endif %}">
+        <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-solid fa-shop"></i></span>
+        <span class="sidebar-nav__label-text">Marketplace</span>
+      </a>
+      <a href="{{ '/?saved=1' | relative_url }}" class="sidebar-nav__item">
+        <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-regular fa-bookmark"></i></span>
+        <span class="sidebar-nav__label-text">Saved</span>
+      </a>
+    </div>
 
     <div class="sidebar-nav__group sidebar-nav__group--favorites" data-favorites-sidebar hidden>
       <span class="sidebar-nav__label">Pinned favorites</span>
       <div class="sidebar-nav__favorites-list" data-favorites-sidebar-list></div>
-      <a href="{{ site.baseurl }}/favorites.html" class="sidebar-nav__browse-pages sidebar-nav__browse-communities">
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        <span>View all favorites</span>
+      <a href="{{ '/favorites.html' | relative_url }}" class="sidebar-nav__browse-pages sidebar-nav__browse-communities">
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>View all favorites</span>
       </a>
     </div>
 
-    <!-- Communities -->
-    <div class="sidebar-nav__group sidebar-nav__group--communities">
-      <span class="sidebar-nav__label">Hubs</span>
-      {% assign community_indices = site.pages
+    {% assign directory_hubs = site.pages
       | where_exp: "p", "p.path contains 'content/'"
       | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'"
+      | where_exp: "p", "p.wiki_category == nil or p.wiki_category == ''"
+      | where_exp: "p", "p.content_kind == nil or p.content_kind != 'event-roundup'"
       | sort: "title" %}
-      {% assign sidebar_community_count = community_indices | size %}
-      
-      {% for c in community_indices %}
-      {% assign c_name = c.condo | default: c.title %}
-      {% assign c_key = c.community_key %}
-      {% assign c_slug = c_name | slugify %}
-      {% if c_key == nil or c_key == '' %}
-      {% assign c_key = c_slug | prepend: 'comm-' %}
-      {% endif %}
-      
-      {% assign c_folder = c.path | split: '/' | slice: 1 | first %}
-      {% capture c_count_output %}{% include community-page-count.html community_key=c_key community_folder=c_folder %}{% endcapture %}
-      {% assign c_count = c_count_output | strip | plus: 0 %}
-      
-      {% assign is_current = false %}
-      {% if page_community_key == c_key %}{% assign is_current = true %}{% endif %}
-
-      {% if forloop.index <= 5 or is_current %}
-      <a href="{{ site.baseurl }}/content/{{ c_slug }}/"
-        class="sidebar-nav__item sidebar-nav__item--community {% if is_current %}is-active{% endif %}"
-        data-community-slug="{{ c_slug }}">
-        <span class="sidebar-nav__community-name">{{ c_name }}</span>
-        <span class="sidebar-nav__count" aria-label="{{ c_count }} {% if c_count == 1 %}page{% else %}pages{% endif %}">{{ c_count }}</span>
-      </a>
-      {% endif %}
-
-      {% if is_current %}
-      <!-- Fetch subpages by KEY, not name -->
-      {% assign community_pages = site.pages | where: "community_key", c_key | sort: "title" %}
-      {% assign sidebar_subpage_count = 0 %}
-      {% for p in community_pages %}
-      {% assign p_name = p.name | default: '' %}
-      {% assign p_path = p.path | default: '' %}
-      {% if p_path contains 'content/' and p_name != 'index.md' and p_name != 'index.html' and p.layout != 'broadcast' and p.layout != 'notification' %}
-      {% unless p_path contains '/broadcasts/' or p_path contains '/notifications/' or p_path contains '/_data/' %}
-      {% assign sidebar_subpage_count = sidebar_subpage_count | plus: 1 %}
-      {% endunless %}
-      {% endif %}
-      {% endfor %}
-      {% assign community_dialog_id = 'wiki-pages-' | append: c_slug %}
-      {% capture subpages_html %}
-      {% assign sidebar_subpage_index = 0 %}
-      {% for p in community_pages %}
-      {% assign p_name = p.name | default: '' %}
-      {% assign p_path = p.path | default: '' %}
-      {% if p_path contains 'content/' and p_name != 'index.md' and p_name != 'index.html' and p.layout != 'broadcast' and p.layout != 'notification' %}
-      {% unless p_path contains '/broadcasts/' or p_path contains '/notifications/' or p_path contains '/_data/' %}
-      {% assign sidebar_subpage_index = sidebar_subpage_index | plus: 1 %}
-      {% if sidebar_subpage_index <= 5 or page.url == p.url %}
-      <a href="{{ p.url | relative_url }}" class="sidebar-nav__subpage{% if page.url == p.url %} is-active{% endif %}"
-        title="{{ p.title | default: p.name | replace: '.md', '' }}">
-        <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
-        <span class="sidebar-nav__subpage-title">{{ p.title | default: p.name | replace: '.md', '' | replace: '-', ' ' }}</span>
-      </a>
-      {% endif %}
-      {% endunless %}
-      {% endif %}
-      {% endfor %}
-      {% endcapture %}
-      {% assign subpages_trimmed = subpages_html | strip %}
-      {% if subpages_trimmed != '' %}
-      <div class="sidebar-nav__subpages">
-        {{ subpages_html }}
-        {% if sidebar_subpage_count > 5 %}
-        <button class="sidebar-nav__browse-pages" type="button"
-          data-wiki-pages-open="{{ community_dialog_id }}"
-          aria-haspopup="dialog" aria-controls="{{ community_dialog_id }}">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <span>Browse all {{ sidebar_subpage_count }} pages</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </button>
+    <div class="sidebar-nav__group sidebar-nav__group--communities">
+      <span class="sidebar-nav__label">Local chapters</span>
+      {% for hub in directory_hubs %}
+        {% if hub.hub_type == 'local' %}
+          {% assign hub_name = hub.condo | default: hub.title %}
+          {% assign hub_folder = hub.path | split: '/' | slice: 1 | first %}
+          <a href="{{ '/content/' | append: hub_folder | append: '/' | relative_url }}" class="sidebar-nav__item sidebar-nav__item--community">
+            <span class="sidebar-nav__community-name">{{ hub_name }}</span>
+          </a>
         {% endif %}
-      </div>
-      {% endif %}
-      {% endif %}
       {% endfor %}
-
-      {% if sidebar_community_count > 5 %}
-      <a href="{{ site.baseurl }}/communities.html#community-directory"
-        class="sidebar-nav__browse-pages sidebar-nav__browse-communities">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <span>Browse all {{ sidebar_community_count }} communities</span>
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-      </a>
-      {% endif %}
+      <a href="{{ '/communities.html#community-directory' | relative_url }}" class="sidebar-nav__browse-pages sidebar-nav__browse-communities">Browse regional hubs</a>
     </div>
 
+    <div class="sidebar-nav__group sidebar-nav__group--communities">
+      <span class="sidebar-nav__label">Global interest collectives</span>
+      {% for hub in directory_hubs %}
+        {% if hub.hub_type == 'interest' %}
+          {% assign hub_name = hub.condo | default: hub.title %}
+          {% assign hub_folder = hub.path | split: '/' | slice: 1 | first %}
+          <a href="{{ '/content/' | append: hub_folder | append: '/' | relative_url }}" class="sidebar-nav__item sidebar-nav__item--community">
+            <span class="sidebar-nav__community-name">{{ hub_name }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
   </nav>
-
-  <!-- Bottom card -->
-  <div class="sidebar-info-card">
-    <div class="sidebar-info-card__head">
-      <i class="fa-solid fa-circle-check"></i>
-      <span class="sidebar-info-card__title">Anonymous by default</span>
-    </div>
-    <p class="sidebar-info-card__text">
-     Your submissions are tracked on this device.
-     <a href="{{ site.baseurl }}/privacy.html">How it works</a>
-   </p>
-  </div>
-
 </aside>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    try {
-      const subs = JSON.parse(localStorage.getItem('resihub_submissions') || '[]');
-      if (subs.length > 0) {
-        const badge = document.getElementById('navSubmissionCount');
-        if (badge) { badge.textContent = subs.length; badge.hidden = false; }
-      }
-    } catch { }
-  });
-</script>

@@ -4,6 +4,7 @@ title: "Mississauga Commuters"
 condo: "Mississauga Commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-commuters-home"
+hub_type: local
 date: 2026-10-24T08:00:00.000Z
 ---
 

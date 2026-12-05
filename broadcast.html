@@ -15,17 +15,7 @@ sitemap: false
             <p class="page-hero__subtitle">
                 Submit an announcement for your community. Approved messages trigger the notification bell.
             </p>
-            <div class="page-hero__chips">
-                <span class="page-chip">
-                <i class="fa-solid fa-location-dot"></i> All communities
-                </span>
-                <span class="page-chip">
-                <i class="fa-regular fa-clock"></i> Auto-expires in 5 days
-                </span>
-                <span class="page-chip">
-                <i class="fa-solid fa-shield-halved"></i> Urgency-aware priority
-                </span>
-            </div>
+            <p class="broadcast-severity-note">Urgent Civic Alerts require a verified civic category and an explicit expiry. Other posts are Community Notices.</p>
             </section>
 
         <div class="broadcast-workbench">
@@ -56,7 +46,7 @@ sitemap: false
                         <label data-i18n="broadcast.urgency_level">Urgency Level</label>
                         <div class="urgency-meter" id="urgencyMeter" data-urgency="medium">
                         <div class="urgency-meter__header">
-                            <span class="urgency-meter__label" id="urgencyMeterLabel">Medium</span>
+                            <span class="urgency-meter__label" id="urgencyMeterLabel">Community Notice</span>
                             <span class="urgency-meter__hint" id="urgencyMeterHint">Standard community notice</span>
                         </div>
                         <div class="urgency-meter__track">
@@ -64,13 +54,28 @@ sitemap: false
                         </div>
                         </div>
                         <select name="alert_type" id="urgencySelect" class="modern-input urgency-select">
-                            <option value="low" data-i18n="broadcast.urgency_low">Low (Information)</option>
-                            <option value="medium" selected data-i18n="broadcast.urgency_medium">Medium (Notice)
-                            </option>
-                            <option value="high" data-i18n="broadcast.urgency_high">High (Urgent)</option>
-                            <option value="critical" data-i18n="broadcast.urgency_critical">Critical (Emergency)
-                            </option>
+                            <option value="medium" selected>Community Notice</option>
+                            <option value="urgent">Urgent Civic Alert</option>
                         </select>
+                    </div>
+                </div>
+
+                <div class="form-row broadcast-grid">
+                    <div class="form-group">
+                        <label for="broadcastNoticeCategory">Civic category</label>
+                        <select name="notice_category" id="broadcastNoticeCategory" class="modern-input" required>
+                            <option value="other">Community</option>
+                            <option value="transit">Transit</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="weather">Weather</option>
+                            <option value="safety">Safety</option>
+                            <option value="event">Event</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="urgentExpiryGroup" hidden>
+                        <label for="urgentExpiryInput">Expires (your local time, stored in UTC)</label>
+                        <input type="datetime-local" name="pinned_until_utc" id="urgentExpiryInput" class="modern-input" aria-describedby="urgentExpiryHelp">
+                        <small id="urgentExpiryHelp">Choose a future time when this urgent alert should leave the stream.</small>
                     </div>
                 </div>
 

@@ -3,6 +3,7 @@ layout: default
 title: "Stock Market Investors - Daily Analysis, Portfolios and Learning"
 condo: "stock-market-investors"
 community_key: "comm-stock-market-investors"
+hub_type: interest
 page_key: "page-mwgxus2m-ngbmflig"
 date: 2026-11-16T13:09:25.206Z
 ---

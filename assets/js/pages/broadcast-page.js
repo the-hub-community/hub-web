@@ -131,6 +131,11 @@ const livePreviewTitle = document.getElementById("livePreviewTitle");
 const livePreviewCondo = document.getElementById("livePreviewCondo");
 const livePreviewBody = document.getElementById("livePreviewBody");
 const liveUrgencyBadge = document.getElementById("liveUrgencyBadge");
+const expiryInput = document.getElementById("urgentExpiryInput");
+const expiryGroup = document.getElementById("urgentExpiryGroup");
+const noticeCategorySelect = document.getElementById("broadcastNoticeCategory");
+const communityNoticeExpiry = Date.now() + 5 * 24 * 60 * 60 * 1000;
+let expiryTimerInterval;
 const broadcastHeroCommunity = document.getElementById(
   "broadcastHeroCommunity",
 );
@@ -155,24 +160,14 @@ function ensurePageKey() {
 ensurePageKey();
 
 const URGENCY_META = {
-  low: {
-    label: "Low",
-    hint: "Informational update",
-    width: "20%",
-  },
   medium: {
-    label: "Medium",
+    label: "Community Notice",
     hint: "Standard community notice",
     width: "45%",
   },
-  high: {
-    label: "High",
-    hint: "Urgent action recommended",
-    width: "72%",
-  },
-  critical: {
-    label: "Critical",
-    hint: "Immediate attention required",
+  urgent: {
+    label: "Urgent Civic Alert",
+    hint: "Verified civic category and explicit expiry required",
     width: "100%",
   },
 };
@@ -202,8 +197,13 @@ function updateUrgencyMeter() {
       "urgency-high",
       "urgency-critical",
     );
-    liveUrgencyBadge.classList.add(`urgency-${urgency}`);
+    liveUrgencyBadge.classList.add(
+      `urgency-${urgency === "urgent" ? "high" : urgency}`,
+    );
   }
+  if (expiryGroup) expiryGroup.hidden = urgency !== "urgent";
+  if (expiryInput) expiryInput.required = urgency === "urgent";
+  updateExpiryBanner();
 }
 
 function updateLivePreview() {
@@ -236,23 +236,36 @@ function updateLivePreview() {
 
 function updateExpiryBanner() {
   if (!broadcastExpiryTimer) return;
-  const expiresAt = Date.now() + 5 * 24 * 60 * 60 * 1000;
-
   const tick = () => {
+    const urgent = urgencySelect?.value === "urgent";
+    const selectedExpiry = urgent && expiryInput?.value
+      ? new Date(expiryInput.value).getTime()
+      : communityNoticeExpiry;
+    const expiresAt = Number.isFinite(selectedExpiry) ? selectedExpiry : Date.now();
     const remainingMs = Math.max(0, expiresAt - Date.now());
     const totalMinutes = Math.floor(remainingMs / (1000 * 60));
     const days = Math.floor(totalMinutes / (60 * 24));
     const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
     const minutes = totalMinutes % 60;
-    const countdown = `${days}d ${String(hours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m`;
+    const countdown = urgent && !expiryInput?.value
+      ? "Expiry required"
+      : `${days}d ${String(hours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m`;
     broadcastExpiryTimer.textContent = countdown;
     if (broadcastExpiryTimerMirror) {
       broadcastExpiryTimerMirror.textContent = countdown;
     }
+    const bannerText = document.querySelector("#broadcastExpiryBanner .broadcast-expiry-banner__text");
+    if (bannerText) {
+      bannerText.innerHTML = urgent
+        ? `Urgent alerts expire at <strong>${expiryInput?.value ? new Date(expiryInput.value).toLocaleString() : "choose an expiry time"}</strong>.`
+        : `This Community Notice automatically expires in <strong>${countdown}</strong> after approval.`;
+    }
   };
 
   tick();
-  window.setInterval(tick, 60 * 1000);
+  if (!expiryTimerInterval) {
+    expiryTimerInterval = window.setInterval(tick, 60 * 1000);
+  }
 }
 
 if (urgencySelect) {
@@ -260,6 +273,8 @@ if (urgencySelect) {
   updateUrgencyMeter();
 }
 updateExpiryBanner();
+expiryInput?.addEventListener("input", updateExpiryBanner);
+expiryInput?.addEventListener("change", updateExpiryBanner);
 updateLivePreview();
 
 document
@@ -285,8 +300,11 @@ if (broadcastContentField) {
           body: JSON.stringify({ text }),
         });
         const data = await res.json();
-        if (data.urgency && data.urgency !== urgencySelect.value) {
-          renderUrgencyChip(data.urgency, data.reason);
+        const suggestedUrgency = ["high", "critical", "urgent"].includes(String(data.urgency || "").toLowerCase())
+          ? "urgent"
+          : data.urgency === "medium" ? "medium" : "";
+        if (suggestedUrgency && suggestedUrgency !== urgencySelect.value) {
+          renderUrgencyChip(suggestedUrgency, data.reason);
         }
       } catch {
         /* silent */
@@ -346,11 +364,26 @@ document.getElementById("broadcastForm").onsubmit = async (e) => {
     errorBox.hidden = true;
   }
 
-  btn.disabled = true;
-  btn.innerHTML = `${i18nText("broadcast.dispatching", "Submitting Broadcast...")}`;
-
   const formData = new FormData(e.target);
   formData.set("type", "broadcast");
+  if (urgencySelect.value === "urgent") {
+    const expiry = expiryInput?.value ? new Date(expiryInput.value) : null;
+    if (!["transit", "utilities", "weather", "safety"].includes(noticeCategorySelect.value)) {
+      errorBox.textContent = "Urgent Civic Alerts require a Transit, Utilities, Weather, or Safety category.";
+      errorBox.hidden = false;
+      noticeCategorySelect.focus();
+      return;
+    }
+    if (!expiry || !Number.isFinite(expiry.getTime()) || expiry.getTime() <= Date.now()) {
+      errorBox.textContent = "Choose a future expiry time for this urgent alert.";
+      errorBox.hidden = false;
+      expiryInput.focus();
+      return;
+    }
+    formData.set("pinned_until_utc", expiry.toISOString());
+  }
+  btn.disabled = true;
+  btn.innerHTML = `${i18nText("broadcast.dispatching", "Submitting Broadcast...")}`;
   const submitEndpoint =
     window.ResiHubApi?.ENDPOINTS?.broadcast ||
     "https://api.hubcollective.ca/api/broadcast";

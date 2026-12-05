@@ -4,6 +4,7 @@ title: "India ↔ Canada"
 condo: "Documents and Travel"
 community_key: "comm-documents-and-travel"
 page_key: "page-mvo90yp9-yn05e81e"
+wiki_category: "Cross-Border & Relocation"
 date: 2026-10-25T19:56:53.352Z
 ---
 

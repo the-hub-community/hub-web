@@ -3,6 +3,7 @@ layout: default
 title: "Best Deals in Bangalore This Week - Save More, Shop Smart"
 condo: "Bangalore Living"
 community_key: "comm-bangalore-living"
+hub_type: local
 page_key: "page-mwefur36-vdmjm2tm"
 submission_id: "update-mx989mpe-btswlaxn"
 last_checked: "2026-12-04"

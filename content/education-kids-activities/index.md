@@ -3,6 +3,7 @@ layout: default
 title: "Education & Kids' Activities"
 condo: "Education & Kids' Activities"
 community_key: "comm-education-kids-activities"
+hub_type: interest
 page_key: "page-mvo9kkkb-udh915ve"
 date: 2026-10-25T20:12:08.018Z
 ---

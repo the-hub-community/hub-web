@@ -4,7 +4,6 @@
   const STORAGE_KEY = "hubcollective-community-posts-v1";
   const ONBOARDING_KEY = "hubcollective-onboarding:v1";
   const CATEGORY_VISITS_KEY = "hubcollective-category-visits:v1";
-  const CATEGORY_MIN_POSTS = 5;
   const CATEGORY_DEFINITIONS = [
     { id: "deals", name: "Deals", icon: "fa-tags", description: "Local offers and finds" },
     { id: "events", name: "Events", icon: "fa-calendar-days", description: "What's happening nearby" },
@@ -17,6 +16,14 @@
     { id: "more", name: "More", icon: "fa-compass", description: "More community topics" },
   ];
   const CITY_NAMES = ["Mississauga", "North York", "Noida", "Bangalore", "Delhi", "Pune"];
+  const LOCATION_CITY_COORDINATES = [
+    { name: "Mississauga", latitude: 43.589, longitude: -79.6441 },
+    { name: "North York", latitude: 43.7615, longitude: -79.4111 },
+    { name: "Noida", latitude: 28.5355, longitude: 77.391 },
+    { name: "Bangalore", latitude: 12.9716, longitude: 77.5946 },
+    { name: "Delhi", latitude: 28.6139, longitude: 77.209 },
+    { name: "Pune", latitude: 18.5204, longitude: 73.8567 },
+  ];
   const CATEGORY_IDS = new Set(CATEGORY_DEFINITIONS.map((category) => category.id));
   const seedEl = document.getElementById("civicSeedData");
   const feedPageTitle = document.title;
@@ -36,20 +43,23 @@
     ...hub,
     name: decodeText(hub.name),
     purpose: decodeText(hub.purpose),
+    category: CATEGORY_IDS.has(hub.category) ? hub.category : "",
   }));
   let activeHub = "all";
   let activeType = "all";
-  let activeSort = "newest";
+  let activeSort = "latest";
+  let userLocationCity = "";
+  let locationRequestPending = false;
+  let topWindowDays = 7;
   const initialParams = new URLSearchParams(location.search);
   let activeCategory = CATEGORY_IDS.has(initialParams.get("category")) ? initialParams.get("category") : "";
   let activeCity = initialParams.get("city") || "";
-  let categoryBucketCache = null;
   let searchText = "";
   let siteSearchIndexPromise = null;
   let siteSearchRequestId = 0;
   let composerContextCategory = "";
   let savedOnly = new URLSearchParams(location.search).get("saved") === "1";
-  let selectedPostType = "broadcast";
+  let selectedPostType = "update";
   let publishedPostId = null;
   const onboardingDialog = document.getElementById("newcomerOnboarding");
 
@@ -68,7 +78,6 @@
     if (activeCity) {
       activeCity = availableCities().find((city) => city.toLowerCase() === activeCity.toLowerCase()) || "";
     }
-    categoryBucketCache = null;
   }
 
   function isRecent(value) {
@@ -112,6 +121,7 @@
     );
     return {
       ...post,
+      type: post.type === "evergreen" ? "wiki" : post.type,
       title: decodeText(post.title),
       summary: readableText(post.summary).replace(/\s+/g, " ").trim(),
       details: readableText(post.details),
@@ -267,7 +277,6 @@
           if (!migration.ok) throw new Error(`Community archive sync failed (${migration.status}).`);
         }
       }
-      categoryBucketCache = null;
       persist();
       render();
       openLinkedPost();
@@ -338,13 +347,95 @@
 
   function exactTime(value) {
     const date = new Date(value);
-    return Number.isFinite(date.getTime())
-      ? date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
-      : "Recently";
+    if (!Number.isFinite(date.getTime())) return "Recently";
+    let timeZone = "";
+    try {
+      timeZone = localStorage.getItem("hubcollective:timezone") || "";
+    } catch (error) {
+      console.error("Could not read the selected time zone.", error);
+    }
+    return new Intl.DateTimeFormat(undefined, {
+      dateStyle: "medium",
+      timeStyle: "short",
+      ...(timeZone ? { timeZone } : {}),
+    }).format(date);
   }
 
   function score(post) {
     return post.upvotes * 2 + (post.replyCount ?? post.replies.length) * 3 + (post.saved ? 2 : 0);
+  }
+
+  function getFollowedHubIds() {
+    const prefix = "hubcollective:community-follow:v1:";
+    try {
+      return hubs
+        .filter((hub) => localStorage.getItem(`${prefix}${hub.id}`) === "true")
+        .map((hub) => hub.id);
+    } catch (error) {
+      console.error("Could not read followed community hubs.", error);
+      return [];
+    }
+  }
+
+  function getScopedHubIds() {
+    if (activeHub === "all") return [];
+    if (activeHub === "my") return getFollowedHubIds();
+    return [activeHub];
+  }
+
+  function matchesHubScope(post) {
+    if (activeHub === "all") return true;
+    return getScopedHubIds().includes(post.hubId);
+  }
+
+  function postIsUrgent(post) {
+    if (post.type !== "broadcast" || post.priority !== "Urgent") return false;
+    const expiry = new Date(post.pinnedUntilUtc || post.expiresAt || "").getTime();
+    return Number.isFinite(expiry) && expiry > Date.now();
+  }
+
+  function postAgeHours(post) {
+    const createdAt = new Date(post.createdAt).getTime();
+    return Number.isFinite(createdAt) ? Math.max(0, (Date.now() - createdAt) / 3600000) : Infinity;
+  }
+
+  function recentReplies(post) {
+    const since = Date.now() - 24 * 3600000;
+    return post.replies.filter((reply) => {
+      const timestamp = new Date(reply.createdAt || reply.created_at || "").getTime();
+      return Number.isFinite(timestamp) && timestamp >= since;
+    });
+  }
+
+  function latestReplyAt(post) {
+    return post.replies.reduce((latest, reply) => {
+      const timestamp = new Date(reply.createdAt || reply.created_at || "").getTime();
+      return Number.isFinite(timestamp) ? Math.max(latest, timestamp) : latest;
+    }, new Date(post.createdAt).getTime() || 0);
+  }
+
+  function forYouScore(post) {
+    const helpfulVotes = Number(post.upvotes) || 0;
+    const replyVelocity = recentReplies(post).length;
+    const relevance = (helpfulVotes + replyVelocity * 3) / Math.pow(postAgeHours(post) + 2, 1.5);
+    const followed = getFollowedHubIds();
+    const selected = getScopedHubIds();
+    const affinity = followed.includes(post.hubId) ? 250 : selected.includes(post.hubId) ? 100 : 0;
+    return relevance + affinity + (isPostInUserCity(post) ? 300 : 0) + (postIsUrgent(post) ? 1000 : 0);
+  }
+
+  function matchesTypeFilter(post) {
+    if (activeType === "all") return true;
+    if (activeType === "broadcast") {
+      return post.type === "broadcast" && post.category !== "events" && post.category !== "deals";
+    }
+    if (activeType === "discussion") return ["update", "guide-update"].includes(post.type);
+    if (activeType === "event") return post.category === "events";
+    if (activeType === "request") {
+      return ["ask", "offer"].includes(post.type) ||
+        (post.type === "listing" && /wanted|mutual aid|request/i.test(post.listingType || ""));
+    }
+    return false;
   }
 
   function lastUpdatedAt(post) {
@@ -366,7 +457,8 @@
       deal: "deals", deals: "deals", offers: "deals", events: "events", event: "events",
       food: "food", movies: "movies", movie: "movies", education: "education",
       stocks: "stocks", stock: "stocks", travel: "travel", notice: "notices",
-      notices: "notices", more: "more",
+      notices: "notices", transit: "notices", utilities: "notices", weather: "notices",
+      safety: "notices", community: "more", more: "more",
     };
     if (aliases[explicit]) return aliases[explicit];
 
@@ -419,40 +511,94 @@
     select.value = normalized;
   }
 
+  function nearestSupportedCity(latitude, longitude) {
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return "";
+    const toRadians = (degrees) => degrees * Math.PI / 180;
+    let nearestCity = "";
+    let nearestDistance = Infinity;
+    LOCATION_CITY_COORDINATES.forEach((city) => {
+      const latitudeDelta = toRadians(city.latitude - latitude);
+      const longitudeDelta = toRadians(city.longitude - longitude);
+      const distance = 2 * Math.asin(Math.sqrt(
+        Math.sin(latitudeDelta / 2) ** 2 +
+        Math.cos(toRadians(latitude)) * Math.cos(toRadians(city.latitude)) *
+        Math.sin(longitudeDelta / 2) ** 2,
+      ));
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestCity = city.name;
+      }
+    });
+    return nearestCity;
+  }
+
+  function isPostInUserCity(post) {
+    return Boolean(userLocationCity && post.city &&
+      post.city.toLowerCase() === userLocationCity.toLowerCase());
+  }
+
+  function setLocationStatus(message) {
+    const status = document.getElementById("locationStatus");
+    if (status) status.textContent = message;
+  }
+
+  function requestUserLocation(selectNearbySort = false) {
+    if (!navigator.geolocation) {
+      setLocationStatus("Location access is unavailable in this browser.");
+      return;
+    }
+    if (locationRequestPending) return;
+
+    locationRequestPending = true;
+    const locationButton = document.getElementById("requestLocationButton");
+    if (locationButton) locationButton.disabled = true;
+    setLocationStatus("Requesting location access…");
+    navigator.geolocation.getCurrentPosition((position) => {
+      userLocationCity = nearestSupportedCity(position.coords.latitude, position.coords.longitude);
+      locationRequestPending = false;
+      if (locationButton) {
+        locationButton.disabled = false;
+        locationButton.textContent = "Update my location";
+      }
+      if (selectNearbySort) activeSort = "nearby";
+      setLocationStatus(userLocationCity
+        ? `Using ${userLocationCity} as your closest supported area. Nearby events and posts are prioritized; your precise location is not stored.`
+        : "Your location was received but could not be matched to a supported area.");
+      render();
+    }, (error) => {
+      locationRequestPending = false;
+      if (locationButton) locationButton.disabled = false;
+      const message = error.code === error.PERMISSION_DENIED
+        ? "Location access was denied. Allow it in your browser settings to see nearby events and posts."
+        : error.code === error.POSITION_UNAVAILABLE
+          ? "Your location is unavailable right now. Please try again."
+          : error.code === error.TIMEOUT
+            ? "The location request timed out. Please try again."
+            : "Your location could not be determined. Please try again.";
+      setLocationStatus(message);
+      if (selectNearbySort) render();
+    }, { enableHighAccuracy: false, maximumAge: 600000, timeout: 10000 });
+  }
+
   function categoryForFeed(post) {
-    const smallCategories = categoryBucketCache || categoryActivity().smallCategories;
-    return smallCategories.has(post.category) ? "more" : post.category;
+    return CATEGORY_IDS.has(post.category) ? post.category : "more";
   }
 
   function categoryActivity() {
     const counts = new Map(CATEGORY_DEFINITIONS.filter((item) => item.id !== "more").map((item) => [item.id, 0]));
     posts.forEach((post) => counts.set(post.category, (counts.get(post.category) || 0) + 1));
-    const smallCategories = new Set(Array.from(counts)
-      .filter(([category, count]) => category !== "stocks" && count > 0 && count < CATEGORY_MIN_POSTS)
-      .map(([category]) => category));
-    let visible = CATEGORY_DEFINITIONS.filter((item) => item.id !== "more" && !smallCategories.has(item.id));
-    let moreCount = Array.from(smallCategories).reduce((total, category) => total + (counts.get(category) || 0), counts.get("more") || 0);
-    if (moreCount && visible.length >= 8) {
-      const leastActive = [...visible]
-        .filter((category) => category.id !== "stocks")
-        .sort((a, b) => counts.get(a.id) - counts.get(b.id))[0];
-      smallCategories.add(leastActive.id);
-      moreCount += counts.get(leastActive.id) || 0;
-      visible = visible.filter((category) => category.id !== leastActive.id);
-    }
-    categoryBucketCache = smallCategories;
-    const feedCategory = (post) => smallCategories.has(post.category) ? "more" : post.category;
-    if (moreCount) visible.push(CATEGORY_DEFINITIONS.find((item) => item.id === "more"));
+    counts.set("more", posts.filter((post) => post.category === "more").length);
     return {
       counts,
-      smallCategories,
-      categories: visible.map((category) => ({
-        ...category,
-        count: category.id === "more" ? moreCount : counts.get(category.id) || 0,
-        posts: posts.filter((post) => feedCategory(post) === category.id),
-      })).sort((a, b) => {
-        if (a.id === "more") return 1;
-        if (b.id === "more") return -1;
+      categories: CATEGORY_DEFINITIONS.map((category) => {
+        const categoryHubs = hubs.filter((hub) => hub.category === category.id);
+        return {
+          ...category,
+          count: counts.get(category.id) || 0,
+          communityCount: categoryHubs.length,
+          posts: posts.filter((post) => post.category === category.id),
+        };
+      }).sort((a, b) => {
         const activityA = a.posts.filter((post) => isRecent(post.createdAt)).length;
         const activityB = b.posts.filter((post) => isRecent(post.createdAt)).length;
         return activityB - activityA || b.count - a.count || a.name.localeCompare(b.name);
@@ -484,12 +630,13 @@
 
   function filteredPosts() {
     let list = posts.filter((post) =>
-      (activeHub === "all" || post.hubId === activeHub) &&
+      matchesHubScope(post) &&
       (!savedOnly || post.saved) &&
+      (activeCategory || (post.type !== "wiki" && post.category !== "deals")) &&
       (!activeCategory || categoryForFeed(post) === activeCategory) &&
       (!activeCategory || !activeCity || post.city === activeCity),
     );
-    if (activeType !== "all") list = list.filter((post) => post.type === activeType);
+    list = list.filter(matchesTypeFilter);
     const query = searchText.toLowerCase();
     if (query) {
       list = list.filter((post) => [
@@ -498,16 +645,38 @@
       ].join(" ").toLowerCase().includes(query));
     }
     list.sort((a, b) => {
-      if (activeSort === "newest") return new Date(b.createdAt) - new Date(a.createdAt);
-      if (activeSort === "discussed") {
-        return (b.replyCount ?? b.replies.length) - (a.replyCount ?? a.replies.length) || score(b) - score(a) ||
+      if (activeSort === "latest") return new Date(b.createdAt) - new Date(a.createdAt);
+      if (activeSort === "urgent") {
+        return Number(isPostInUserCity(b)) - Number(isPostInUserCity(a)) ||
+          Number(postIsUrgent(b)) - Number(postIsUrgent(a)) ||
+          Number(getScopedHubIds().includes(b.hubId)) - Number(getScopedHubIds().includes(a.hubId)) ||
           new Date(b.createdAt) - new Date(a.createdAt);
       }
-      return lastUpdatedAt(b) - lastUpdatedAt(a) ||
-        (b.replyCount ?? b.replies.length) - (a.replyCount ?? a.replies.length) ||
-        score(b) - score(a) ||
+      if (activeSort === "nearby") {
+        return Number(isPostInUserCity(b)) - Number(isPostInUserCity(a)) ||
+          new Date(b.createdAt) - new Date(a.createdAt);
+      }
+      if (activeSort === "discussions") {
+        return latestReplyAt(b) - latestReplyAt(a) ||
+          recentReplies(b).length - recentReplies(a).length ||
+          new Date(b.createdAt) - new Date(a.createdAt);
+      }
+      if (activeSort === "top") {
+        const cutoff = Date.now() - topWindowDays * 86400000;
+        const inWindowA = new Date(a.createdAt).getTime() >= cutoff;
+        const inWindowB = new Date(b.createdAt).getTime() >= cutoff;
+        return Number(inWindowB) - Number(inWindowA) ||
+          (inWindowA ? (Number(b.verifiedVotes) || score(b)) - (Number(a.verifiedVotes) || score(a)) : 0) ||
+          new Date(b.createdAt) - new Date(a.createdAt);
+      }
+      return forYouScore(b) - forYouScore(a) ||
         new Date(b.createdAt) - new Date(a.createdAt);
     });
+    if (activeSort === "urgent") return list.filter(postIsUrgent);
+    if (activeSort === "top") {
+      const cutoff = Date.now() - topWindowDays * 86400000;
+      return list.filter((post) => new Date(post.createdAt).getTime() >= cutoff);
+    }
     return list;
   }
 
@@ -533,13 +702,14 @@
   function closeSiteSearchResults() {
     const input = document.getElementById("feedSearch");
     const results = document.getElementById("siteSearchResults");
-    results.hidden = true;
-    input.setAttribute("aria-expanded", "false");
+    if (results) results.hidden = true;
+    input?.setAttribute("aria-expanded", "false");
   }
 
   async function updateSiteSearchResults(query) {
     const input = document.getElementById("feedSearch");
     const results = document.getElementById("siteSearchResults");
+    if (!input || !results) return;
     const requestId = ++siteSearchRequestId;
     const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (!terms.length) {
@@ -599,50 +769,36 @@
   }
 
   function renderHubs() {
-    const rail = document.querySelector("[data-civic-hub-rail]");
     const mobile = document.getElementById("mobileHubSwitcher");
-    const wikiPageCounts = new Map();
-    (seed.posts || []).forEach((post) => {
-      if (post.type !== "evergreen" || post.isCommunityHome === true) return;
-      const hubId = String(post.hubId || "");
-      wikiPageCounts.set(hubId, (wikiPageCounts.get(hubId) || 0) + 1);
-    });
-    const hubHtml = [
-      { id: "all", name: "All Community Hubs", count: posts.length },
-      ...hubs.map((hub) => ({
-        id: hub.id,
-        name: hub.name,
-        count: wikiPageCounts.get(hub.id) || 0,
-      })),
-    ];
-
-    if (rail) {
-      rail.innerHTML = `
-        <div class="civic-rail-label">Civic Stream</div>
-        ${hubHtml.slice(0, 1).map((hub) => hubButton(hub)).join("")}
-        <div class="civic-rail-label">Neighborhood Hubs</div>
-        ${hubHtml.slice(1).filter((hub) => !["Photography", "Rockies", "Stock"].some((v) => hub.name.includes(v))).map((hub) => hubButton(hub)).join("")}
-        <div class="civic-rail-label">Interest Groups</div>
-        ${hubHtml.slice(1).filter((hub) => ["Photography", "Rockies", "Stock"].some((v) => hub.name.includes(v))).map((hub) => hubButton(hub)).join("")}
-      `;
-    }
     if (mobile) {
+      const currentScope = activeHub === "my" ? "my" : activeHub;
       mobile.innerHTML = `
         <label class="sr-only" for="mobileHubSelect">Community hub</label>
         <select id="mobileHubSelect" aria-label="Community hub">
-          ${hubHtml.map((hub) => `<option value="${escapeHtml(hub.id)}" ${activeHub === hub.id ? "selected" : ""}>${escapeHtml(hub.name)} (${hub.count} ${hub.count === 1 ? "page" : "pages"})</option>`).join("")}
+          <option value="all" ${currentScope === "all" ? "selected" : ""}>All Global Hubs</option>
+          <option value="my" ${currentScope === "my" ? "selected" : ""}>My Collective</option>
+          ${hubs.map((hub) => `<option value="${escapeHtml(hub.id)}" ${currentScope === hub.id ? "selected" : ""}>${escapeHtml(hub.name)}</option>`).join("")}
         </select>
       `;
+    }
+    const scope = document.getElementById("homeScopeSwitcher");
+    if (scope) {
+      const followed = getFollowedHubIds();
+      scope.innerHTML = `<option value="my">My Collective${followed.length ? ` · ${followed.length}` : ""}</option>
+        <option value="all">All Global Hubs</option>
+        <optgroup label="Local chapters">${hubs.filter((hub) => hub.type === "local").map((hub) =>
+          `<option value="${escapeHtml(hub.id)}">${escapeHtml(hub.name)}</option>`).join("")}</optgroup>
+        <optgroup label="Global interest collectives">${hubs.filter((hub) => hub.type === "interest").map((hub) =>
+          `<option value="${escapeHtml(hub.id)}">${escapeHtml(hub.name)}</option>`).join("")}</optgroup>
+        <optgroup label="Regional hubs">${hubs.filter((hub) => hub.type !== "local" && hub.type !== "interest").map((hub) =>
+          `<option value="${escapeHtml(hub.id)}">${escapeHtml(hub.name)}</option>`).join("")}</optgroup>`;
+      scope.value = activeHub;
     }
     document.querySelectorAll(".civic-top-nav a").forEach((link) => {
       const isSaved = new URL(link.href).searchParams.get("saved") === "1";
       if (link.textContent.trim() === "Saved") link.classList.toggle("is-active", savedOnly && isSaved);
       else if (link.textContent.trim() === "Stream") link.classList.toggle("is-active", !savedOnly);
     });
-  }
-
-  function hubButton(hub) {
-    return `<button type="button" class="civic-hub-link ${activeHub === hub.id ? "is-active" : ""}" data-hub="${escapeHtml(hub.id)}"><span>${escapeHtml(hub.name)}</span><strong>${hub.count}</strong></button>`;
   }
 
   function imageHtml(post, type) {
@@ -655,14 +811,17 @@
 
   function metadata(post) {
     const typeLabel = {
-      broadcast: post.priority === "Urgent" ? "Urgent Broadcast" : "Broadcast",
+      broadcast: post.priority === "Urgent" ? "Urgent Civic Alert" : "Community Notice",
       listing: "Listing",
-      evergreen: "Evergreen Info",
+      evergreen: "Wiki Guide",
+      wiki: "Wiki Guide",
+      "guide-update": "Guide Updated",
       update: "Community Update",
       ask: "Neighbor Ask",
       offer: "Neighbor Offer",
     }[post.type];
-    return `<span>${escapeHtml(typeLabel)} · ${escapeHtml(post.hub)} · ${relativeTime(post.createdAt)} · Score ${score(post)}</span>`;
+    const displayLabel = post.category === "events" ? "Community Event" : typeLabel;
+    return `<span>${escapeHtml(post.hub)} · ${escapeHtml(displayLabel)} · ${relativeTime(post.createdAt)} · ${post.verifiedAt ? "Verified" : "Community"}</span>`;
   }
 
   function card(post) {
@@ -676,7 +835,7 @@
     if (post.type === "ask" || post.type === "offer") {
       extra = `<div class="civic-request-state">${post.type === "ask" ? (post.resolved ? "Resolved" : "Open question") : "Community offer"}</div>`;
     }
-    if (post.type === "evergreen") {
+    if (post.type === "evergreen" || post.type === "wiki" || post.type === "guide-update") {
       const facts = post.facts || {};
       const entries = Object.entries(facts).slice(0, 4);
       extra = entries.length ? `<dl class="civic-key-facts">${entries.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>` :
@@ -691,7 +850,7 @@
     return `<article class="civic-card civic-card--${escapeHtml(post.type)}">
       ${listingMedia}
       <div class="civic-card__body">
-        <div class="civic-card__meta">${post.type === "broadcast" && post.priority === "Urgent" ? '<span class="civic-urgent"><i class="fa-solid fa-triangle-exclamation"></i></span>' : ""}
+        <div class="civic-card__meta">        ${post.type === "broadcast" && post.priority === "Urgent" ? '<span class="civic-urgent"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Urgent</span></span>' : ""}
           ${metadata(post)}
         </div>
         <h2><button type="button" data-open-post="${escapeHtml(post.id)}">${escapeHtml(post.title)}</button></h2>
@@ -747,6 +906,7 @@
         <button type="button" class="civic-category-tile" data-open-category="${category.id}" aria-label="Open ${escapeHtml(category.name)} feed, ${category.count} posts">
           <span class="civic-category-tile__top"><span class="civic-category-tile__icon"><i class="fa-solid ${category.icon}" aria-hidden="true"></i></span><span class="civic-category-tile__count">${category.count} ${category.count === 1 ? "post" : "posts"}</span></span>
           <h3>${escapeHtml(category.name)}</h3><span class="civic-category-tile__latest">${escapeHtml(latest?.title || category.description)}</span>
+          <span class="civic-category-tile__communities">${category.communityCount} ${category.communityCount === 1 ? "community" : "communities"}</span>
           <span class="civic-new-badge">${freshCount ? `${freshCount} new since your last visit` : "No new posts since your last visit"}</span>
         </button>
         <button type="button" class="civic-category-tile__add" data-add-category="${category.id}" aria-label="Create a post in ${escapeHtml(category.name)}">+</button>
@@ -773,10 +933,6 @@
     document.getElementById("categoryTrending").innerHTML = `<span class="civic-trending__label">Trending this week</span>${trending.length
       ? trending.map((post) => `<button type="button" data-open-post="${escapeHtml(post.id)}">${escapeHtml(post.title)}</button>`).join("")
       : `<span class="civic-trending__empty">No trending posts for this city yet.</span>`}`;
-    const sortTop = document.querySelector('#sortSwitch [data-sort="engagement"]');
-    const sortNewest = document.querySelector('#sortSwitch [data-sort="newest"]');
-    if (sortTop) sortTop.textContent = "Top";
-    if (sortNewest) sortNewest.textContent = "Newest";
   }
 
   function openCategory(categoryId) {
@@ -784,7 +940,7 @@
     activeCategory = categoryId;
     activeHub = "all";
     activeType = "all";
-    activeSort = "newest";
+    activeSort = "latest";
     savedOnly = false;
     const url = categoryUrl(activeCategory, activeCity);
     history.pushState({ category: activeCategory, city: activeCity }, "", url);
@@ -821,7 +977,14 @@
       button.setAttribute("aria-pressed", String(active));
     });
     document.getElementById("typeFilter").hidden = Boolean(activeCategory);
-    document.querySelector('#sortSwitch [data-sort="discussed"]').hidden = Boolean(activeCategory);
+    document.querySelectorAll("#sortSwitch [data-sort]").forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.sort === activeSort);
+      button.setAttribute("aria-pressed", String(button.dataset.sort === activeSort));
+    });
+    const topWindowControl = document.getElementById("topWindowControl");
+    const topWindowSelect = document.getElementById("topWindowSelect");
+    topWindowControl.hidden = activeSort !== "top";
+    topWindowSelect.value = String(topWindowDays);
     const list = filteredPosts();
     document.getElementById("resultCount").textContent = `${list.length} post${list.length === 1 ? "" : "s"}`;
     const grid = document.getElementById("feedGrid");
@@ -830,6 +993,7 @@
     observeReplyCounts(grid, list);
     bindImageFallbacks();
     renderPinned();
+    renderContextRail();
   }
 
   function observeReplyCounts(grid, list) {
@@ -903,17 +1067,62 @@
   }
 
   function renderPinned() {
-    const pinned = posts.filter((post) => post.type === "broadcast" && post.pinned && (activeHub === "all" || post.hubId === activeHub))
-      .sort((a, b) => score(b) - score(a))[0];
+    const scopedHubIds = getScopedHubIds();
+    const pinned = posts.filter((post) =>
+      postIsUrgent(post) &&
+      scopedHubIds.length > 0 &&
+      scopedHubIds.includes(post.hubId),
+    ).sort((a, b) => new Date(a.pinnedUntilUtc || a.expiresAt) - new Date(b.pinnedUntilUtc || b.expiresAt))[0];
     const el = document.getElementById("pinnedBroadcast");
     if (!el) return;
     el.hidden = !pinned;
     if (!pinned) return;
+    const expiresAt = exactTime(pinned.pinnedUntilUtc || pinned.expiresAt);
     el.innerHTML = `
-      <i class="fa-solid fa-thumbtack" aria-hidden="true"></i>
-      <div><strong>${pinned.priority === "Urgent" ? "Urgent Broadcast" : "Pinned Broadcast"}</strong>
-      <span>${escapeHtml(pinned.title)} · ${escapeHtml(pinned.hub)} · ${relativeTime(pinned.createdAt)}</span></div>
-      <button type="button" data-open-post="${escapeHtml(pinned.id)}">Read Notice</button>`;
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <div><strong>Urgent Civic Alert</strong>
+      <span>${escapeHtml(pinned.title)} · ${escapeHtml(pinned.hub)} · Expires ${escapeHtml(expiresAt)}</span></div>
+      <button type="button" data-open-post="${escapeHtml(pinned.id)}">Read alert</button>`;
+  }
+
+  function renderContextRail() {
+    const favoritesElement = document.getElementById("contextFavorites");
+    const favoritesEmpty = document.getElementById("contextFavoritesEmpty");
+    let favorites = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem("resihub_favorites") || "[]");
+      if (Array.isArray(saved)) favorites = saved.filter((favorite) =>
+        favorite && typeof favorite.title === "string" && typeof favorite.url === "string",
+      ).slice(0, 5);
+    } catch (error) {
+      console.error("Could not read pinned favorites for the context rail.", error);
+    }
+    favoritesElement.innerHTML = favorites.map((favorite) =>
+      `<a href="${escapeHtml(favorite.url)}"><strong>${escapeHtml(favorite.title)}</strong><span>${escapeHtml(favorite.community || "Saved")}</span></a>`,
+    ).join("");
+    favoritesEmpty.hidden = favorites.length > 0;
+
+    const horizon = Date.now() + 7 * 86400000;
+    const events = posts.filter((post) => {
+      if (post.category !== "events" || !matchesHubScope(post)) return false;
+      const expiry = new Date(post.expiresAt || post.createdAt).getTime();
+      return Number.isFinite(expiry) && expiry >= Date.now() && expiry <= horizon;
+    }).sort((a, b) =>
+      Number(isPostInUserCity(b)) - Number(isPostInUserCity(a)) ||
+      new Date(a.expiresAt || a.createdAt) - new Date(b.expiresAt || b.createdAt),
+    ).slice(0, 5);
+    const eventsElement = document.getElementById("contextEvents");
+    eventsElement.innerHTML = events.map((post) =>
+      `<button type="button" data-open-post="${escapeHtml(post.id)}"><strong>${escapeHtml(post.title)}</strong><span>${escapeHtml(post.hub)} · ${relativeTime(post.createdAt)}</span></button>`,
+    ).join("");
+    document.getElementById("contextEventsEmpty").hidden = events.length > 0;
+
+    const wikis = (seed.wikis || []).slice().sort((a, b) =>
+      new Date(b.lastVerifiedAt || b.createdAt) - new Date(a.lastVerifiedAt || a.createdAt),
+    ).slice(0, 5);
+    document.getElementById("contextWikis").innerHTML = wikis.map((wiki) =>
+      `<a href="${escapeHtml(wiki.url)}"><strong>${escapeHtml(wiki.title)}</strong><span>Last verified ${relativeTime(wiki.lastVerifiedAt || wiki.createdAt)}</span></a>`,
+    ).join("");
   }
 
   function clearPostPageTheme(page) {
@@ -1064,7 +1273,7 @@
       ${postShareLinks(post)}
       ${detailActions(post)}
       ${post.type === "listing" ? listingDetail(post) : ""}
-      ${post.type === "evergreen" ? evergreenDetail(post, facts) : ""}
+      ${["evergreen", "wiki", "guide-update"].includes(post.type) ? evergreenDetail(post, facts) : ""}
       <section class="civic-replies">
         <h3>Community replies</h3>
         ${post.type === "ask" ? `<p class="civic-request-state" data-request-state>${post.resolved ? "Resolved" : "Open question"}</p>${post.canResolve ? `<button type="button" class="civic-btn civic-btn--secondary" data-resolve-post="${escapeHtml(post.id)}" aria-pressed="${post.resolved}">${post.resolved ? "Reopen question" : "Mark question resolved"}</button>` : ""}` : ""}
@@ -1112,6 +1321,7 @@
     document.getElementById("replyForm").addEventListener("submit", (event) => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
+      window.ResiHubIdentity?.offerMerge();
       post.replies.push({
         author: data.get("author").trim(),
         message: data.get("message").trim(),
@@ -1348,28 +1558,28 @@
         void postAction(post, "resolve", { resolved: post.resolved });
         render();
       }
-      if (event.target.closest("[data-share-post-open]")) openComposer(activeCategory, activeCity);
+      if (event.target.closest("[data-share-post-open], [data-publish-entry]")) {
+        if (event.target.closest("[data-publish-entry]")) event.preventDefault();
+        openComposer(activeCategory, activeCity);
+      }
       if (event.target.closest("[data-composer-close]")) closeComposer();
     });
 
     document.addEventListener("change", (event) => {
       const hubSelect = event.target.closest("#mobileHubSelect");
       if (hubSelect) {
-        activeHub = hubSelect.value;
-        updateHubBanner();
-        render();
         return;
       }
       if (event.target.closest("#homeCitySelect, #categoryCitySelect")) selectFeedCity(event.target.value);
     });
 
     const feedSearch = document.getElementById("feedSearch");
-    feedSearch.addEventListener("input", (event) => {
+    feedSearch?.addEventListener("input", (event) => {
       searchText = event.target.value.trim();
       render();
       void updateSiteSearchResults(searchText);
     });
-    feedSearch.addEventListener("keydown", (event) => {
+    feedSearch?.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeSiteSearchResults();
       if (event.key === "Enter") {
         const firstResult = document.querySelector("#siteSearchResults a");
@@ -1386,7 +1596,7 @@
       const button = event.target.closest("[data-type]");
       if (!button) return;
       activeType = button.dataset.type;
-      document.querySelectorAll("[data-type]").forEach((item) => {
+      document.querySelectorAll("#typeFilter [data-type]").forEach((item) => {
         item.classList.toggle("is-active", item === button);
         item.setAttribute("aria-pressed", String(item === button));
       });
@@ -1395,6 +1605,10 @@
     document.getElementById("sortSwitch").addEventListener("click", (event) => {
       const button = event.target.closest("[data-sort]");
       if (!button) return;
+      if (button.dataset.sort === "nearby" && !userLocationCity) {
+        requestUserLocation(true);
+        return;
+      }
       activeSort = button.dataset.sort;
       document.querySelectorAll("[data-sort]").forEach((item) => {
         item.classList.toggle("is-active", item === button);
@@ -1402,9 +1616,28 @@
       });
       render();
     });
+    document.getElementById("requestLocationButton").addEventListener("click", () => requestUserLocation());
+    document.getElementById("topWindowSelect").addEventListener("change", (event) => {
+      topWindowDays = Number(event.target.value) || 7;
+      render();
+    });
+    document.getElementById("homeScopeSwitcher").addEventListener("change", (event) => {
+      activeHub = event.target.value;
+      activeSort = activeHub === "all" ? "latest" : "forYou";
+      updateHubBanner();
+      render();
+    });
+    document.getElementById("mobileHubSwitcher").addEventListener("change", (event) => {
+      if (!event.target.matches("#mobileHubSelect")) return;
+      activeHub = event.target.value;
+      activeSort = activeHub === "all" ? "latest" : "forYou";
+      updateHubBanner();
+      render();
+    });
     document.getElementById("showAllPosts").addEventListener("click", () => {
       activeHub = "all"; activeType = "all"; searchText = ""; savedOnly = false;
-      document.getElementById("feedSearch").value = "";
+      activeSort = "latest";
+      if (feedSearch) feedSearch.value = "";
       closeSiteSearchResults();
       document.querySelectorAll("[data-type]").forEach((button) => {
         const active = button.dataset.type === "all";
@@ -1635,7 +1868,7 @@
     });
     document.getElementById("broadcastFields").hidden = type !== "broadcast";
     document.getElementById("listingFields").hidden = type !== "listing";
-    document.getElementById("evergreenFields").hidden = type !== "evergreen";
+    document.getElementById("wikiFields").hidden = type !== "wiki";
   }
 
   async function publishPost(event) {
@@ -1669,6 +1902,26 @@
       editor.focus();
       return;
     }
+    const composerError = document.getElementById("composerDetailsError");
+    const pinnedUntilValue = String(data.get("pinnedUntilUtc") || "").trim();
+    const pinnedUntilDate = pinnedUntilValue ? new Date(pinnedUntilValue) : null;
+    const pinnedUntilUtc = pinnedUntilDate && Number.isFinite(pinnedUntilDate.getTime())
+      ? pinnedUntilDate.toISOString()
+      : "";
+    if (selectedPostType === "broadcast" && data.get("priority") === "Urgent") {
+      if (!["transit", "utilities", "weather", "safety"].includes(data.get("category"))) {
+        composerError.textContent = "Choose Transit, Utilities, Weather, or Safety for an urgent civic alert.";
+        composerError.hidden = false;
+        document.getElementById("composerCategory").focus();
+        return;
+      }
+      if (!pinnedUntilUtc || new Date(pinnedUntilUtc).getTime() <= Date.now()) {
+        composerError.textContent = "Choose a future expiry time for this urgent civic alert.";
+        composerError.hidden = false;
+        form.elements.namedItem("pinnedUntilUtc").focus();
+        return;
+      }
+    }
     const now = new Date().toISOString();
     const id = `post-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     const post = normalizeSeedPost({
@@ -1684,6 +1937,13 @@
       author: data.get("author").trim(),
       authorRole: "Community Member",
       createdAt: now,
+      expiresAt: pinnedUntilUtc || (selectedPostType === "broadcast"
+        ? new Date(Date.now() + (data.get("priority") === "Urgent" ? 0 : NOTICE_VISIBILITY_MS)).toISOString()
+        : selectedPostType === "listing"
+          ? new Date(Date.now() + 21 * 86400000).toISOString()
+          : ""),
+      pinnedUntilUtc,
+      wikiCategory: data.get("wikiCategory") || "",
       tags: String(data.get("tags") || "").split(",").map((tag) => tag.trim()).filter(Boolean),
       image: data.get("image")?.trim() || "",
       upvotes: 0,
@@ -1691,25 +1951,20 @@
       saved: false,
       voted: false,
       status: selectedPostType === "listing" ? "Available" : "Active",
-      priority: data.get("priority")?.trim() || "Standard",
+      priority: data.get("priority")?.trim() || "Community Notice",
       effectiveWindow: data.get("effectiveWindow")?.trim() || "",
       listingType: data.get("listingType")?.trim() || "For Sale",
       price: data.get("price")?.trim() || "",
       pickupArea: data.get("pickupArea")?.trim() || "",
-      facts: Object.fromEntries(
-        [
-          [data.get("fact1Label")?.trim(), data.get("fact1Value")?.trim()],
-          [data.get("fact2Label")?.trim(), data.get("fact2Value")?.trim()],
-        ].filter(([label, value]) => label && value),
-      ),
+      facts: {},
       lastVerifiedAt: now,
       canResolve: selectedPostType === "ask",
     });
     posts.unshift(post);
-    categoryBucketCache = null;
     persist();
     activeHub = hubId;
     activeType = "all";
+    activeSort = "latest";
     searchText = "";
     if (composerContextCategory) {
       activeCategory = categoryForFeed(post);
@@ -1723,7 +1978,7 @@
     document.getElementById("composerDetailsEditor").setAttribute("aria-invalid", "false");
     document.getElementById("composerDetailsError").hidden = true;
     document.getElementById("composerDetailsError").textContent = "";
-    selectComposerType("broadcast");
+    selectComposerType("update");
     composerContextCategory = "";
     render();
     publishedPostId = id;
@@ -1756,9 +2011,14 @@
     try {
       const preferences = JSON.parse(localStorage.getItem(ONBOARDING_KEY) || "null");
       if (!preferences || preferences.seen !== true) return false;
-      activeHub = hubs.some((hub) => hub.id === preferences.hubId) ? preferences.hubId : "all";
-      const allowedTypes = ["all", "broadcast", "listing", "update", "evergreen", "ask", "offer"];
-      activeType = allowedTypes.includes(preferences.type) ? preferences.type : "all";
+      activeHub = preferences.hubId === "my" || hubs.some((hub) => hub.id === preferences.hubId)
+        ? preferences.hubId
+        : "all";
+      const legacyTypeMap = { listing: "request", ask: "request", offer: "request", evergreen: "discussion", update: "discussion" };
+      const selectedType = legacyTypeMap[preferences.type] || preferences.type;
+      const allowedTypes = ["all", "broadcast", "discussion", "event", "request"];
+      activeType = allowedTypes.includes(selectedType) ? selectedType : "all";
+      activeSort = activeHub === "all" ? "latest" : "forYou";
       return true;
     } catch (error) {
       console.error("Could not load newcomer preferences.", error);
@@ -1772,7 +2032,7 @@
     const hubSelect = document.getElementById("onboardingHub");
     const interestSelect = document.getElementById("onboardingInterest");
     const status = onboardingDialog.querySelector("[data-onboarding-status]");
-    hubSelect.innerHTML = `<option value="all">All communities</option>${hubs.map((hub) =>
+    hubSelect.innerHTML = `<option value="all">All Global Hubs</option><option value="my">My Collective</option>${hubs.map((hub) =>
       `<option value="${escapeHtml(hub.id)}">${escapeHtml(hub.name)}</option>`
     ).join("")}`;
     hubSelect.value = activeHub;
@@ -1797,6 +2057,7 @@
       event.preventDefault();
       activeHub = hubSelect.value;
       activeType = interestSelect.value;
+      activeSort = activeHub === "all" ? "latest" : "forYou";
       markOnboardingSeen();
       updateHubBanner();
       render();
@@ -1822,12 +2083,16 @@
   }
 
   load();
-  restoreOnboardingPreferences();
+  const restoredPreferences = restoreOnboardingPreferences();
+  if (!restoredPreferences && getFollowedHubIds().length) {
+    activeHub = "my";
+    activeSort = "forYou";
+  }
   setupActions();
   updateHubBanner();
   render();
   setupOnboarding();
   openLinkedPost();
-  selectComposerType("broadcast");
+  selectComposerType("update");
   communitySyncPromise = syncCommunityPosts();
 })();

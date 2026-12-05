@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Settings
+title: Preferences & Alerts
 custom_stylesheets:
   - custom/settings
 robots: noindex, nofollow
@@ -12,9 +12,9 @@ sitemap: false
     <div class="page-hero">
       <div class="page-hero__meta">
         <span class="page-hero__dot"></span>
-        <span class="page-hero__eyebrow">Preferences</span>
+        <span class="page-hero__eyebrow">Preferences &amp; alerts</span>
       </div>
-      <h1 class="page-hero__title">Settings</h1>
+      <h1 class="page-hero__title">Preferences &amp; Alerts</h1>
       <p class="page-hero__subtitle">
         Manage this device and optional email updates.
       </p>
@@ -85,7 +85,7 @@ sitemap: false
         <input class="modern-input" id="digestEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
         <fieldset class="digest-hub-list">
           <legend>Choose communities</legend>
-          {% assign digest_hubs = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | sort: "title" %}
+          {% assign digest_hubs = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | where_exp: "p", "p.wiki_category == nil or p.wiki_category == ''" | where_exp: "p", "p.content_kind == nil or p.content_kind != 'event-roundup'" | sort: "title" %}
           {% for hub in digest_hubs %}
           {% assign hub_id = hub.community_key | default: hub.title | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' %}
           <label class="digest-hub-option">
@@ -101,6 +101,45 @@ sitemap: false
         <button type="submit" class="btn btn--primary">Email me a confirmation link</button>
         <p id="digestSubscribeStatus" role="status" aria-live="polite"></p>
       </form>
+    </section>
+
+    <section class="notification-matrix" aria-labelledby="notificationMatrixTitle">
+      <header>
+        <p class="page-hero__eyebrow">Per-hub delivery</p>
+        <h2 id="notificationMatrixTitle">Notification matrix</h2>
+        <p>Choose how each hub should reach you. These preferences are saved on this device.</p>
+      </header>
+      <form id="notificationMatrixForm">
+        <div class="notification-matrix__rows">
+          {% for hub in digest_hubs %}
+            {% assign hub_id = hub.community_key | default: hub.title | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' %}
+            <label class="notification-matrix__row" for="notify-{{ hub_id | slugify }}">
+              <span>{{ hub.condo | default: hub.title | escape }}</span>
+              <select id="notify-{{ hub_id | slugify }}" name="{{ hub_id | escape }}" data-hub-notification="{{ hub_id | escape }}">
+                <option value="instant_urgent">Instant Urgent</option>
+                <option value="daily">Daily Digest</option>
+                <option value="weekly" selected>Weekly Digest</option>
+                <option value="muted">Muted</option>
+              </select>
+            </label>
+          {% endfor %}
+        </div>
+        <fieldset class="notification-matrix__quiet">
+          <legend>Quiet hours</legend>
+          <label><span>From</span><input type="time" name="quietHoursStart" data-quiet-start></label>
+          <label><span>To</span><input type="time" name="quietHoursEnd" data-quiet-end></label>
+          <label class="notification-matrix__timezone"><span>Time zone</span><input type="text" name="timezone" data-timezone autocomplete="off" spellcheck="false" aria-describedby="timezoneHint"></label>
+          <p id="timezoneHint">Dates are stored in UTC and shown in this time zone.</p>
+        </fieldset>
+        <button type="submit" class="btn btn--primary">Save notification preferences</button>
+        <p id="notificationMatrixStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="cloud-sync-panel" id="cloud-sync" aria-labelledby="cloudSyncTitle">
+      <h2 id="cloudSyncTitle">Cloud Sync</h2>
+      <p>Saved pins and followed hubs currently stay on this device. Cross-device sync requires an account service that is not configured for this deployment.</p>
+      <a href="{{ '/privacy.html' | relative_url }}">Learn how local data is stored</a>
     </section>
   </div>
 </main>
@@ -154,6 +193,70 @@ sitemap: false
       status.textContent = error.message || "Could not request confirmation.";
     } finally {
       submit.disabled = false;
+    }
+  });
+})();
+</script>
+<script>
+(function initNotificationMatrix() {
+  "use strict";
+  const STORAGE_KEY = "hubcollective:notification-preferences:v1";
+  const form = document.getElementById("notificationMatrixForm");
+  if (!form) return;
+  const status = document.getElementById("notificationMatrixStatus");
+  const timezone = form.querySelector("[data-timezone]");
+  const quietStart = form.querySelector("[data-quiet-start]");
+  const quietEnd = form.querySelector("[data-quiet-end]");
+
+  try {
+    timezone.value = localStorage.getItem("hubcollective:timezone")
+      || Intl.DateTimeFormat().resolvedOptions().timeZone
+      || "UTC";
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    form.querySelectorAll("[data-hub-notification]").forEach((select) => {
+      const selected = saved.hubs && saved.hubs[select.dataset.hubNotification];
+      if (["instant_urgent", "daily", "weekly", "muted"].includes(selected)) select.value = selected;
+    });
+    quietStart.value = saved.quietHoursStart || "";
+    quietEnd.value = saved.quietHoursEnd || "";
+  } catch (error) {
+    console.error("Could not load notification preferences.", error);
+    status.textContent = "Saved preferences could not be loaded.";
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const timezoneValue = timezone.value.trim() || "UTC";
+    try {
+      new Intl.DateTimeFormat("en", { timeZone: timezoneValue }).format();
+    } catch {
+      status.textContent = "Enter a valid time zone, such as America/Toronto or Asia/Kolkata.";
+      timezone.focus();
+      return;
+    }
+    if (Boolean(quietStart.value) !== Boolean(quietEnd.value)) {
+      status.textContent = "Set both quiet-hours times, or leave both empty.";
+      (quietStart.value ? quietEnd : quietStart).focus();
+      return;
+    }
+
+    const hubs = {};
+    form.querySelectorAll("[data-hub-notification]").forEach((select) => {
+      hubs[select.dataset.hubNotification] = select.value;
+    });
+    const preferences = {
+      hubs,
+      quietHoursStart: quietStart.value,
+      quietHoursEnd: quietEnd.value,
+      timezone: timezoneValue,
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+      localStorage.setItem("hubcollective:timezone", preferences.timezone);
+      status.textContent = "Notification preferences saved on this device.";
+    } catch (error) {
+      console.error("Could not save notification preferences.", error);
+      status.textContent = "Preferences could not be saved in this browser.";
     }
   });
 })();

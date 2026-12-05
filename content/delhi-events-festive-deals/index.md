@@ -4,6 +4,9 @@ title: "Upcoming Delhi Events & Kids’ Activities (Nov–Dec 2026)"
 condo: "Delhi Events & Festive Deals"
 community_key: "comm-delhi-events-festive-deals"
 page_key: "page-mwod8uw4-c7zblttu"
+content_kind: event-roundup
+stream_category: events
+expires_at: 2026-12-31T23:59:59Z
 submission_id: "update-mwpg4842-rz11lkvi"
 last_checked: "2026-11-20"
 

@@ -6,6 +6,8 @@ community_key: "comm-mississauga-commuters"
 page_key: "page-mwefwfvj-0c6qbf7z"
 submission_id: "update-mx9715s6-8l7sx4v0"
 last_checked: "2026-12-04"
+marketplace_category: local-deal
+expires_at: 2026-12-11T23:59:59Z
 
 date: 2026-12-04T16:23:55.164Z
 ---

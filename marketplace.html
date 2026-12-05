@@ -38,9 +38,12 @@ description: Browse local community listings, services, rentals, and goods publi
   </div>
 
   <nav class="mp-mode-switch" aria-label="Marketplace listing type">
-    <button type="button" class="mp-mode-switch__button is-active" data-listing-type="all" aria-pressed="true" data-i18n="marketplace_ui.all_listings">All listings</button>
-    <button type="button" class="mp-mode-switch__button" data-listing-type="sale" aria-pressed="false" data-i18n="marketplace_ui.for_sale">For sale</button>
-    <button type="button" class="mp-mode-switch__button" data-listing-type="borrow_lend" aria-pressed="false" data-i18n="marketplace_ui.borrow_lend">Borrow &amp; Lend</button>
+    <button type="button" class="mp-mode-switch__button is-active" data-listing-type="all" aria-pressed="true">All</button>
+    <button type="button" class="mp-mode-switch__button" data-listing-type="goods" aria-pressed="false">Goods</button>
+    <button type="button" class="mp-mode-switch__button" data-listing-type="rentals" aria-pressed="false">Rentals</button>
+    <button type="button" class="mp-mode-switch__button" data-listing-type="services" aria-pressed="false">Services</button>
+    <button type="button" class="mp-mode-switch__button" data-listing-type="local_deals" aria-pressed="false">Local Deals</button>
+    <button type="button" class="mp-mode-switch__button" data-listing-type="mutual_aid" aria-pressed="false">Mutual Aid / Requests</button>
   </nav>
 
   <section class="mp-discovery" aria-label="Find marketplace listings">
@@ -82,6 +85,29 @@ description: Browse local community listings, services, rentals, and goods publi
             <option value="under50">Under $50</option>
             <option value="50to200">$50–$200</option>
             <option value="200plus">$200+</option>
+          </select>
+        </label>
+        <label class="mp-select-field">
+          <span>Geo radius</span>
+          <input id="mpRadius" type="range" min="5" max="100" step="5" value="25" aria-label="Search radius in kilometers">
+          <output id="mpRadiusOutput" for="mpRadius">25 km</output>
+        </label>
+        <label class="mp-select-field">
+          <span>Display currency</span>
+          <select id="mpCurrency" aria-label="Display currency">
+            <option value="CAD">CAD</option>
+            <option value="INR">INR</option>
+            <option value="USD">USD</option>
+            <option value="GBP">GBP</option>
+          </select>
+        </label>
+        <label class="mp-select-field">
+          <span>Seller trust</span>
+          <select id="mpTrustTier" aria-label="Filter by seller trust tier">
+            <option value="all">All trust tiers</option>
+            <option value="steward">Steward</option>
+            <option value="id_phone">ID + Phone Verified</option>
+            <option value="email">Email Verified</option>
           </select>
         </label>
         <label class="mp-select-field">
@@ -131,6 +157,73 @@ description: Browse local community listings, services, rentals, and goods publi
 
   <!-- Grid (populated by existing marketplace-page.js) -->
 <div class="mp-grid-v2" id="adList">
+  {% assign local_deal_pages = site.pages | where: "marketplace_category", "local-deal" | sort: "date" | reverse %}
+  {% for deal in local_deal_pages %}
+    {% if deal.expires_at %}
+      {% assign deal_community = deal.condo | default: 'General' %}
+      {% assign deal_summary = deal.description | default: deal.excerpt | markdownify | strip_html | strip_newlines | truncate: 150 %}
+      <article class="ad-card-wrapper"
+        data-category="Local Deals"
+        data-listing-type="local_deals"
+        data-title="{{ deal.title | escape }}"
+        data-price=""
+        data-tags="local deals"
+        data-community="{{ deal_community | escape }}"
+        data-community-slug="{{ deal_community | slugify }}"
+        data-status="available"
+        data-date="{{ deal.date | date: '%s' }}"
+        data-valid-until="{{ deal.expires_at | escape }}"
+        data-distance="10"
+        data-trust-tier="steward"
+        data-completed-exchanges="0">
+        <a href="{{ deal.url | relative_url }}" class="mp-card-v2">
+          <div class="mp-card-v2__media mp-local-deal-media"><span>Local Deal</span></div>
+          <div class="mp-card-v2__body">
+            <span class="mp-card-v2__category">Local Deal · Expires {{ deal.expires_at | date: "%b %-d, %Y" }}</span>
+            <h3 class="mp-card-v2__title">{{ deal.title | escape }}</h3>
+            <p>{{ deal_summary | escape }}</p>
+            <p class="mp-card-v2__meta">{{ deal_community | escape }} · {{ deal.date | date: "%-d %b" }}</p>
+          </div>
+        </a>
+      </article>
+    {% endif %}
+  {% endfor %}
+  {% assign deal_posts = site.pages | where_exp: "p", "p.path contains '/broadcasts/'" | sort: "date" | reverse %}
+  {% for deal in deal_posts %}
+    {% assign deal_title = deal.title | downcase %}
+    {% assign is_local_deal = false %}
+    {% if deal_title contains 'deal' or deal_title contains 'sale' or deal_title contains 'offer' or deal_title contains 'black friday' %}
+      {% assign is_local_deal = true %}
+    {% endif %}
+    {% if is_local_deal and deal.expires_at %}
+      {% assign deal_community = deal.condo | default: 'General' %}
+      {% assign deal_summary = deal.description | default: deal.excerpt | markdownify | strip_html | strip_newlines | truncate: 150 %}
+      <article class="ad-card-wrapper"
+        data-category="Local Deals"
+        data-listing-type="local_deals"
+        data-title="{{ deal.title | escape }}"
+        data-price=""
+        data-tags="local deals"
+        data-community="{{ deal_community | escape }}"
+        data-community-slug="{{ deal_community | slugify }}"
+        data-status="available"
+        data-date="{{ deal.date | date: '%s' }}"
+        data-valid-until="{{ deal.expires_at | escape }}"
+        data-distance="10"
+        data-trust-tier="steward"
+        data-completed-exchanges="0">
+        <a href="{{ deal.url | relative_url }}" class="mp-card-v2">
+          <div class="mp-card-v2__media mp-local-deal-media"><span>Local Deal</span></div>
+          <div class="mp-card-v2__body">
+            <span class="mp-card-v2__category">Local Deal · Expires {{ deal.expires_at | date: "%b %-d, %Y" }}</span>
+            <h3 class="mp-card-v2__title">{{ deal.title | escape }}</h3>
+            <p>{{ deal_summary | escape }}</p>
+            <p class="mp-card-v2__meta">{{ deal_community | escape }} · {{ deal.date | date: "%-d %b" }}</p>
+          </div>
+        </a>
+      </article>
+    {% endif %}
+  {% endfor %}
   {% for ad in site.pros %}
     {% include classifieds.html ad=ad %}
   {% endfor %}

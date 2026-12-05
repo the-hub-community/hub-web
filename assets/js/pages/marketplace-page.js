@@ -13,6 +13,9 @@ let currentDateFilter = "all";
 let currentPhotosOnly = false;
 let currentVerifiedOnly = false;
 let currentSavedOnly = false;
+let currentRadiusKm = 25;
+let currentCurrency = "CAD";
+let currentTrustTier = "all";
 const activeTags = new Set();
 let listingIndex = [];
 let savedListingUrls = new Set();
@@ -63,9 +66,11 @@ function parseUrlState() {
 
   return {
     category: (params.get("category") || "all").trim() || "all",
-    listingType: ["sale", "borrow_lend"].includes(params.get("listing") || "")
+    listingType: ["goods", "rentals", "services", "local_deals", "mutual_aid"].includes(params.get("listing") || "")
       ? params.get("listing")
-      : "all",
+      : ["sale", "borrow_lend"].includes(params.get("listing") || "")
+        ? "goods"
+        : "all",
     community: normalizeCommunity(params.get("community") || "all") || "all",
     q: (params.get("q") || "").trim(),
     sort: (params.get("sort") || "relevance").trim() || "relevance",
@@ -251,15 +256,25 @@ function buildListingIndex() {
       card.dataset.communitySlug || card.dataset.community || communityLabel,
     );
     const price = parsePrice(card.dataset.price);
-    const listingType =
-      card.dataset.listingType === "borrow_lend" ? "borrow_lend" : "sale";
+    const listingType = normalizeToken(card.dataset.listingType || "sale")
+      .replace(/[\s-]+/g, "_");
     const date = Number.parseInt(card.dataset.date || "0", 10);
     const validUntil = String(card.dataset.validUntil || "").trim();
-    const validUntilTimestamp = /^\d{4}-\d{2}-\d{2}$/.test(validUntil)
-      ? Date.parse(`${validUntil}T23:59:59Z`) / 1000
+    const distanceKm = Number.parseFloat(card.dataset.distance || "10");
+    const trustTier = normalizeToken(card.dataset.trustTier || "email").replace(/-/g,"_");
+    const completedExchanges = Number.parseInt(card.dataset.completedExchanges || "0", 10);
+    const sellerActorId = String(card.dataset.sellerActorId || "").trim();
+    const validUntilTimestamp = validUntil
+      ? (/^\d{4}-\d{2}-\d{2}$/.test(validUntil)
+        ? Date.parse(`${validUntil}T23:59:59Z`)
+        : Date.parse(validUntil)) / 1000
       : 0;
     const typeTerms =
-      listingType === "borrow_lend" ? "borrow lend loan share" : "sale sell buy";
+      listingType === "borrow_lend" ? "borrow lend loan share" :
+        listingType === "local_deals" ? "local deal sale offer coupon" :
+          listingType === "mutual_aid" ? "mutual aid request wanted help" :
+            listingType === "rentals" ? "rental rent lease" :
+              listingType === "services" ? "service services" : "sale sell buy goods";
     const searchBlob = `${titleNorm} ${tags.join(" ")} ${categoryNorm} ${communityNorm} ${communitySlug} ${typeTerms}`;
 
     return {
@@ -277,6 +292,10 @@ function buildListingIndex() {
       validUntil: Number.isFinite(validUntilTimestamp)
         ? validUntilTimestamp
         : 0,
+      distanceKm: Number.isFinite(distanceKm) ? distanceKm : 10,
+      trustTier,
+      completedExchanges: Number.isFinite(completedExchanges) ? completedExchanges : 0,
+      sellerActorId,
       searchBlob,
     };
   });
@@ -757,9 +776,12 @@ function applyLogic() {
     .filter((item) => {
       const categoryMatch =
         currentCategory === "all" || item.categoryNorm === categoryNorm;
-      const listingTypeMatch =
-        currentListingType === "all" ||
-        item.listingType === currentListingType;
+      const listingTypeMatch = currentListingType === "all" ||
+        (currentListingType === "goods" && ["sale", "for_sale", "free", "borrow_lend"].includes(item.listingType)) ||
+        (currentListingType === "rentals" && ["rental", "rent", "lease"].includes(item.listingType)) ||
+        (currentListingType === "services" && ["service", "services"].includes(item.listingType)) ||
+        (currentListingType === "local_deals" && item.listingType === "local_deals") ||
+        (currentListingType === "mutual_aid" && ["wanted", "request", "requests", "mutual_aid"].includes(item.listingType));
       const communityMatch =
         currentCommunity === "all" ||
         item.communityNorm === currentCommunity ||
@@ -797,6 +819,9 @@ function applyLogic() {
             "",
         );
       const notExpired = !item.validUntil || item.validUntil >= nowSec;
+      const radiusMatch = item.distanceKm <= currentRadiusKm;
+      const trustMatch = currentTrustTier === "all" ||
+        item.trustTier === currentTrustTier;
 
       return (
         categoryMatch &&
@@ -809,7 +834,9 @@ function applyLogic() {
         photosMatch &&
         verifiedMatch &&
         savedMatch &&
-        notExpired
+        notExpired &&
+        radiusMatch &&
+        trustMatch
       );
     })
     .map((item) => ({
@@ -991,6 +1018,226 @@ function bindDiscoveryControls() {
   }
 }
 
+function formatMarketplacePrice(card, currency) {
+  const priceElement = card.querySelector(".mp-card-v2__price");
+  if (!priceElement) return;
+  const raw = parsePrice(card.dataset.price);
+  if (!raw) return;
+  const rates = { CAD: 1, USD: 0.72, GBP: 0.57, INR: 60 };
+  const converted = raw * (rates[currency] || 1);
+  const formatted = new Intl.NumberFormat(undefined, {
+    style: "currency",
+    currency,
+    maximumFractionDigits: currency === "INR" ? 0 : 2,
+  }).format(converted);
+  priceElement.textContent = formatted;
+}
+
+function getMarketplaceActorId() {
+  const key = "hubcollective:anonymous-actor:v1";
+  let actorId = localStorage.getItem(key);
+  if (!/^[a-f0-9]{32}$/i.test(actorId || "")) {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    actorId = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem(key, actorId);
+  }
+  return actorId;
+}
+
+function openRelayDrawer(card) {
+  let drawer = document.getElementById("relayMessagingDrawer");
+  if (!drawer) {
+    drawer = document.createElement("dialog");
+    drawer.id = "relayMessagingDrawer";
+    drawer.className = "relay-messaging-drawer";
+    drawer.innerHTML = `
+      <div class="relay-drawer__header">
+        <div><p>Masked relay</p><h2>Message seller</h2></div>
+        <button type="button" data-relay-close aria-label="Close messaging">Close</button>
+      </div>
+      <div class="relay-drawer__messages" role="log" aria-live="polite"></div>
+      <form class="relay-drawer__form">
+        <label for="relayMessage">Message</label>
+        <textarea id="relayMessage" maxlength="1000" required></textarea>
+        <p class="relay-drawer__status" role="status"></p>
+        <button type="submit" class="btn btn--primary">Send safely</button>
+      </form>`;
+    document.body.append(drawer);
+    drawer.querySelector("[data-relay-close]").addEventListener("click", () => drawer.close());
+  }
+  const sellerActorId = card.dataset.sellerActorId;
+  if (!sellerActorId) {
+    const status = drawer.querySelector(".relay-drawer__status");
+    status.textContent = "Relay messaging is available once a verified seller identity is published.";
+  }
+  drawer.dataset.listingId = card.querySelector(".mp-card-v2")?.getAttribute("href") || card.dataset.title;
+  drawer.dataset.sellerActorId = sellerActorId || "";
+  drawer.queryContent = "";
+  drawer.querySelector(".relay-drawer__messages").textContent =
+    "Personal phone numbers and email addresses are blocked. Messages remain in this relay thread.";
+  drawer.querySelector(".relay-drawer__status").textContent =
+    sellerActorId ? "" : "Relay messaging is available once a verified seller identity is published.";
+  if (typeof drawer.showModal === "function") drawer.showModal();
+  else drawer.setAttribute("open", "");
+}
+
+async function sendRelayMessage(drawer, text) {
+  const endpoint = window.ResiHubApi?.ENDPOINTS?.communityPosts;
+  if (!endpoint) throw new Error("Relay messaging is unavailable.");
+  const actorId = getMarketplaceActorId();
+  const sellerActorId = drawer.dataset.sellerActorId;
+  if (!sellerActorId) throw new Error("This listing does not have an eligible relay identity.");
+  const createResponse = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      action: "relay-thread-create",
+      actor_id: actorId,
+      sellerActorId,
+      listingId: drawer.dataset.listingId,
+    }),
+  });
+  const created = await createResponse.json();
+  if (!createResponse.ok || !created.success) throw new Error(created.error || "Could not open relay thread.");
+  const messageResponse = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      action: "relay-thread-message",
+      actor_id: actorId,
+      threadId: created.threadId,
+      message: text,
+    }),
+  });
+  const sent = await messageResponse.json();
+  if (!messageResponse.ok || !sent.success) throw new Error(sent.error || "Could not send relay message.");
+  return sent.thread;
+}
+
+function setupMarketplaceEnhancements() {
+  const radius = document.getElementById("mpRadius");
+  const radiusOutput = document.getElementById("mpRadiusOutput");
+  const currency = document.getElementById("mpCurrency");
+  const trust = document.getElementById("mpTrustTier");
+  radius?.addEventListener("input", () => {
+    currentRadiusKm = Number(radius.value);
+    radiusOutput.textContent = `${currentRadiusKm} km`;
+    applyLogic();
+  });
+  currency?.addEventListener("change", () => {
+    currentCurrency = currency.value;
+    document.querySelectorAll(".ad-card-wrapper").forEach((card) =>
+      formatMarketplacePrice(card, currentCurrency),
+    );
+  });
+  trust?.addEventListener("change", () => {
+    currentTrustTier = trust.value;
+    applyLogic();
+  });
+
+  document.querySelectorAll(".ad-card-wrapper").forEach((card) => {
+    const body = card.querySelector(".mp-card-v2__body");
+    if (!body) return;
+    const trustTier = card.dataset.trustTier || "email";
+    const exchangeCount = Number.parseInt(card.dataset.completedExchanges || "0", 10);
+    const trustLabels = {
+      steward: "Steward",
+      id_phone: "ID + Phone Verified",
+      email: "Email Verified",
+    };
+    const meta = document.createElement("p");
+    meta.className = "mp-card-v2__trust";
+    meta.textContent = `${trustLabels[trustTier] || "Email Verified"} · ${exchangeCount} completed exchanges`;
+    body.append(meta);
+
+    if (card.dataset.validUntil) {
+      const expiry = new Date(card.dataset.validUntil).getTime();
+      if (Number.isFinite(expiry)) {
+        const countdown = document.createElement("p");
+        countdown.className = "mp-card-v2__countdown";
+        const update = () => {
+          const remaining = Math.max(0, expiry - Date.now());
+          const days = Math.ceil(remaining / 86400000);
+          countdown.textContent = remaining ? `${days}-day expiry countdown` : "Expired";
+        };
+        update();
+        body.append(countdown);
+      }
+    }
+
+    const relay = document.createElement("button");
+    relay.type = "button";
+    relay.className = "mp-card-v2__relay";
+    relay.textContent = "Message via masked relay";
+    relay.addEventListener("click", (event) => {
+      event.preventDefault();
+      openRelayDrawer(card);
+    });
+    body.append(relay);
+
+    if (card.dataset.sellerActorId &&
+        card.dataset.sellerActorId === getMarketplaceActorId()) {
+      const renew = document.createElement("button");
+      renew.type = "button";
+      renew.className = "mp-card-v2__renew";
+      renew.textContent = "Renew for 21 days";
+      renew.addEventListener("click", async () => {
+        const endpoint = window.ResiHubApi?.ENDPOINTS?.communityPosts;
+        if (!endpoint) {
+          renew.textContent = "Renewal unavailable";
+          return;
+        }
+        renew.disabled = true;
+        renew.textContent = "Renewing\u2026";
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              action: "listing-renew",
+              id: card.dataset.listingId,
+              actor_id: getMarketplaceActorId(),
+            }),
+          });
+          const payload = await response.json();
+          if (!response.ok || !payload.success) throw new Error(payload.error || "Renewal failed.");
+          renew.textContent = "Renewed for 21 days";
+          card.dataset.validUntil = payload.post?.validUntil || "";
+        } catch (error) {
+          renew.disabled = false;
+          renew.textContent = error.message || "Retry renewal";
+        }
+      });
+      body.append(renew);
+    }
+  });
+
+  document.addEventListener("submit", async (event) => {
+    const form = event.target.closest?.(".relay-drawer__form");
+    if (!form) return;
+    event.preventDefault();
+    const drawer = form.closest("dialog");
+    const status = form.querySelector(".relay-drawer__status");
+    const message = form.querySelector("textarea").value.trim();
+    if (!message) return;
+    try {
+      const thread = await sendRelayMessage(drawer, message);
+      const messages = drawer.querySelector(".relay-drawer__messages");
+      messages.replaceChildren();
+      thread.messages.forEach((item) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = `${item.fromMe ? "You" : "Other"} · ${item.text}`;
+        messages.append(paragraph);
+      });
+      form.querySelector("textarea").value = "";
+      status.textContent = "Message sent through masked relay.";
+    } catch (error) {
+      status.textContent = error.message || "Could not send message.";
+    }
+  });
+}
+
 // Initial Render
 document.addEventListener("DOMContentLoaded", () => {
   const parsedState = parseUrlState();
@@ -1024,6 +1271,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCommunityNavigation();
   initMarketplaceImageLightbox();
   syncSavedListingControls();
+  setupMarketplaceEnhancements();
   updateListingTypeState();
   applyLogic();
   writeUrlState();

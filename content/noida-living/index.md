@@ -3,6 +3,7 @@ layout: default
 title: "Best Deals in Noida This Week - Save More, Shop Smart"
 condo: "Noida Living"
 community_key: "comm-noida-living"
+hub_type: local
 page_key: "page-mwefs55i-27sv99f6"
 submission_id: "update-mx95zzcy-xfv1qd50"
 last_checked: "2026-12-04"

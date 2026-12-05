@@ -4,6 +4,10 @@ title: "Canadian Rockies Family Travel Guide (Calgary – Banff – Jasper)"
 condo: "Canadian Rockies Family Adventure"
 community_key: "comm-canadian-rockies-family-adventure"
 page_key: "page-index-rockies-guide"
+wiki_category: "Travel & Itineraries"
+cross_tags:
+  - Alberta
+  - Canada
 date: 2026-11-13T02:59:30.064Z
 ---
 

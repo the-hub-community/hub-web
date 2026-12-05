@@ -4,6 +4,7 @@ title: "North York Events — Winter 2026-27"
 condo: "North York Living"
 community_key: "comm-north-york-living"
 page_key: "page-mwjx1k30-hhg0ybnl"
+hub_type: local
 date: 2026-11-17T00:18:46.791Z
 ---
 

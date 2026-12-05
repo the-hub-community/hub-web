@@ -1,18 +1,22 @@
 (function initDashboardGreeting() {
   "use strict";
   function applyFestivalGreeting() {
+    const workspaceTitleEl = document.querySelector(".page-civic-feed .civic-workspace-heading #workspaceGreetingTitle");
     const heroTitleEl = document.querySelector(".community-hero #ed-greeting-title");
     const titleEl =
+      workspaceTitleEl ||
       heroTitleEl ||
       document.getElementById("ed-greeting-title") ||
       document.getElementById("hubTitle");
     if (!titleEl) return;
 
     const eyebrowEl =
+      (workspaceTitleEl && document.getElementById("workspaceGreetingEyebrow")) ||
       document.querySelector(".community-hero #ed-greeting-eyebrow") ||
       document.getElementById("ed-greeting-eyebrow") ||
       document.getElementById("hubLocation");
     const subtitleEl =
+      (workspaceTitleEl && document.getElementById("workspaceGreetingSubtitle")) ||
       document.querySelector(".community-hero #ed-greeting-subtitle") ||
       document.getElementById("ed-greeting-subtitle") ||
       document.getElementById("hubPurpose");
@@ -59,7 +63,10 @@
     if (festival) {
       titleEl.textContent = festival.title;
       if (eyebrowEl) eyebrowEl.textContent = festival.eyebrow;
-      if (subtitleEl) subtitleEl.textContent = festival.subtitle;
+      if (subtitleEl) {
+        subtitleEl.textContent = festival.subtitle;
+        subtitleEl.hidden = false;
+      }
       const heroEl = titleEl.closest(".community-hero");
       if (heroEl && festival.theme) {
         heroEl.dataset.festivalTheme = festival.theme;
@@ -70,6 +77,8 @@
       }
       return;
     }
+
+    if (workspaceTitleEl) return;
 
     const hour = now.getHours();
     let greeting = "Good evening.";

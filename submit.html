@@ -68,6 +68,29 @@ sitemap: false
           <label for="thcNewCommunity">New community name</label>
           <input type="text" id="thcNewCommunity" name="new_community" placeholder="e.g. Elm Drive Neighbours" maxlength="60" data-char-limit="60">
         </div>
+        <div class="form-group new-community-taxonomy" id="newCommunityTaxonomy" hidden>
+          <label for="thcCommunityKind">Community type</label>
+          <select id="thcCommunityKind" name="hub_type">
+            <option value="">Choose a community type</option>
+            <option value="local">Local chapter (geographic hub)</option>
+            <option value="interest">Global interest collective</option>
+            <option value="regional">Regional fallback hub</option>
+          </select>
+          <label for="thcCommunityCategory">Primary category</label>
+          <select id="thcCommunityCategory" name="community_category">
+            <option value="">Choose a category</option>
+            <option value="events">Events</option>
+            <option value="deals">Deals</option>
+            <option value="education">Education</option>
+            <option value="travel">Travel</option>
+            <option value="stocks">Stocks</option>
+            <option value="food">Food</option>
+            <option value="movies">Movies</option>
+            <option value="notices">Notices</option>
+            <option value="more">More</option>
+          </select>
+          <small class="form-hint">Choose how this community is organized and the home category where people can discover it.</small>
+        </div>
         <div class="form-group">
           <label for="thcPageTitle">Post Title</label>
           <input type="text" id="thcPageTitle" name="title" placeholder="e.g. Best dog-walking routes" required maxlength="140" data-char-limit="140">
@@ -206,6 +229,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const select = document.getElementById('thcCommunitySelect');
   const newGroup = document.getElementById('newCommunityGroup');
   const newCommunityInput = document.getElementById('thcNewCommunity');
+  const newCommunityTaxonomy = document.getElementById('newCommunityTaxonomy');
+  const communityKind = document.getElementById('thcCommunityKind');
+  const communityCategory = document.getElementById('thcCommunityCategory');
 
   if (select) {
     const communities = [
@@ -225,6 +251,9 @@ document.addEventListener('DOMContentLoaded', function () {
       const creatingCommunity = select.value === '__new__';
       if (newGroup) newGroup.hidden = !creatingCommunity;
       if (newCommunityInput) newCommunityInput.required = creatingCommunity;
+      if (newCommunityTaxonomy) newCommunityTaxonomy.hidden = !creatingCommunity;
+      if (communityKind) communityKind.required = creatingCommunity;
+      if (communityCategory) communityCategory.required = creatingCommunity;
     };
     select.addEventListener('change', updateNewCommunityField);
 
@@ -595,6 +624,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
       try {
         const formData = new FormData();
+        const creatingCommunity = select?.value === '__new__';
+        if (creatingCommunity && (!communityKind?.value || !communityCategory?.value)) {
+          throw new Error('Choose a community type and primary category before continuing.');
+        }
         const selectedIntent = form.querySelector('input[name="intent"]:checked')?.value || 'community';
         const submissionTypes = {
           community: 'wiki',
@@ -621,6 +654,10 @@ document.addEventListener('DOMContentLoaded', function () {
         let condo = select.value;
         if (condo === '__new__') condo = document.getElementById('thcNewCommunity').value.trim();
         formData.append('condo', condo);
+        if (creatingCommunity) {
+          formData.append('hub_type', communityKind.value);
+          formData.append('community_category', communityCategory.value);
+        }
 
         const videoUrl = document.getElementById('wizard-video-url')?.value.trim() || "";
         const videoAlign = document.getElementById('wizard-video-align')?.value || 'center';

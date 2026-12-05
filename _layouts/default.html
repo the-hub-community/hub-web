@@ -263,6 +263,25 @@
                             {% endif %}
                         </div>
                         {% endif %}
+
+                        {% if page.path contains 'content/' and page.layout != 'marketplace-item' %}
+                        <section class="wiki-governance" aria-label="Wiki accuracy and revisions">
+                          <div class="wiki-governance__measure">
+                            <span>Living Wiki</span>
+                            <time datetime="{{ page.last_checked | default: page.date | date_to_xmlschema }}">
+                              Last verified {{ page.last_checked | default: page.date | date: "%B %-d, %Y" }}
+                            </time>
+                            {% if page.author %}<span>Contributed by {{ page.author | escape }}</span>{% endif %}
+                          </div>
+                          <div class="wiki-governance__actions">
+                            <button type="button" data-wiki-verify>Verify still accurate</button>
+                            <button type="button" data-wiki-outdated>Flag outdated</button>
+                            <button type="button" data-wiki-propose>Propose edit</button>
+                            <button type="button" data-wiki-revisions>Revision history</button>
+                          </div>
+                          <p class="wiki-governance__status" role="status" aria-live="polite"></p>
+                        </section>
+                        {% endif %}
                         
                         <div class="wiki-render" data-raw-md="{{ page.content | escape }}" data-ugc-type="wiki"
                             data-ugc-id="{{ page.page_key | default: fallback_page_id }}"
