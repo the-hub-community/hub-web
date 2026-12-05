@@ -333,8 +333,8 @@ button, input, select, textarea { font: inherit; }
   .page-civic-feed .civic-category-heading > div { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
   .civic-category-heading h2 { font-size: .95rem; }
   .civic-city-preference { width: auto; min-width: min(170px, 48vw); grid-template-columns: auto minmax(100px, 1fr); align-items: center; gap: 6px; font-size: .7rem; }
-  .civic-category-grid { grid-auto-columns: minmax(155px, 42vw); grid-auto-flow: column; grid-template-columns: none; grid-template-rows: 82px; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x proximity; }
-  .civic-category-tile { width: 100%; height: 82px; scroll-snap-align: start; }
+  .civic-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; grid-template-rows: none; gap: 8px; overflow: visible; padding: 2px 2px 6px; scroll-snap-type: none; }
+  .civic-category-tile { width: 100%; height: 82px; }
   .civic-toolbar__meta { display: grid; }
   .civic-type-filter { overflow-x: auto; }
   .civic-type-filter button { flex: 0 0 auto; }

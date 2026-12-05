@@ -66,9 +66,15 @@
   const onboardingDialog = document.getElementById("newcomerOnboarding");
 
   function load() {
+    let removedSamplePosts = false;
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (Array.isArray(saved)) posts = saved;
+      if (Array.isArray(saved)) {
+        posts = saved.filter((post) => {
+          if (isSamplePost(post)) removedSamplePosts = true;
+          return !isSamplePost(post);
+        });
+      }
     } catch (error) {
       console.error("Could not load saved community posts.", error);
       showPersistenceWarning(error, false);
@@ -76,7 +82,8 @@
     if (!posts.length) posts = (seed.posts || []).map(normalizeSeedPost);
     posts = posts
       .map((post) => normalizeSeedPost(post))
-      .filter(isPostWithinVisibilityWindow);
+      .filter((post) => !isSamplePost(post) && isPostWithinVisibilityWindow(post));
+    if (removedSamplePosts) persist();
     if (activeCity) {
       activeCity = availableCities().find((city) => city.toLowerCase() === activeCity.toLowerCase()) || "";
     }
@@ -241,6 +248,10 @@
     }
   }
 
+  function isSamplePost(post) {
+    return String(post?.id || "").startsWith("seed-");
+  }
+
   async function postAction(post, action, extra) {
     persist();
     await communitySyncPromise;
@@ -298,13 +309,14 @@
       if (!response.ok) throw new Error(`Community feed sync failed (${response.status}).`);
       const payload = await response.json();
       if (!Array.isArray(payload.posts)) return;
-      const byId = new Map(payload.posts.map((post) => [post.id, normalizeSeedPost(post)]));
+      const serverPosts = payload.posts.filter((post) => !isSamplePost(post));
+      const byId = new Map(serverPosts.map((post) => [post.id, normalizeSeedPost(post)]));
       posts = posts.map((post) => byId.get(post.id) || post);
-      payload.posts.forEach((post) => {
+      serverPosts.forEach((post) => {
         if (!posts.some((item) => item.id === post.id)) posts.unshift(normalizeSeedPost(post));
       });
       posts = posts.filter(isPostWithinVisibilityWindow);
-      const storedIds = new Set(payload.posts.map((post) => post.id));
+      const storedIds = new Set(serverPosts.map((post) => post.id));
       const missingPosts = posts.filter((post) => !storedIds.has(post.id));
       if (missingPosts.length) {
         for (let index = 0; index < missingPosts.length; index += 25) {
@@ -648,9 +660,11 @@
       };
     }).filter((category) => category.count > 0)
       .sort((a, b) => {
-        const activityA = a.posts.filter((post) => isRecent(post.createdAt)).length;
-        const activityB = b.posts.filter((post) => isRecent(post.createdAt)).length;
-        return activityB - activityA || b.count - a.count || a.name.localeCompare(b.name);
+        if (a.id === "more") return b.id === "more" ? 0 : 1;
+        if (b.id === "more") return -1;
+        const itemCountA = a.postCount || a.wikiCount + a.communityCount;
+        const itemCountB = b.postCount || b.wikiCount + b.communityCount;
+        return itemCountB - itemCountA || a.name.localeCompare(b.name);
       });
     return { categories };
   }
