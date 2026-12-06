@@ -23,13 +23,13 @@ Last checked: Nov 23, 2026. The most beautiful Christmas places and events in Fa
 
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795584713838-sec0-img0-trade_fair.jpg" alt="trade fair" %}
 
-- **Faridabad Trade Fair** — Nov 19, 2026–Jan 10, 2027, HUDA Grounds, Sector-12 — “The Ultimate Winter Shopping Destination”; shopping stalls, joy rides, live food counters. A winter shopping fair (not Christmas-specific). [https://www.facebook.com/permalink.php?story_fbid=pfbid02XRNrQ2GrbRvffAiPGQQsfqwyQgAqg7i6ePAcQJruiX5Ci2o1X872ppU8YfeHo9Ral&id=61568890387990](https://www.facebook.com/permalink.php?story_fbid=pfbid02XRNrQ2GrbRvffAiPGQQsfqwyQgAqg7i6ePAcQJruiX5Ci2o1X872ppU8YfeHo9Ral&id=61568890387990)
+- **Faridabad Trade Fair** — Nov 19, 2026–Jan 10, 2027, HUDA Grounds, Sector-12 — “The Ultimate Winter Shopping Destination”; shopping stalls, joy rides, live food counters. A winter shopping fair (not Christmas-specific). story_fbid=pfbid02XRNrQ2GrbRvffAiPGQQsfqwyQgAqg7i6ePAcQJruiX5Ci2o1X872ppU8YfeHo9Ral&id=61568890387990)
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795584713838-sec0-img1-euphony.jpg" alt="euphony" %}
 
 - **Euphony ‘26 — Ecumenical Carol Singing Competition** — Sun Dec 6, 2026, Auditorium, Sarvodaya Hospital, Sector-8 — participant registration ₹750 per category (registration closed Nov 22); spectator admission not stated. [https://www.instagram.com/p/De1ZfLOFN4g/](https://www.instagram.com/p/De1ZfLOFN4g/)
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795584713838-sec0-img2-eventxenia_carnival.jpg" alt="eventxenia carnival" %}
 
-- **Event Xenia Christmas Carnival** — Fri Dec 25, 12:00–8:00 PM, BPTP Resort Society, Sector 75 — shopping stalls, food stalls, tambola, live DJ, kids drawing challenge, kids rides. [https://www.facebook.com/permalink.php?story_fbid=pfbid0rfJwRtpFohT5a8EwDFCSn6EjpcipG9J47aZZXrAoScFrsyKvCFoFatPecqjH46x8l&id=61562779977684](https://www.facebook.com/permalink.php?story_fbid=pfbid0rfJwRtpFohT5a8EwDFCSn6EjpcipG9J47aZZXrAoScFrsyKvCFoFatPecqjH46x8l&id=61562779977684)
+- **Event Xenia Christmas Carnival** — Fri Dec 25, 12:00–8:00 PM, BPTP Resort Society, Sector 75 — shopping stalls, food stalls, tambola, live DJ, kids drawing challenge, kids rides. story_fbid=pfbid0rfJwRtpFohT5a8EwDFCSn6EjpcipG9J47aZZXrAoScFrsyKvCFoFatPecqjH46x8l&id=61562779977684)
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795584713838-sec0-img3-kamyabi_carnival.jpg" alt="kamyabi carnival" %}
 
 - **Kamyabi Christmas Carnival** — Dec 25–26, 3:00–10:00 PM, Amolik Residency, Sector 86. [https://www.instagram.com/p/DgFNsQmy5PT/](https://www.instagram.com/p/DgFNsQmy5PT/)
