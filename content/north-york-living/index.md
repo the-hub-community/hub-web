@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: hub
 title: "North York Events — Winter 2026-27"
 condo: "North York Living"
 community_key: "comm-north-york-living"
@@ -10,25 +10,21 @@ submission_id: "update-mxby4utr-phkf32xn"
 last_checked: "2026-12-06"
 
 date: 2026-12-06T14:38:10.743Z
+content_type: hub
+community: "North York Living"
+last_verified: 2026-12-05
+summary: "North York Events — Winter 2026-27"
 ---
 
-# North York Events — Winter 2026-27
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 6, 2026. Upcoming events in North York, winter 2026-27. Check each official link before you go.
 
-**Explore this community**
+## Explore this community
 
 - Best Deals in North York This Week — Black Friday
 
 > [https://hubcollective.ca/content/north-york-living/best-deals-in-north-york-this-week--black-friday.html](https://hubcollective.ca/content/north-york-living/best-deals-in-north-york-this-week--black-friday.html)
 
-**UPCOMING EVENTS**
+## UPCOMING EVENTS
 
 - Public Menorah Lighting — Mon Dec 7, 6pm, Mel Lastman Square, 5100 Yonge St — FREE
 
@@ -64,9 +60,7 @@ Last checked: Dec 6, 2026. Upcoming events in North York, winter 2026-27. Check 
 
 > ➤ Apple Maps: [https://maps.apple.com/?daddr=1000](https://maps.apple.com/?daddr=1000) Murray Ross Pkwy%2C+Toronto
 >
-> <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796567888662-sec0-img0-toronto_botanical_garden_ecomarket.jpg" alt="toronto botanical garden ecomarket" title="toronto botanical garden ecomarket" class="lh-fluid-img">
-</figure></div>
+> {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796567888662-sec0-img0-toronto_botanical_garden_ecomarket.jpg" alt="toronto botanical garden ecomarket" %}
 
 - Toronto Botanical Garden Holiday EcoMarket — Fri Dec 18-Sun Dec 20, 777 Lawrence Ave E — FREE
 
@@ -76,9 +70,7 @@ Last checked: Dec 6, 2026. Upcoming events in North York, winter 2026-27. Check 
 
 > ➤ Apple Maps: [https://maps.apple.com/?daddr=777](https://maps.apple.com/?daddr=777) Lawrence Ave E%2C+Toronto
 >
-> <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796567888662-sec0-img1-hallmark_parody_musical.jpg" alt="hallmark parody musical" title="hallmark parody musical" class="lh-fluid-img">
-</figure></div><div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/sOtKOg-Sgvg" title="YouTube video" allowfullscreen></iframe></div></div>
+> {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796567888662-sec0-img1-hallmark_parody_musical.jpg" alt="hallmark parody musical" %}{% include video-embed.html provider="youtube" id="sOtKOg-Sgvg" title="Video" %}
 
 - The Unauthorized Hallmark(ish) Parody Musical — Sat Nov 28-Jan 3, Lyric Theatre, Meridian Arts Centre, 5040 Yonge St — from $39
 
@@ -88,7 +80,7 @@ Last checked: Dec 6, 2026. Upcoming events in North York, winter 2026-27. Check 
 
 > ➤ Apple Maps: [https://maps.apple.com/?daddr=5040](https://maps.apple.com/?daddr=5040) Yonge St%2C+North York
 
-**PAST EVENTS**
+## PAST EVENTS
 
 - Joshua Redman Quartet — Thu Nov 19, 8pm, George Weston Recital Hall, Meridian Arts Centre — $49.50-$102.50
 
@@ -113,10 +105,3 @@ Last checked: Dec 6, 2026. Upcoming events in North York, winter 2026-27. Check 
 - Santa Shuffle — Sat Dec 5, 10am, Wilket Creek Park, 1132 Leslie St — $61.59 incl. fees
 
 > [https://raceroster.com/events/2026/130540/2026-santa-shuffle-toronto-fun-run-and-elf-walk](https://raceroster.com/events/2026/130540/2026-santa-shuffle-toronto-fun-run-and-elf-walk)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
