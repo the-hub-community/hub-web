@@ -1,5 +1,12 @@
-{% assign community_slug = current_condo | slugify %}
-{% assign community_pages = site.pages | where: "community_key", page_community_key | sort: "title" %}
+{% assign wiki_community_key = page.community_key | default: page.community | default: page.condo | slugify %}
+{% assign community_slug = wiki_community_key | remove: 'comm-' %}
+{% assign community_home_url = '/content/' | append: community_slug | append: '/' %}
+{% assign community_pages = site.pages | where: "community_key", wiki_community_key | sort: "title" %}
+{% assign markdown_home_pages = community_pages | where: "name", "index.md" %}
+{% assign html_home_pages = community_pages | where: "name", "index.html" %}
+{% assign community_home_pages = markdown_home_pages | concat: html_home_pages %}
+{% assign community_home_page = community_home_pages | first %}
+{% assign wiki_community_name = community_home_page.condo | default: community_home_page.community | default: page.condo | default: page.community | default: page.title %}
 {% assign wiki_subpage_count = 0 %}
 {% for community_page in community_pages %}
 {% assign community_page_path = community_page.path | default: '' %}
@@ -12,6 +19,12 @@
 {% assign community_dialog_id = 'wiki-pages-' | append: community_slug %}
 {% if wiki_subpage_count > 0 %}
 <nav class="wiki-community-nav" aria-label="Community pages">
+  <a class="wiki-community-nav__home"
+     href="{{ community_home_url | relative_url }}"
+     {% if page.url == community_home_url %}aria-current="page"{% endif %}>
+    <i class="fa-solid fa-house" aria-hidden="true"></i>
+    <span>{{ wiki_community_name }} home</span>
+  </a>
   <button class="wiki-community-nav__browse" type="button"
           aria-haspopup="dialog" aria-controls="{{ community_dialog_id }}">
     <i class="fa-solid fa-list" aria-hidden="true"></i>
@@ -22,7 +35,7 @@
           aria-labelledby="{{ community_dialog_id }}-title">
     <div class="wiki-pages-dialog__header">
       <div>
-        <p class="wiki-pages-dialog__eyebrow">{{ current_condo }}</p>
+        <p class="wiki-pages-dialog__eyebrow">{{ wiki_community_name }}</p>
         <h2 id="{{ community_dialog_id }}-title">Community pages</h2>
         <p class="wiki-pages-dialog__count">{{ wiki_subpage_count }} pages</p>
       </div>
@@ -39,7 +52,7 @@
              placeholder="Search by page title" autocomplete="off">
     </div>
     <p class="wiki-pages-dialog__empty" role="status" aria-live="polite" hidden>No pages match your search.</p>
-    <div class="wiki-pages-dialog__list" aria-label="Pages in {{ current_condo }}">
+    <div class="wiki-pages-dialog__list" aria-label="Pages in {{ wiki_community_name }}">
       {% for community_page in community_pages %}
       {% assign community_page_path = community_page.path | default: '' %}
       {% if community_page_path contains 'content/' and community_page.name != 'index.md' and community_page.name != 'index.html' and community_page.layout != 'broadcast' and community_page.layout != 'notification' %}

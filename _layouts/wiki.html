@@ -2,6 +2,10 @@
 layout: default
 ---
 
+{% assign fallback_page_id = page.page_key | default: page.url | slugify %}
+{% assign page_community_key = page.community_key | default: page.community | default: page.condo | slugify %}
+{% assign wiki_page_id = page.page_key | default: page.submission_id | default: fallback_page_id %}
+
 <article class="wiki-page wiki-render" data-content-type="wiki">
   <header class="wiki-header">
     <div class="wiki-header__copy">
@@ -11,14 +15,32 @@ layout: default
         {% if page.last_verified %}<span class="verified-date">Verified {{ page.last_verified | date: "%b %-d, %Y" }}</span>{% endif %}
       </div>
     </div>
+    <div class="wiki-header__actions">
+      {% if page.path contains 'content/' and page.path contains '.md' and wiki_page_id != '' and page_community_key != '' %}
+      <a class="btn-edit-action wiki-header__comments-link" href="#comments">
+        <i class="fa-regular fa-comment" aria-hidden="true"></i>
+        <span>Comments</span>
+      </a>
+      <button type="button" class="report-content-btn"
+        data-ugc-type="wiki" data-ugc-id="{{ wiki_page_id | escape }}"
+        data-community-key="{{ page_community_key | escape }}"
+        data-page-key="{{ wiki_page_id | escape }}"
+        data-ugc-text="{{ page.summary | default: page.title | strip_html | strip_newlines | escape }}"
+        aria-label="Report this page">
+        <i class="fa-solid fa-flag" aria-hidden="true"></i>
+        <span>Report</span>
+      </button>
+      {% endif %}
     {% if page.path contains 'content/' and page.path contains '.md' %}
-    <button type="button" id="pageEditBtn" class="btn-edit-action" aria-haspopup="dialog"
-      aria-controls="editor-panel" aria-expanded="false" onclick="prepareEdit()">
-      <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
-      <span>Edit page</span>
-    </button>
+      <button type="button" id="pageEditBtn" class="btn-edit-action" aria-haspopup="dialog"
+        aria-controls="editor-panel" aria-expanded="false" onclick="prepareEdit()">
+        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+        <span>Edit page</span>
+      </button>
     {% endif %}
+    </div>
   </header>
+  {% include wiki-community-nav.html %}
   {% if page.hero_image %}
     {% include media-figure.html src=page.hero_image alt=page.title %}
   {% endif %}
@@ -44,3 +66,8 @@ layout: default
     </section>
   </div>
 </article>
+
+{% if wiki_page_id != '' and page_community_key != '' %}
+{% include comments-list.html %}
+{% include comment-form.html %}
+{% endif %}

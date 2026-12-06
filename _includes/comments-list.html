@@ -77,7 +77,11 @@
 
       if (!data.success) throw new Error(data.error || "Failed to load");
       
-      const comments = (data.comments || []).slice().reverse();
+      const comments = (data.comments || []).slice().sort(
+        (a, b) =>
+          (Date.parse(b.submitted_at || b.createdAt || b.created_at || 0) || 0) -
+          (Date.parse(a.submitted_at || a.createdAt || a.created_at || 0) || 0)
+      );
       allComments = comments;
       visibleCommentsCount = INITIAL_COMMENTS_COUNT;
       

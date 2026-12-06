@@ -116,6 +116,11 @@
               .filter((name) => /^(?:lh-|wiki-|drawer-)/.test(name))
               .join(" ")
           : "";
+        const fontSize = element.tagName === "SPAN"
+          ? (element.getAttribute("style") || "").match(
+              /^\s*font-size\s*:\s*((?:1[0-9]|[2-3][0-9]|4[0-8])px)\s*;?\s*$/i,
+            )?.[1] || ""
+          : "";
         Array.from(element.attributes).forEach((attribute) => {
           element.removeAttribute(attribute.name);
         });
@@ -140,6 +145,7 @@
         } else if (allowedClass) {
           element.setAttribute("class", allowedClass);
         }
+        if (fontSize) element.setAttribute("style", `font-size: ${fontSize}`);
       });
     };
     cleanChildren(parsed.body);

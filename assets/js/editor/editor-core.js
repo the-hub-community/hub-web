@@ -13,6 +13,113 @@
 
   if (window.EditorCore) return;
 
+  const fontSizeSteps = [10, 13, 16, 18, 24, 32, 48];
+
+  function normalizeFontElements(editor) {
+    editor.querySelectorAll("font[size]").forEach((font) => {
+      const size = fontSizeSteps[Number(font.getAttribute("size")) - 1];
+      if (!size) return;
+
+      const span = document.createElement("span");
+      span.style.fontSize = `${size}px`;
+      while (font.firstChild) span.appendChild(font.firstChild);
+      font.parentNode.replaceChild(span, font);
+    });
+  }
+
+  function adjustFontSize(editor, direction) {
+    const selection = window.getSelection();
+    if (
+      !editor ||
+      !selection?.rangeCount ||
+      !editor.contains(selection.anchorNode) ||
+      !editor.contains(selection.focusNode)
+    ) return false;
+
+    const hasSelectedContent = !selection.isCollapsed;
+    const focusNode = selection.focusNode;
+    const fontElement = focusNode.nodeType === Node.ELEMENT_NODE
+      ? focusNode
+      : focusNode.parentElement;
+    const currentSize = parseFloat(
+      window.getComputedStyle(fontElement || editor).fontSize,
+    ) || parseFloat(window.getComputedStyle(editor).fontSize) || 16;
+    const targetSize = Math.max(10, Math.min(48, currentSize + direction * 2));
+    const commandSize = fontSizeSteps.reduce(
+      (closest, size, index) =>
+        Math.abs(size - targetSize) <
+        Math.abs(fontSizeSteps[closest] - targetSize)
+          ? index
+          : closest,
+      0,
+    );
+    if (editor.dataset.fontSizeNormalizationBound !== "true") {
+      editor.dataset.fontSizeNormalizationBound = "true";
+      editor.addEventListener(
+        "input",
+        () => {
+          if (editor.dataset.fontSizeApplying !== "true") {
+            normalizeFontElements(editor);
+          }
+        },
+        true,
+      );
+    }
+    const existingFonts = new Map(
+      Array.from(editor.querySelectorAll("font[size]"), (font) => [
+        font,
+        font.getAttribute("size"),
+      ]),
+    );
+
+    editor.focus();
+    let commandSucceeded;
+    editor.dataset.fontSizeApplying = "true";
+    try {
+      commandSucceeded = document.execCommand(
+        "fontSize",
+        false,
+        String(commandSize + 1),
+      );
+    } finally {
+      delete editor.dataset.fontSizeApplying;
+    }
+    if (!commandSucceeded) return false;
+
+    editor.querySelectorAll("font[size]").forEach((font) => {
+      const originalSize = existingFonts.get(font);
+      if (existingFonts.has(font) && originalSize === font.getAttribute("size")) {
+        return;
+      }
+
+      const span = document.createElement("span");
+      span.style.fontSize = `${targetSize}px`;
+      while (font.firstChild) span.appendChild(font.firstChild);
+      font.parentNode.replaceChild(span, font);
+    });
+    if (hasSelectedContent) {
+      editor.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    return true;
+  }
+
+  window.ResiHubEditorFontSize = adjustFontSize;
+  document.addEventListener("mousedown", (event) => {
+    if (event.target.closest("button[data-font-size]")) event.preventDefault();
+  });
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-font-size]");
+    if (!button) return;
+    event.preventDefault();
+
+    const section = button.closest(
+      ".drawer-section-card, .content-section, .editor-shell",
+    );
+    const editor = section?.querySelector(".editor-area");
+    if (!editor) return;
+    adjustFontSize(editor, button.dataset.fontSize === "increase" ? 1 : -1);
+  });
+
   function openLinkDialog() {
     return new Promise((resolve) => {
       const dialog = document.createElement("dialog");
@@ -168,6 +275,11 @@
               ["text-align", "font-weight", "font-style", "text-decoration"].includes(property) &&
               !/expression|javascript|url\s*\(/i.test(value)
             ) allowedStyles.push(`${property}:${value}`);
+            else if (
+              property === "font-size" &&
+              el.tagName === "SPAN" &&
+              /^(?:1[0-9]|[2-3][0-9]|4[0-8])px$/i.test(value)
+            ) allowedStyles.push(`font-size:${value}`);
           }
           if (allowedStyles.length) el.setAttribute("style", allowedStyles.join(";"));
           else el.removeAttribute("style");
@@ -286,6 +398,7 @@
             savedRange = selection.getRangeAt(0).cloneRange();
           }
         });
+
         btn.addEventListener("click", async () => {
           const cmd = btn.dataset.editorCmd;
           editorArea.focus();
@@ -319,6 +432,28 @@
           } catch (_) {
             /* deprecated but still works in all current browsers */
           }
+          savedRange = null;
+        });
+      });
+
+      section.querySelectorAll("[data-editor-font-size]").forEach((btn) => {
+        btn.addEventListener("mousedown", (event) => {
+          event.preventDefault();
+          const selection = window.getSelection();
+          if (selection?.rangeCount && editorArea.contains(selection.anchorNode)) {
+            savedRange = selection.getRangeAt(0).cloneRange();
+          }
+        });
+        btn.addEventListener("click", () => {
+          if (savedRange) {
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(savedRange);
+          }
+          window.ResiHubEditorFontSize(
+            editorArea,
+            btn.dataset.editorFontSize === "increase" ? 1 : -1,
+          );
           savedRange = null;
         });
       });

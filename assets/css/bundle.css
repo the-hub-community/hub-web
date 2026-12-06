@@ -5552,6 +5552,16 @@ body.page-school-guide .school-guide__section .lh-text ol {
   transition: background 0.12s ease, color 0.12s ease;
 }
 
+.editor-section__toolbar [data-editor-font-size] {
+  gap: 2px;
+  width: 36px;
+  flex: 0 0 auto;
+}
+
+.editor-section__toolbar [data-editor-font-size] span {
+  font-weight: 700;
+}
+
 .editor-section__toolbar button:hover {
   background: var(--surface-container, #ebedff);
   color: var(--on-surface, #0f172a);
@@ -5648,9 +5658,16 @@ body.page-school-guide .school-guide__section .lh-text ol {
 @media (max-width: 768px) {
   .editor-section__toolbar {
     overflow-x: auto;
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--outline, #64748b) transparent;
   }
-  .editor-section__toolbar::-webkit-scrollbar { display: none; }
+  .editor-section__toolbar::-webkit-scrollbar {
+    height: 6px;
+  }
+  .editor-section__toolbar::-webkit-scrollbar-thumb {
+    background: var(--outline, #64748b);
+    border-radius: 999px;
+  }
   .editor-section__body {
     min-height: 140px;
     padding: 14px;
@@ -6754,14 +6771,21 @@ body.editor-drawer-open {
   border-radius: 0;
   flex-wrap: nowrap;
   overflow-x: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline, #64748b) transparent;
 }
 
-.rich-toolbar::-webkit-scrollbar { display: none; }
+.rich-toolbar::-webkit-scrollbar { height: 6px; }
+.rich-toolbar::-webkit-scrollbar-track { background: transparent; }
+.rich-toolbar::-webkit-scrollbar-thumb {
+  background: var(--outline, #64748b);
+  border-radius: 999px;
+}
 
 .rich-toolbar__group {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 2px;
   padding: 2px 6px;
   border-radius: var(--radius-lg);
@@ -6813,6 +6837,16 @@ body.editor-drawer-open {
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+}
+
+.rich-toolbar__group--font-size button {
+  gap: 2px;
+  width: 36px;
+}
+
+.rich-toolbar__font-label {
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -7534,9 +7568,15 @@ body.editor-drawer-open {
   gap: 4px;
   padding: 8px 16px;
   overflow-x: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline, #64748b) transparent;
 }
-.rich-toolbar::-webkit-scrollbar { display: none; }
+.rich-toolbar::-webkit-scrollbar { height: 6px; }
+.rich-toolbar::-webkit-scrollbar-track { background: transparent; }
+.rich-toolbar::-webkit-scrollbar-thumb {
+  background: var(--outline, #64748b);
+  border-radius: 999px;
+}
 .rich-toolbar button {
   width: 36px;
   height: 36px;
@@ -7839,17 +7879,23 @@ body.editor-drawer-open {
   }
 
   #editor-panel .rich-toolbar {
-    flex-wrap: wrap !important;
-    overflow: visible !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
     align-items: center !important;
     gap: 4px 8px !important;
     padding-inline: 8px !important;
+    -webkit-overflow-scrolling: touch;
   }
 
   #editor-panel .rich-toolbar__group.inline-media-tools {
-    order: -1 !important;
-    flex: 1 0 100% !important;
+    order: 0 !important;
+    flex: 0 0 auto !important;
     gap: 8px !important;
+  }
+
+  #editor-panel .rich-toolbar__group {
+    flex: 0 0 auto !important;
   }
 
   #editor-panel .rich-toolbar .v-sep {

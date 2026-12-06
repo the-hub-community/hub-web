@@ -152,6 +152,15 @@ export function deepCleanHTML(html) {
           } catch (_) {
             el.removeAttribute(attr.name);
           }
+        } else if (
+          attr.name.toLowerCase() === "style" &&
+          el.tagName === "SPAN"
+        ) {
+          const fontSize = attr.value.match(
+            /^\s*font-size\s*:\s*((?:1[0-9]|[2-3][0-9]|4[0-8])px)\s*;?\s*$/i,
+          );
+          if (fontSize) el.setAttribute("style", `font-size: ${fontSize[1]}`);
+          else el.removeAttribute(attr.name);
         } else {
           el.removeAttribute(attr.name);
         }
@@ -283,6 +292,15 @@ export function htmlToMarkdown(html) {
       case "EM":
       case "I":
         return `*${renderChildren(node, listDepth).trim()}*`;
+      case "SPAN": {
+        const fontSize = (node.getAttribute("style") || "").match(
+          /^\s*font-size\s*:\s*((?:1[0-9]|[2-3][0-9]|4[0-8])px)\s*;?\s*$/i,
+        );
+        const content = renderChildren(node, listDepth);
+        return fontSize
+          ? `<span style="font-size: ${fontSize[1]}">${content}</span>`
+          : content;
+      }
       case "U":
         return `<u>${renderChildren(node, listDepth).trim()}</u>`;
       case "S":

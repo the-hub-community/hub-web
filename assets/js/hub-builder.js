@@ -475,7 +475,15 @@ function sanitizePastedEditorHtml(html) {
           if (
             ["text-align", "font-weight", "font-style", "text-decoration"].includes(property) &&
             !/expression|javascript|url\s*\(/i.test(value)
-          ) allowedStyles.push(`${property}:${value}`);
+          ) {
+            allowedStyles.push(`${property}:${value}`);
+          } else if (
+            property === "font-size" &&
+            el.tagName === "SPAN" &&
+            /^(?:1[0-9]|[2-3][0-9]|4[0-8])px$/i.test(value)
+          ) {
+            allowedStyles.push(`font-size:${value}`);
+          }
         });
         if (allowedStyles.length) el.setAttribute("style", allowedStyles.join(";"));
         else el.removeAttribute("style");
@@ -511,6 +519,15 @@ function deepCleanHTML(html) {
           } catch (_) {
             el.removeAttribute(attr.name);
           }
+        } else if (
+          attr.name.toLowerCase() === "style" &&
+          el.tagName === "SPAN"
+        ) {
+          const fontSize = attr.value.match(
+            /^\s*font-size\s*:\s*((?:1[0-9]|[2-3][0-9]|4[0-8])px)\s*;?\s*$/i,
+          );
+          if (fontSize) el.setAttribute("style", `font-size: ${fontSize[1]}`);
+          else el.removeAttribute(attr.name);
         } else {
           el.removeAttribute(attr.name);
         }
@@ -556,7 +573,25 @@ window.deepCleanHTML = deepCleanHTML;
 function htmlToMarkdown(html) {
   if (!html || html.trim() === "") return "";
 
-  return html
+  const fontSizeMarkers = [];
+  const parsed = new DOMParser().parseFromString(html, "text/html");
+  Array.from(parsed.body.querySelectorAll("span[style]")).reverse().forEach((span) => {
+    const fontSize = span.getAttribute("style").match(
+      /^\s*font-size\s*:\s*((?:1[0-9]|[2-3][0-9]|4[0-8])px)\s*;?\s*$/i,
+    );
+    if (!fontSize) return;
+    const index = fontSizeMarkers.length;
+    const open = `HUBFONTSIZEOPEN${index}`;
+    const close = `HUBFONTSIZECLOSE${index}`;
+    fontSizeMarkers.push({ open, close, size: fontSize[1] });
+    span.replaceWith(
+      document.createTextNode(open),
+      ...Array.from(span.childNodes),
+      document.createTextNode(close),
+    );
+  });
+
+  let markdown = parsed.body.innerHTML
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/?div[^>]*>/gi, "")
     .replace(/<\/?span[^>]*>/gi, "")
@@ -577,6 +612,15 @@ function htmlToMarkdown(html) {
     .replace(/\n{3,}/g, "\n\n")
     .replace(/[ \t]+$/gm, "")
     .trim();
+
+  fontSizeMarkers.forEach(({ open, close, size }) => {
+    markdown = markdown
+      .split(open)
+      .join(`<span style="font-size: ${size}">`)
+      .split(close)
+      .join("</span>");
+  });
+  return markdown;
 }
 
 function addSection() {

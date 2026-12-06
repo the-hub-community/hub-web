@@ -1418,7 +1418,7 @@
         ${post.type === "ask" ? `<p class="civic-request-state" data-request-state>${post.resolved ? "Resolved" : "Open question"}</p>${post.canResolve ? `<button type="button" class="civic-btn civic-btn--secondary" data-resolve-post="${escapeHtml(post.id)}" aria-pressed="${post.resolved}">${post.resolved ? "Reopen question" : "Mark question resolved"}</button>` : ""}` : ""}
         <span id="replyCount" class="sr-only">${replyCount}</span>
         <p id="pageCommentsStatus" role="status" aria-live="polite"></p>
-        <div id="replyList">${post.replies.map(renderReplyCard).join("") || "<p>No replies yet.</p>"}</div>
+        <div id="replyList">${[...post.replies].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(renderReplyCard).join("") || "<p>No replies yet.</p>"}</div>
         <form id="replyForm" class="civic-reply-form">
           <label><span>Author Name</span><input name="author" maxlength="60" required></label>
           <label><span>Message</span><textarea name="message" maxlength="1000" required rows="3"></textarea></label>
@@ -1501,7 +1501,7 @@
 
     const commentsLoaded = Array.isArray(importedReplies);
     const replies = [...post.replies, ...(importedReplies || [])].sort(
-      (a, b) => new Date(a.createdAt) - new Date(b.createdAt),
+      (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
     );
     if (commentsLoaded || !post.pageKey || !post.communityKey) {
       post.replyCount = replies.length;

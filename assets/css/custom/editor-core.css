@@ -162,6 +162,16 @@
   transition: background 0.12s ease, color 0.12s ease;
 }
 
+.editor-section__toolbar [data-editor-font-size] {
+  gap: 2px;
+  width: 36px;
+  flex: 0 0 auto;
+}
+
+.editor-section__toolbar [data-editor-font-size] span {
+  font-weight: 700;
+}
+
 .editor-section__toolbar button:hover {
   background: var(--surface-container, #ebedff);
   color: var(--on-surface, #0f172a);
@@ -283,9 +293,16 @@
 @media (max-width: 768px) {
   .editor-section__toolbar {
     overflow-x: auto;
-    scrollbar-width: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--outline, #64748b) transparent;
   }
-  .editor-section__toolbar::-webkit-scrollbar { display: none; }
+  .editor-section__toolbar::-webkit-scrollbar {
+    height: 6px;
+  }
+  .editor-section__toolbar::-webkit-scrollbar-thumb {
+    background: var(--outline, #64748b);
+    border-radius: 999px;
+  }
   .editor-section__body {
     min-height: 140px;
     padding: 14px;

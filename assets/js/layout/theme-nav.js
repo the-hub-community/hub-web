@@ -517,9 +517,13 @@ function initGlobalLightbox() {
       targetImg.closest(".lh-image-gallery") ||
       targetImg.closest(".lh-section");
     const images = gallery
-      ? Array.from(gallery.querySelectorAll("figure.lh-image-container img"))
-      : [targetImg];
-    return images.map((image) => ({
+      ? Array.from(
+          gallery.querySelectorAll(
+            "figure.lh-image-container img, figure.wiki-media img",
+          ),
+        )
+      : [];
+    return (images.length ? images : [targetImg]).map((image) => ({
       src: image.currentSrc || image.src,
       alt: image.alt || "",
       image,

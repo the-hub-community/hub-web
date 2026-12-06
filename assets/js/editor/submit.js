@@ -13,7 +13,7 @@ const SUBMIT_TIMEOUT_MS = 30000;
 const REPO_DETAIL_PATTERN =
   /(api\.github\.com|github\.com\/|\brepos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/i;
 const RAW_HTML_TAG_PATTERN =
-  /<\/?(?:div|ul|li|p|section|span|strong|em|iframe|img|h[1-6])\b[^>]*>/i;
+  /<\/?(?:div|ul|li|p|section|strong|em|iframe|img|h[1-6])\b[^>]*>/i;
 
 function slugifyCommunityName(name) {
   return (name || "")

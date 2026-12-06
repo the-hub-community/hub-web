@@ -1,4 +1,4 @@
-import { initThemeNav, toggleAlertFeed } from "./layout/theme-nav.js?v=3";
+import { initThemeNav, toggleAlertFeed } from "./layout/theme-nav.js?v=4";
 import {
   addNewSection,
   addSectionToDrawer,
