@@ -67,7 +67,6 @@ title: Community Notices
 
       {% if alert_age >= 0 and expires_ts > now_ts %}
         {% assign visible_count = visible_count | plus: 1 %}
-        {% assign expires_ts = alert_ts | plus: alert_ttl_seconds %}
         {% assign remaining_seconds = expires_ts | minus: now_ts %}
         {% assign remaining_hours_total = remaining_seconds | divided_by: 3600 %}
         {% assign remaining_days = remaining_hours_total | divided_by: 24 %}

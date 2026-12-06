@@ -9,6 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-20T15:48:00.030Z
+community: "Bangalore Living"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 Flipkart Autumn Winter 26 Sale — Up to 80% off — ends Nov 21, 2026

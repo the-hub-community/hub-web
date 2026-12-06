@@ -9,6 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-20T15:46:26.848Z
+community: "Noida Living"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 AJIO Winterwear Fest — Up to 60% off winterwear — ends Nov 21, 2026

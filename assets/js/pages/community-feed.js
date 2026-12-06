@@ -271,7 +271,16 @@
 
   function isSamplePost(post) {
     const id = String(post?.id || "");
-    return id.startsWith("seed-") || id === "marketplace-solid-wood-entry-bench";
+    return id.startsWith("seed-") ||
+      id.startsWith("civic-seed-") ||
+      id === "marketplace-solid-wood-entry-bench" ||
+      [
+        "marketplace-mississauga-bicycle-tune-up",
+        "marketplace-winter-coat-mutual-aid",
+        "marketplace-community-winter-market-discount",
+        "marketplace-north-york-bike-locker-rental",
+        "listing-mvlmumn6-6xsvamzr",
+      ].includes(id);
   }
 
   async function postAction(post, action, extra) {

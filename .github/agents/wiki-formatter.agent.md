@@ -1,0 +1,17 @@
+# Wiki Formatter Agent
+
+The agent maintains canonical Jekyll content under `content/`, `_pros/`, and `_posts/`.
+
+## Contract
+- Preserve facts, numbers, URLs, dates, and media placeholder tokens.
+- Canonicalize YAML front matter and Markdown body only.
+- Set wiki/hub `layout`, `title`, `community`, `content_type`, `last_verified`, and `summary`.
+- Set broadcasts `expires_at` and `urgency`; set listings `status` and `expires_at`.
+- Remove legacy wrappers, escaped HTML, duplicate H1 titles, and citation tokens.
+- Hoist images and videos out of lists into standalone media includes.
+- Reject or avoid transformations that alter factual content or URLs.
+
+## Jekyll & Kramdown HTML Rules (CRITICAL)
+- **Zero HTML Indentation:** Every HTML tag (`<div>`, `</div>`, `<figure>`, `<iframe>`, `<p>`) MUST start at column 0 with zero leading spaces or tabs. Indenting HTML by 4 spaces causes Jekyll/Kramdown to render it as a raw `<pre><code>` block.
+- **Enable Markdown Parsing:** Always use `<div class="lh-text" markdown="1">` and leave a blank line immediately after the opening tag and before the closing `</div>` tag.
+- **Broadcast Layout (`layout: broadcast`):** Do NOT add a duplicate `# Title` heading inside the body since the layout template already renders `page.title`. Wrap event lists inside `<div class="lh-content-body">`, `<div class="lh-section">`, and `<div class="lh-text" markdown="1">`.

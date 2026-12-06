@@ -1,0 +1,16 @@
+---
+layout: default
+---
+
+<article class="listing-page" data-content-type="listing" data-status="{{ page.status | default: page.listing_status }}">
+  <header class="listing-page__header">
+    
+    
+      {% if page.community or page.condo %}<span>{{ page.community | default: page.condo }}</span>{% endif %}
+      {% if page.category %}<span>{{ page.category }}</span>{% endif %}
+      {% if page.price %}<span>${{ page.price }}</span>{% endif %}
+      {% if page.status or page.listing_status %}<span>{{ page.status | default: page.listing_status }}</span>{% endif %}
+    
+  </header>
+  {{ content }}
+</article>

@@ -9,6 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-20T15:50:22.682Z
+community: "Pune Living"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 Dastkari Haat — Sat Nov 21–Sun Nov 29, 2026, 11:00 AM–8:00 PM daily, Kalagram, Sinhagad Road

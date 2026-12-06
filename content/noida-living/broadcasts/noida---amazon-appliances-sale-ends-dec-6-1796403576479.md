@@ -10,6 +10,7 @@ notice_category: "other"
 
 date: 2026-12-04T16:59:37.205Z
 expires_at: 2026-12-09T16:59:37.205Z
+community: "Noida Living"
 ---
 
 Amazon Blockbuster Deals on Appliances — up to 65% off, ends Dec 6, 2026

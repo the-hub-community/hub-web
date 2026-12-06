@@ -1,0 +1,5 @@
+{% assign media_alt = include.alt | default: include.title | default: "Media" %}
+<figure class="wiki-media" markdown="0">
+  <img src="{{ include.src }}" alt="{{ media_alt | escape }}" loading="lazy">
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

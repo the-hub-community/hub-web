@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: wiki
 title: "The Most Beautiful Christmas Places in Pune 2026"
 condo: "pune-living"
 community_key: "comm-pune-living"
@@ -8,18 +8,14 @@ submission_id: "page-mx6he1j0-u0bz7q0k"
 
 
 date: 2026-12-02T18:50:34.285Z
+content_type: wiki
+community: "pune-living"
+last_verified: 2026-12-05
+summary: "The Most Beautiful Christmas Places in Pune 2026"
 ---
 
-# The Most Beautiful Christmas Places in Pune 2026
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 2, 2026. The most beautiful Christmas places and events in Pune for the 2026 holiday season. Check each official link before you go.
-**PUNE**
+## PUNE
 
 - Prabhu Yeshu Janmotsav (PYJ) Pune 2026 — Sat Dec 5, 5:00 PM onwards, St. Mary's Ground, Camp — Pune's Christmas celebration bringing churches from across Pune and Pimpri-Chinchwad together; carols, choirs, dance, prayer.
 - [https://www.youtube.com/watch?v=kHFt3XxG61A](https://www.youtube.com/watch?v=kHFt3XxG61A)
@@ -35,10 +31,3 @@ Last checked: Dec 2, 2026. The most beautiful Christmas places and events in Pun
 - [https://pune2go.in/christmas-events-pune](https://pune2go.in/christmas-events-pune)
 - The Westin Pune Koregaon Park — Christmas season, Koregaon Park — Paithani-adorned Christmas tree, Wada-inspired walk-in gingerbread house, White-Tinted Christmas Soirée across its restaurants.
 - [https://hospibuz.com/hotel/Hotel-listicles/a-christmas-wrapped-in-punes-culture-paithani-adorned-tree-wada-inspired-gingerbread-house-white-tinted-festivities-at-the-westin-pune-koregaon-park-10915213](https://hospibuz.com/hotel/Hotel-listicles/a-christmas-wrapped-in-punes-culture-paithani-adorned-tree-wada-inspired-gingerbread-house-white-tinted-festivities-at-the-westin-pune-koregaon-park-10915213)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>

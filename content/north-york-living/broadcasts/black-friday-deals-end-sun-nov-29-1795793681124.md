@@ -9,7 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-27T15:34:42.007Z
-expires_at: 2026-12-02T15:34:42.007Z
+expires_at: 2026-12-02T23:59:59Z
+community: "north-york-living"
+archived: true
+sitemap: false
 ---
 
 Black Friday deals end Sun Nov 29 — Best Buy sale ends Nov 29, Costco laptop savings end Nov 29. This week's deals: [https://hubcollective.ca/content/north-york-living/best-deals-in-north-york-this-week--black-friday](https://hubcollective.ca/content/north-york-living/best-deals-in-north-york-this-week--black-friday)

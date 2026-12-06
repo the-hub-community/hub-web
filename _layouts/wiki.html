@@ -1,0 +1,31 @@
+---
+layout: default
+---
+
+<article class="wiki-page" data-content-type="wiki">
+  <header class="wiki-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.community %}<span class="community-badge">{{ page.community }}</span>{% elsif page.condo %}<span class="community-badge">{{ page.condo }}</span>{% endif %}
+    {% if page.last_verified %}<span class="verified-date">Verified {{ page.last_verified | date: "%b %-d, %Y" }}</span>{% endif %}
+  </header>
+  {% if page.hero_image %}
+    {% include media-figure.html src=page.hero_image alt=page.title %}
+  {% endif %}
+  {% assign toc_sections = content | split: '<h2' %}
+  {% if toc_sections.size > 1 %}
+  <nav class="wiki-toc" aria-label="On this page">
+    <span class="wiki-toc__label">On this page</span>
+    <div class="wiki-toc__nav">
+      {% for section in toc_sections offset:1 %}
+        {% assign heading_html = section | split: '</h2>' | first %}
+        {% assign heading_id = heading_html | split: 'id="' | last | split: '"' | first %}
+        {% assign heading_title = heading_html | split: '>' | last | strip_html | strip %}
+        {% if heading_title != '' and heading_id != heading_html %}
+        <a class="wiki-toc__link" href="#{{ heading_id }}">{{ heading_title }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </nav>
+  {% endif %}
+  <div class="wiki-prose">{{ content }}</div>
+</article>

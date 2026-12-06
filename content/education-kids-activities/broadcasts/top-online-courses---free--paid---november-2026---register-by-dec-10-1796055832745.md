@@ -9,7 +9,8 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-30T16:23:53.564Z
-expires_at: 2026-12-05T16:23:53.564Z
+expires_at: 2026-12-11T23:59:59Z
+community: "Education & Kids Activities"
 ---
 
 Top Online Courses — Free & Paid — November 2026

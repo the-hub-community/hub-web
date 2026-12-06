@@ -1,18 +1,17 @@
 ---
-layout: default
+layout: wiki
 title: "Morning Transit Options to Union"
 condo: "Mississauga Commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-commuters-transit"
 date: 2026-10-24T08:05:00.000Z
+content_type: wiki
+community: "Mississauga Commuters"
+last_verified: 2026-12-05
+summary: "Morning Transit Options to Union"
+permalink: /content/mississauga-commuters/transit-options/
 ---
 
-# Getting to Union Station in the Morning
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-<div class="lh-text">
 If you are commuting to downtown Toronto, here is a breakdown of the best options from the Mississauga area.
 
 ### 1. The GO Train (Milton Line) - *Highly Recommended*
@@ -33,8 +32,3 @@ If the GO Train schedule doesn't work for you, you can take a MiWay bus to Kipli
 *   **Travel Time:** 35 minutes on a good day, up to 90 minutes in heavy rain or snow.
 *   **Cost:** $20+ for parking downtown, plus gas.
 *   **Verdict:** Generally not recommended for daily commuting due to the QEW/Gardiner traffic and extreme parking costs.
-</div>
-<div class="lh-clear"></div>
-</div>
-
-</div>

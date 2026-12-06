@@ -8,6 +8,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-13T16:23:50.840Z
+community: "Bangalore Living"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 Upcoming events in Bangalore, November 14-22, 2026. Information only.

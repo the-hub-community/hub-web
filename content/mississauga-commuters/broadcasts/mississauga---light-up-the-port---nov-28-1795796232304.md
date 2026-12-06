@@ -9,7 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-27T16:17:13.044Z
-expires_at: 2026-12-02T16:17:13.044Z
+expires_at: 2026-12-02T23:59:59Z
+community: "Mississauga Commuters"
+archived: true
+sitemap: false
 ---
 
 - **Light Up the Port** — Sat Nov 28, 2026, 4:00–9:00 PM, Port Credit Memorial Park, 40 Lakeshore Rd E, Free

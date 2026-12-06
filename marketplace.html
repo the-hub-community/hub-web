@@ -158,7 +158,10 @@ description: Browse local community listings, services, rentals, and goods publi
   <!-- Grid (populated by existing marketplace-page.js) -->
 <div class="mp-grid-v2" id="adList">
   {% for ad in site.pros %}
-    {% include classifieds.html ad=ad %}
+    {% assign ad_status = ad.status | default: ad.listing_status | default: 'active' | downcase %}
+    {% unless ad_status == 'sold' or ad_status == 'reserved' or ad.sitemap == false %}
+      {% include classifieds.html ad=ad %}
+    {% endunless %}
   {% endfor %}
 </div>
 <div id="marketplaceNoResults" class="mp-empty-v2" hidden>

@@ -253,11 +253,7 @@ saved_view: false
   ],
   "posts": [
     {% assign post_index = 0 %}
-    {"id":"civic-seed-stock-q4-etf-tax","pageKey":"civic-seed-stock-q4-etf-tax","communityKey":"comm-stock-market-investors","type":"update","category":"stocks","hub":"Stock Market Investors","hubId":"comm-stock-market-investors","city":"Mississauga","title":"Q4 ETF distributions and year-end tax planning","summary":"What are you comparing for Q4 2026: broad-index ETFs, dividend funds, or cash? Share how you are thinking about distributions and year-end tax slips. General discussion, not financial advice.","details":"","author":"Stock Market Investors","createdAt":"2026-12-04T15:00:00Z","tags":["ETF","Q4","tax"],"upvotes":0,"replies":[],"saved":false,"status":"Active"},
-    {"id":"civic-seed-mississauga-transit-thread","pageKey":"civic-seed-mississauga-transit-thread","communityKey":"comm-mississauga-commuters","type":"update","category":"notices","hub":"Mississauga Commuters","hubId":"comm-mississauga-commuters","city":"Mississauga","title":"Mississauga-to-Union winter commute: which routes are working?","summary":"With winter service changes approaching, which Mississauga-to-Union route and departure times have been most reliable? Share transfer and GO train observations with other commuters.","details":"","author":"Mississauga Commuters","createdAt":"2026-12-04T14:00:00Z","tags":["transit","commute","GO"],"upvotes":0,"replies":[],"saved":false,"status":"Active"},
-    {"id":"civic-seed-travel-rockies-planning","pageKey":"civic-seed-travel-rockies-planning","communityKey":"comm-travel-community","type":"ask","category":"travel","hub":"Travel & Itineraries","hubId":"comm-travel-community","city":"Mississauga","title":"Planning a family Canadian Rockies trip","summary":"We are planning a family Rockies trip for next summer. Which stops, reservation windows, or kid-friendly breaks should we compare before settling on an itinerary?","details":"","author":"Travel & Itineraries","createdAt":"2026-12-04T13:00:00Z","tags":["travel","Canadian Rockies","family"],"upvotes":0,"replies":[],"saved":false,"status":"Active"},
-    {"id":"civic-seed-veg-foodies-recipe-swap","pageKey":"civic-seed-veg-foodies-recipe-swap","communityKey":"comm-veg-foodies","type":"offer","category":"food","hub":"Veg Foodies","hubId":"comm-veg-foodies","city":"Mississauga","title":"Veg Foodies: batch-cook recipe swap","summary":"I can share a simple batch-cook plan and coordinate a recipe swap. What vegetarian dishes freeze well and reheat for busy weeknights?","details":"","author":"Veg Foodies","createdAt":"2026-12-04T12:00:00Z","tags":["vegetarian","recipes","community"],"upvotes":0,"replies":[],"saved":false,"status":"Active"}
-    {% assign post_index = 4 %}
+    {% assign post_index = 0 %}
     {% for hub in hub_pages %}
       {% assign hub_name = hub.condo | default: hub.title %}
       {% assign hub_id = hub.community_key | default: hub_name | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' %}
@@ -286,13 +282,21 @@ saved_view: false
       {% endfor %}
     {% endfor %}
     {% for ad in site.pros %}
-      {% assign ad_hub = ad.target_community | default: ad.condo | default: 'General' %}
-      {% assign ad_image = ad.image_url | default: '' | split: ',' | first | strip %}
-      {% assign ad_feed_category = 'more' %}
-      {% if ad.listing_type == 'local_deals' %}{% assign ad_feed_category = 'deals' %}{% endif %}
-      {% if post_index > 0 %},{% endif %}
-      {"id":"{{ ad.page_key | default: ad.url | slugify }}","pageKey":"{{ ad.page_key | default: ad.url | slugify }}","pageUrl":{{ ad.url | relative_url | jsonify }},"communityKey":"comm-{{ ad_hub | slugify }}","type":"listing","category":"{{ ad_feed_category }}","hub":"{{ ad_hub | escape }}","hubId":"comm-{{ ad_hub | slugify }}","title":"{{ ad.title | escape }}","summary":{% if ad.description %}{{ ad.description | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip | jsonify }},"source":{{ ad.content | jsonify | replace: '</', '<\/' }},"author":"{{ ad.author | default: 'Community Member' | escape }}","authorRole":"Neighbor","createdAt":"{{ ad.date | default: '2026-11-18' | date_to_xmlschema }}","expiresAt":"{{ ad.valid_until | default: '' }}","listingType":"{{ ad.listing_type | default: 'For Sale' | escape }}","price":"{{ ad.price | default: '' | escape }}","pickupArea":"{{ ad.pickup_area | default: ad.condo | default: ad_hub | escape }}","status":"{{ ad.listing_status | default: 'Available' | escape }}","tags":[{% for tag in ad.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"image":"{{ ad_image | escape }}"}
-      {% assign post_index = post_index | plus: 1 %}
+      {% assign ad_status = ad.status | default: ad.listing_status | default: 'active' | downcase %}
+      {% assign ad_expiry = ad.expires_at | default: ad.valid_until | date: '%s' | plus: 0 %}
+      {% assign ad_now = 'now' | date: '%s' | plus: 0 %}
+      {% assign show_ad = true %}
+      {% if ad_status == 'sold' or ad.sitemap == false %}{% assign show_ad = false %}{% endif %}
+      {% if ad_expiry > 0 and ad_expiry <= ad_now %}{% assign show_ad = false %}{% endif %}
+      {% if show_ad %}
+        {% assign ad_hub = ad.target_community | default: ad.condo | default: 'General' %}
+        {% assign ad_image = ad.image_url | default: '' | split: ',' | first | strip %}
+        {% assign ad_feed_category = 'more' %}
+        {% if ad.listing_type == 'local_deals' %}{% assign ad_feed_category = 'deals' %}{% endif %}
+        {% if post_index > 0 %},{% endif %}
+        {"id":"{{ ad.page_key | default: ad.url | slugify }}","pageKey":"{{ ad.page_key | default: ad.url | slugify }}","pageUrl":{{ ad.url | relative_url | jsonify }},"communityKey":"comm-{{ ad_hub | slugify }}","type":"listing","category":"{{ ad_feed_category }}","hub":"{{ ad_hub | escape }}","hubId":"comm-{{ ad_hub | slugify }}","title":"{{ ad.title | escape }}","summary":{% if ad.description %}{{ ad.description | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ ad.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip | jsonify }},"source":{{ ad.content | jsonify | replace: '</', '<\/' }},"author":"{{ ad.author | default: 'Community Member' | escape }}","authorRole":"Neighbor","createdAt":"{{ ad.date | default: '2026-11-18' | date_to_xmlschema }}","expiresAt":"{{ ad.expires_at | default: ad.valid_until | default: '' }}","listingType":"{{ ad.listing_type | default: 'For Sale' | escape }}","price":"{{ ad.price | default: '' | escape }}","pickupArea":"{{ ad.pickup_area | default: ad.condo | default: ad_hub | escape }}","status":"{{ ad.status | default: ad.listing_status | default: 'Available' | escape }}","tags":[{% for tag in ad.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"image":"{{ ad_image | escape }}"}
+        {% assign post_index = post_index | plus: 1 %}
+      {% endif %}
     {% endfor %}
     {% assign event_roundups = site.pages | where: "content_kind", "event-roundup" | sort: "date" | reverse %}
     {% for event in event_roundups %}

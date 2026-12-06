@@ -10,6 +10,7 @@ notice_category: "other"
 
 date: 2026-12-04T17:01:51.878Z
 expires_at: 2026-12-09T17:01:51.878Z
+community: "Mississauga Commuters"
 ---
 
 Mississauga Festival of Trees, Dec 4–13, 2026, Fri 5:30–10:30 PM, Sat–Sun 10:00 AM–5:00 PM, Small Arms Inspection Building, 1352 Lakeshore Road East, pay what you can

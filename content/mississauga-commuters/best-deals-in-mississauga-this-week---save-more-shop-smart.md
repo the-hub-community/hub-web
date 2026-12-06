@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: wiki
 title: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
@@ -10,37 +10,27 @@ marketplace_category: local-deal
 expires_at: 2026-12-11T23:59:59Z
 
 date: 2026-12-04T16:23:55.164Z
+content_type: wiki
+community: "mississauga-commuters"
+last_verified: 2026-12-05
+summary: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 ---
 
-# Best Deals in Mississauga This Week - Save More, Shop Smart
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec2-img0-electronics.jpg" alt="Electronics on sale this week" %}
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec3-img0-fashion.jpg" alt="Fashion on sale this week" %}
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec1-img0-groceries.jpg" alt="Groceries on sale this week" %}
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec4-img0-food.jpg" alt="Food on sale this week" %}
 
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-<div class="lh-align-center"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec2-img0-electronics.jpg" alt="Electronics on sale this week" title="Electronics on sale this week" class="lh-fluid-img">
-</figure></div>
-<div class="lh-align-center"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec3-img0-fashion.jpg" alt="Fashion on sale this week" title="Fashion on sale this week" class="lh-fluid-img">
-</figure></div>
-<div class="lh-align-center"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec1-img0-groceries.jpg" alt="Groceries on sale this week" title="Groceries on sale this week" class="lh-fluid-img">
-</figure></div>
-<div class="lh-align-center"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec4-img0-food.jpg" alt="Food on sale this week" title="Food on sale this week" class="lh-fluid-img">
-</figure></div>
-<div class="lh-text">
 Last checked: Dec 4, 2026. Black Friday and Cyber Monday are over — these are the live post-Black Friday and day-to-day deals this week.
 
-**TOP PICKS THIS WEEK**
+## TOP PICKS THIS WEEK
 
 - Milwaukee M12 2.0Ah battery — **Save $** 80 (74% off) at Home Depot
 
 - Sony WH-CH720N noise-cancelling headphones — S **ave $132 (53% off) at Amazon Canada**
 - Nespresso Vertuo Next coffee maker **— Save $135 (54% off) at Canadian Tire**
 
-**ELECTRONICS**
+## ELECTRONICS
 
 - Samsung 65" U7900H 4K UHD Smart TV **— $499.99, save $300, Best Buy, checked Dec 4**
 - **Samsung 65" M82H 4K Mini-LED Smart TV — $799.99, save $400, Best Buy, checked Dec 4**
@@ -87,14 +77,14 @@ FASHION
 - **Mark's — up to 60% off apparel and footwear, ends Dec 7**
 - Mark's — 40% off men's sweaters and sweatshirts, door crasher, ends Dec 5
 
-**FOOD**
+## FOOD
 
 - **McDonald's app — free medium fries with a $1+ purchase, once a week, through Dec 31, 2026**
 - McDonald's app — $2 breakfast sandwich, once a week, through Dec 31, 2026
 
-**LAPTOPS AND TABLETS - UNDER $2000 AFTER DEAL**
+## LAPTOPS AND TABLETS - UNDER $2000 AFTER DEAL
 
-**All prices in CAD, after deal, before tax.**
+## All prices in CAD, after deal, before tax.
 
 - **HP OmniBook 5 OLED 14-inch Copilot+ PC, Core Ultra 5 322, 16GB, 512GB — $1,249.99, was $1,499.99, save $250, Costco, to Dec 20**
 - HP OmniBook 3 16-inch touchscreen, 16GB, 512GB — $1,049.99, save $400, Costco, to Dec 20
@@ -103,16 +93,16 @@ FASHION
 - **ASUS Vivobook 15, Core 5 320, 16GB, 512GB — $849.99, save $450, Best Buy, checked Dec 4**
 - Lenovo ThinkPad E14 Gen 7 14-inch, Core Ultra 7 258V, 32GB, 1TB — $1,769.99, save $1,080, Best Buy, checked Dec 4
 
-**LIQUIDATION DEALS - GTA**
+## LIQUIDATION DEALS - GTA
 
 - **2XU Pop-Up Warehouse Sale — up to 90% off compression, running and triathlon apparel, Dec 4-6, Venture X Heartland, 600 Matheson Blvd W, Unit 5, Mississauga; Fri Dec 4 5:30-9:30 PM, Sat Dec 5 9:30 AM-5:30 PM, Sun Dec 6 10 AM-5 PM, in person only, all sales final**
 - 📍 2XU Pop-Up Warehouse Sale, 600 Matheson Blvd W, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga](https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga)
 - **$10 Shoe and Clothing Warehouse Sale — Dec 8-13, International Centre Hall 6, 6900 Airport Rd, Mississauga**
 -
 
-📍 International Centre Hall 6, 6900 Airport Rd, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=International+Centre%2C+6900+Airport+Rd%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=International+Centre%2C+6900+Airport+Rd%2C+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=International+Centre%2C+6900+Airport+Rd%2C+Mississauga](https://maps.apple.com/?daddr=International+Centre%2C+6900+Airport+Rd%2C+Mississauga)
+daddr=International+Centre%2C+6900+Airport+Rd%2C+Mississauga)
 
-**FLIPP OFFERS - MISSISSAUGA FLYERS THIS WEEK**
+## FLIPP OFFERS - MISSISSAUGA FLYERS THIS WEEK
 
 - **No Frills — flyer Dec 3-9 — [https://flyerseek.com/no-frills-weekly-flyer-on/](https://flyerseek.com/no-frills-weekly-flyer-on/)**
 - **Food Basics — flyer Dec 3-9 — [https://flyerseek.com/food-basics-flyer/](https://flyerseek.com/food-basics-flyer/)**
@@ -136,10 +126,3 @@ STORE DIRECTIONS
 - 📍 Real Canadian Superstore, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Real+Canadian+Superstore+Mississauga](https://maps.apple.com/?daddr=Real+Canadian+Superstore+Mississauga)
 - 📍 Mark's, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Marks+Mississauga](https://maps.apple.com/?daddr=Marks+Mississauga)
 - 📍 McDonald's, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga](https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=McDonalds+Mississauga](https://maps.apple.com/?daddr=McDonalds+Mississauga)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>

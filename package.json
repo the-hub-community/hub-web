@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "minify:site": "node scripts/minify-site.js"
+    "minify:site": "node scripts/minify-site.js",
+    "format:wiki": "node scripts/format-wiki-pages.mjs --all",
+    "lint:wiki": "node scripts/lint-wiki-pages.mjs --all"
   },
   "devDependencies": {
     "clean-css": "^5.3.3",

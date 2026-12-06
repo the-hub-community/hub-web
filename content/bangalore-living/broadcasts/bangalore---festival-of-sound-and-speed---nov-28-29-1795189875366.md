@@ -9,6 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-20T15:51:16.334Z
+community: "Bangalore Living"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 Festival of Sound and Speed — Sat Nov 28–Sun Nov 29, 2026, 4:00 PM Sat to 10:00 PM Sun, District Arena @ Terraform, Yelahanka, INR 2,500 onwards

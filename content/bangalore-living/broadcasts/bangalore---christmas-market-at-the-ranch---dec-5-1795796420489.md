@@ -9,7 +9,8 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-27T16:20:21.204Z
-expires_at: 2026-12-02T16:20:21.204Z
+expires_at: 2026-12-06T23:59:59Z
+community: "Bangalore Living"
 ---
 
 Christmas Market at the Ranch — Sat Dec 5, 2026, 12:30–10:00 PM, Big Banyan Vineyard, Bengaluru

@@ -10,6 +10,7 @@ notice_category: "other"
 
 date: 2026-12-04T17:02:39.801Z
 expires_at: 2026-12-09T17:02:39.801Z
+community: "Pune Living"
 ---
 
 Raghav Chaitanya Live in Concert, Sat Dec 5, 2026, 7:30 PM, Pandit Farms, Karve Nagar, INR 499–1,000

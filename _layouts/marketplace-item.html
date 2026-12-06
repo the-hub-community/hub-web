@@ -80,7 +80,7 @@ layout: default
   {% assign cta_label = "Ask to borrow or share" %}
 {% endif %}
 
-<div class="detail-shell">
+
 
   <nav class="detail-breadcrumb" aria-label="Breadcrumb">
     <a href="{{ site.baseurl }}/">Home</a>
@@ -92,29 +92,29 @@ layout: default
     <span style="color:var(--on-surface);font-weight:600;">{{ page.title }}</span>
   </nav>
 
-  <div class="detail-grid">
+  
 
     <!-- Gallery -->
-    <div class="detail-gallery">
-      <div class="detail-gallery__hero{% if primary_image == '' %} is-empty{% endif %}">
+    
+      
         {% if primary_image != "" %}
-          <img id="detailHeroImg" src="{{ primary_image | relative_url }}" alt="{{ page.title | escape }}" tabindex="0" aria-label="Listing photo. Use left and right arrow keys to browse photos.">
+          {% include media-figure.html src="{{ primary_image | relative_url }}" alt="{{ page.title | escape }}" %}
         {% else %}
           {% include empty-state.html category=page.category label="Photos coming soon" %}
         {% endif %}
 
-        <div class="detail-gallery__hero-badges">
+        
           {% if is_sold %}
             <span class="mp-badge mp-badge--sold">Sold</span>
           {% endif %}
           {% if page.verified %}
             <span class="mp-badge mp-badge--verified"><i class="fa-solid fa-circle-check"></i> Verified Neighbor</span>
           {% endif %}
-        </div>
-      </div>
+        
+      
 
       {% if image_count > 1 %}
-      <div class="detail-gallery__thumbs" id="detailThumbs" role="group" aria-label="Listing photos">
+      
         {% assign idx = 0 %}
         {% for img in images %}
           {% assign clean = img | strip %}
@@ -124,85 +124,84 @@ layout: default
                     data-src="{{ clean | relative_url }}"
                     aria-label="Show photo {{ idx | plus: 1 }} of {{ image_count }}"
                     aria-pressed="{% if idx == 0 %}true{% else %}false{% endif %}">
-              <img src="{{ clean | relative_url }}" alt="Thumbnail {{ idx | plus: 1 }}">
+              {% include media-figure.html src="{{ clean | relative_url }}" alt="Thumbnail {{ idx | plus: 1 }}" %}
             </button>
             {% assign idx = idx | plus: 1 %}
           {% endif %}
         {% endfor %}
-      </div>
+      
       {% endif %}
-    </div>
+    
 
     <!-- Info panel -->
-    <div class="detail-info">
+    
 
-      <h1 class="detail-title">{{ page.title }}</h1>
+      
 
-      <div class="detail-meta-row">
+      
         <span>Posted {{ page.date | date: "%b %-d" }}</span>
         <span>{{ page.target_community | default: page.condo | default: "General" }}</span>
         <span>{{ page.category | default: "General" }}</span>
-      </div>
+      
 
       {% comment %}
       Strip leading h1 from rendered content, then only render description
       if there's actual text left over.
       {% endcomment %}
       {% assign clean_content = content %}
-      {% if clean_content contains '<h1>' %}
-        {% assign h1_parts = clean_content | split: '</h1>' %}
+      {% if clean_content contains '' %}
         {% assign clean_content = h1_parts | slice: 1, h1_parts.size | join: '</h1>' %}
       {% endif %}
 
       {% assign content_stripped = clean_content | strip_html | strip %}
       {% if content_stripped != '' %}
-      <div class="detail-description">
+      
         {{ clean_content }}
-      </div>
+      
       {% endif %}
 
       {% if is_borrow_lend %}
-      <div class="detail-price-card detail-price-card--borrow">
-              <span class="detail-price-card__label" data-i18n="marketplace_ui.borrow_badge">Borrow &amp; Lend</span>
-              <div class="detail-price-card__value" data-i18n="marketplace_ui.free_to_borrow">Free to borrow</div>
+      
+              <span class="detail-price-card__label" data-i18n="marketplace_ui.borrow_badge">Borrow & Lend</span>
+              Free to borrow
               <span class="detail-price-card__hint" data-i18n="marketplace_ui.arrange_sharing">Contact your neighbor to arrange sharing.</span>
-      </div>
+      
       {% elsif has_listing_price %}
-      <div class="detail-price-card">
+      
         <span class="detail-price-card__label">Community Price</span>
-        <div class="detail-price-card__value">${{ listing_price }}<span>CAD</span></div>
-        <span class="detail-price-card__hint">Fair value · <strong>no fees</strong> on The Hub Community</span>
-      </div>
+        ${{ listing_price }}<span>CAD</span>
+        <span class="detail-price-card__hint">Fair value · **no fees** on The Hub Community</span>
+      
       {% endif %}
 
       {% if page.loan_terms and page.loan_terms != '' %}
-      <div class="detail-loan-terms">
-        <strong data-i18n="marketplace_ui.borrowing_details">Borrowing details</strong>
-        <p>{{ page.loan_terms | escape }}</p>
-      </div>
+      
+        <strong data-i18n="marketplace_ui.borrowing_details">Borrowing details**
+        {{ page.loan_terms | escape }}
+
+      
       {% endif %}
 
-     <div class="detail-seller-card">
-      <div class="detail-seller-card__avatar">{{ raw_contact | default: "?" | slice: 0 | upcase }}</div>
-      <div class="detail-seller-card__body">
-        <p class="detail-seller-card__name">
+     
+      {{ raw_contact | default: "?" | slice: 0 | upcase }}
+      
+        
           {{ raw_contact | default: "Community Member" }}
-        </p>
+
+
         <span class="detail-seller-card__meta">Resident</span>
-      </div>
-    </div>
+      
+    
 
 
 
       {% if is_borrow_lend %}
-        <div class="detail-borrow-status{% if is_borrowed %} is-borrowed{% endif %}"
-          data-borrow-status="{% if is_borrowed %}borrowed{% else %}available{% endif %}"
-          role="status">
+        
           <strong data-borrow-availability data-i18n="{% if is_borrowed %}marketplace_ui.currently_borrowed{% else %}marketplace_ui.available_to_borrow{% endif %}">
             {% if is_borrowed %}Currently borrowed{% else %}Available to borrow{% endif %}
-          </strong>
+          **
           <span>Contact owner to arrange borrowing.</span>
-        </div>
+        
         {% unless is_sold %}
         <a href="{{ cta_href }}" class="detail-cta">
           <i class="{{ cta_icon }}" aria-hidden="true"></i>
@@ -210,10 +209,10 @@ layout: default
         </a>
         {% endunless %}
       {% elsif is_sold %}
-        <div class="detail-sold-notice" role="status">
+        
           <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
           This listing is marked sold.
-        </div>
+        
       {% else %}
         <a href="{{ cta_href }}" class="detail-cta">
           <i class="{{ cta_icon }}"></i>
@@ -226,7 +225,8 @@ layout: default
       {% unless is_sold %}
       <details class="detail-owner-tools">
         <summary>{% if is_borrow_lend %}Listing owner tools{% else %}Seller tools{% endif %}</summary>
-        <p>{% if is_borrow_lend %}Use your private listing key to set this item as available or borrowed. Updates publish directly.{% else %}Use your private listing key to mark this item sold. Updates publish directly.{% endif %}</p>
+        {% if is_borrow_lend %}Use your private listing key to set this item as available or borrowed. Updates publish directly.{% else %}Use your private listing key to mark this item sold. Updates publish directly.{% endif %}
+
         <form class="detail-owner-tools__form"
           data-page-key="{{ page.page_key | escape }}"
           data-title="{{ page.title | escape }}"
@@ -235,10 +235,10 @@ layout: default
           data-current-status="{{ page.listing_status | default: 'available' | escape }}">
           <label for="listingManagementCode" data-i18n="marketplace_ui.owner_key">Private listing key</label>
           <input id="listingManagementCode" name="management_token" type="password" inputmode="text" autocomplete="off" minlength="16" maxlength="128" required>
-          <div class="detail-owner-tools__code-actions">
+          
             <button type="button" class="btn btn--secondary btn--sm" data-show-management-code>Show code</button>
             <button type="button" class="btn btn--secondary btn--sm" data-copy-management-code>Copy code</button>
-          </div>
+          
           {% if is_borrow_lend %}
           <label for="listingBorrowStatus">Item status</label>
           <select id="listingBorrowStatus" name="marketplace_status" required>
@@ -250,37 +250,38 @@ layout: default
           <input type="hidden" name="marketplace_status" value="sold">
           <button type="submit" class="btn btn--secondary">Mark as sold</button>
           {% endif %}
-          <p class="detail-owner-tools__message" role="status" hidden></p>
+
+
         </form>
       </details>
       {% endunless %}
 
-      <div class="ugc-report-wrap ugc-report-wrap--detail">
+      
         <button type="button" class="report-content-btn" aria-label="Report this listing">
           <i class="fa-solid fa-flag"></i>
           Report Listing
         </button>
-      </div>
+      
 
-    </div>
-  </div>
+    
+  
 
   {% assign reaction_content_id = page.page_key | default: page.url | slugify %}
   {% assign reaction_community_key = page.community_key | default: page.target_community | default: page.condo | default: "general" | slugify %}
   {% include page-reactions.html reaction_type="marketplace" community_key=reaction_community_key content_id=reaction_content_id %}
 
   {% if page.community_key and page.page_key %}
-  <div class="comments-shell">
-    <div class="comments-shell__col comments-shell__col--list">
+  
+    
       {% include comments-list.html %}
-    </div>
-    <div class="comments-shell__col comments-shell__col--form">
+    
+    
       {% include comment-form.html %}
-    </div>
-  </div>
+    
+  
   {% endif %}
 
-</div>
+
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {

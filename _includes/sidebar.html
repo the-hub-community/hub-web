@@ -5,7 +5,7 @@
         <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-solid fa-house"></i></span>
         <span class="sidebar-nav__label-text">Stream</span>
       </a>
-      <a href="{{ '/general/daily-updates.html' | relative_url }}" class="sidebar-nav__item{% if page.url contains 'daily-updates' %} is-active{% endif %}"{% if page.url contains 'daily-updates' %} aria-current="page"{% endif %}>
+      <a href="{{ '/news.html' | relative_url }}" class="sidebar-nav__item{% if page.url contains 'daily-updates' or page.url contains 'news.html' %} is-active{% endif %}"{% if page.url contains 'daily-updates' or page.url contains 'news.html' %} aria-current="page"{% endif %}>
         <span class="sidebar-nav__icon" aria-hidden="true"><i class="fa-regular fa-newspaper"></i></span>
         <span class="sidebar-nav__label-text">Daily News</span>
       </a>

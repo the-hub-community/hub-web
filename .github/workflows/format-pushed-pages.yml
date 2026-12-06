@@ -1,0 +1,86 @@
+name: Format pushed wiki pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**/*.md"
+      - "content/**/*.html"
+      - "_pros/**/*.md"
+      - "marketplace/**/*.md"
+      - "_posts/**"
+  pull_request:
+    paths:
+      - "content/**/*.md"
+      - "content/**/*.html"
+      - "_pros/**/*.md"
+      - "marketplace/**/*.md"
+      - "_posts/**"
+  workflow_dispatch:
+    inputs:
+      target_paths:
+        description: "Optional changed paths or --all"
+        required: false
+        default: "--all"
+
+concurrency:
+  group: wiki-format-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      - name: Detect changed content files
+        id: changed
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --name-only "origin/${{ github.base_ref }}" "${{ github.sha }}" -- content _pros marketplace _posts > changed.txt
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- content _pros marketplace _posts > changed.txt
+          else
+            echo "${{ inputs.target_paths }}" > changed.txt
+          fi
+          tr '\n' ' ' < changed.txt
+      - name: Format
+        run: |
+          if grep -qx -- "--all" changed.txt; then
+            node scripts/format-wiki-pages.mjs --all
+          else
+            node scripts/format-wiki-pages.mjs $(cat changed.txt)
+          fi
+      - name: Lint
+        run: |
+          if grep -qx -- "--all" changed.txt; then
+            node scripts/lint-wiki-pages.mjs --all
+          else
+            node scripts/lint-wiki-pages.mjs $(cat changed.txt)
+          fi
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - run: bundle exec jekyll build
+      - name: Commit push formatting
+        if: github.event_name == 'push'
+        run: |
+          git diff --quiet || {
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content _pros marketplace _posts
+            git diff --cached --quiet || git commit -m "chore(wiki): auto-format pushed content pages [skip ci]"
+            git push
+          }

@@ -8,6 +8,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-13T16:25:22.455Z
+community: "Mississauga Commuters"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 Deal ending soon in Mississauga. Information only.

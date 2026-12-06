@@ -1,0 +1,10 @@
+<figure class="wiki-video" markdown="0">
+  <div class="wiki-video__frame">
+    {% if include.provider == "youtube" %}
+    <iframe src="https://www.youtube.com/embed/{{ include.id }}" title="{{ include.title | default: 'Video' | escape }}" loading="lazy" allowfullscreen></iframe>
+    {% else %}
+    <iframe src="{{ include.src }}" title="{{ include.title | default: 'Video' | escape }}" loading="lazy" allowfullscreen></iframe>
+    {% endif %}
+  </div>
+  {% if include.caption or include.title %}<figcaption>{{ include.caption | default: include.title }}</figcaption>{% endif %}
+</figure>

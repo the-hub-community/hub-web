@@ -9,6 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-20T15:49:22.629Z
+community: "Mississauga Commuters"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 Christmas in the Village (Clarkson) — Thu Nov 26, 2026, 5:00–8:00 PM, Clarkson Community Church, 1880 Lakeshore Rd W, Free

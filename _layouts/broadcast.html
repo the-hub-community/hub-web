@@ -3,7 +3,6 @@ layout: default
 ---
 
 {% assign alert_urgency = page.urgency | default: 'medium' %}
-
 {% case alert_urgency %}
   {% when 'critical' %}{% assign urgency_label = 'Critical alert' %}
   {% when 'high' %}{% assign urgency_label = 'Urgent notice' %}
@@ -12,35 +11,26 @@ layout: default
 {% endcase %}
 
 <article class="broadcast-page" data-urgency="{{ alert_urgency }}" data-content-type="broadcast" data-created-at="{{ page.date | date_to_xmlschema }}" data-expires-at="{{ page.expires_at | default: '' }}">
-
   <header class="broadcast-page__hero">
     <div class="broadcast-page__eyebrow">
       <span class="broadcast-page__dot" aria-hidden="true"></span>
       <span>{{ urgency_label }}</span>
     </div>
-
     <h1 class="broadcast-page__title">{{ page.title }}</h1>
-
     <div class="broadcast-page__meta">
-      <span>{{ page.condo }}</span>
+      {% if page.community or page.condo %}<span>{{ page.community | default: page.condo }}</span>{% endif %}
       <span class="broadcast-page__sep">·</span>
       <span>{{ page.date | date: "%B %-d, %Y" }}</span>
     </div>
   </header>
-
-  <div class="broadcast-page__body">
-    {{ content }}
-  </div>
-
+  <div class="broadcast-page__body">{{ content }}</div>
   {% assign reaction_content_id = page.page_key | default: page.submission_id | default: page.url | slugify %}
   {% assign reaction_community_key = page.community_key | default: page.condo | default: "general" | slugify %}
   {% include page-reactions.html reaction_type="broadcast" community_key=reaction_community_key content_id=reaction_content_id %}
-
   <footer class="broadcast-page__footer">
     <a href="{{ site.baseurl }}/content/{{ page.condo | slugify }}/" class="broadcast-page__back">
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span>Back to {{ page.condo }}</span>
     </a>
   </footer>
-
 </article>

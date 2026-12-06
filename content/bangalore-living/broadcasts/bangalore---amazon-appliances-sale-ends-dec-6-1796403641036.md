@@ -10,6 +10,7 @@ notice_category: "other"
 
 date: 2026-12-04T17:00:41.850Z
 expires_at: 2026-12-09T17:00:41.850Z
+community: "Bangalore Living"
 ---
 
 Amazon Blockbuster Deals on Appliances — up to 65% off, ends Dec 6, 2026

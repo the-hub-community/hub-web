@@ -9,7 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-27T16:12:11.166Z
-expires_at: 2026-12-02T16:12:11.166Z
+expires_at: 2026-12-02T23:59:59Z
+community: "Noida Living"
+archived: true
+sitemap: false
 ---
 
 Flipkart Black Friday — Up to 80% off, ends Fri Nov 27, 2026

@@ -8,6 +8,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-15T15:55:41.144Z
+community: "Education & Kids Activities"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 Heads up if you like free learning - NASA is running a free online course, and it comes with a free certificate.

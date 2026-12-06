@@ -8,6 +8,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-13T16:22:37.094Z
+community: "Mississauga Commuters"
+archived: true
+sitemap: false
+expires_at: 2026-11-30T23:59:59Z
 ---
 
 Upcoming events in Mississauga, November 14-21, 2026. Information only.

@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: wiki
 title: "Niagara Falls Winter Festival of Lights 2026–27"
 condo: "gta-events"
 community_key: "comm-gta-events"
@@ -8,16 +8,12 @@ submission_id: "update-mwrvpvwh-e43at57m"
 
 
 date: 2026-11-22T13:35:08.810Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "Niagara Falls Winter Festival of Lights 2026–27"
 ---
 
-# Niagara Falls Winter Festival of Lights 2026–27
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Nov 21, 2026
 
 Canada’s largest free outdoor **light festival** is back — more than **3 million lights**, 75+ displays and **fireworks** over the Falls, every night from **November 14, 2026** to **January 10, 2027**.
@@ -47,7 +43,7 @@ Canada’s largest free outdoor **light festival** is back — more than **3 mil
 - New Year’s Eve, December 31: fireworks at 8:00 PM plus an extra nine-minute show at midnight
   - [https://www.niagaraparks.com/events/winter-festival-of-lights/](https://www.niagaraparks.com/events/winter-festival-of-lights/)
 
-**MORE TO DO**- Weekend entertainment at the **Queen Victoria Park Festival Hub.**
+## MORE TO DO**- Weekend entertainment at the **Queen Victoria Park Festival Hub.
 
 - Live family entertainment
 - Santa visits and roaming performers, Fridays and Saturdays 6:00–8:00 PM, November 14 – December 19
@@ -56,14 +52,8 @@ Canada’s largest free outdoor **light festival** is back — more than **3 mil
 
 **VIDEOS & MORE**- Festival video (Niagara Falls Tourism):
 
-- <div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/XNlE-wlEcsI" title="YouTube video" allowfullscreen></iframe></div></div>
-- Dufferin Islands **light display** walk-through, 2026 season:<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/xMALkB5zYGg" title="YouTube video" allowfullscreen></iframe></div></div>
+{% include video-embed.html provider="youtube" id="XNlE-wlEcsI" title="Video" %}
+
+- - Dufferin Islands **light display** walk-through, 2026 season:{% include video-embed.html provider="youtube" id="xMALkB5zYGg" title="Video" %}
 - **Facebook** reel — Winter Festival of Lights:
   - [https://www.facebook.com/reel/1183165877703061/](https://www.facebook.com/reel/1183165877703061/)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>

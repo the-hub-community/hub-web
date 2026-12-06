@@ -9,7 +9,10 @@ urgency: "medium"
 notice_category: "other"
 
 date: 2026-11-27T16:18:51.068Z
-expires_at: 2026-12-02T16:18:51.068Z
+expires_at: 2026-12-02T23:59:59Z
+community: "Pune Living"
+archived: true
+sitemap: false
 ---
 
 Shri Mataji Nirmala Devi Festival of Music — Sun Nov 29, 2026, 5:00 PM, AnnaBhau Sathe Hall, Pune
