@@ -125,7 +125,10 @@ sitemap: false
 
 <script id="community-data" type="application/json">
 [
-    {% assign community_indices = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | sort: "condo" %}
+    {% assign content_pages = site.pages | where_exp: "p", "p.path contains 'content/'" %}
+    {% assign markdown_index_pages = content_pages | where: "name", "index.md" %}
+    {% assign html_index_pages = content_pages | where: "name", "index.html" %}
+    {% assign community_indices = markdown_index_pages | concat: html_index_pages | sort: "condo" %}
     {% for community in community_indices %}
     {% assign path_parts = community.path | split: '/' %}
     {% assign folder_slug = path_parts[1] %}

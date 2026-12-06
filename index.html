@@ -221,7 +221,14 @@ saved_view: false
 <script type="application/json" id="civicSeedData">
 {
   "hubs": [
-    {% assign hub_pages = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | where_exp: "p", "p.wiki_category == nil or p.wiki_category == ''" | where_exp: "p", "p.content_kind == nil or p.content_kind != 'event-roundup'" | sort: "title" %}
+    {% assign content_pages = site.pages | where_exp: "p", "p.path contains 'content/'" %}
+    {% assign markdown_index_pages = content_pages | where: "name", "index.md" %}
+    {% assign html_index_pages = content_pages | where: "name", "index.html" %}
+    {% assign index_pages = markdown_index_pages | concat: html_index_pages %}
+    {% assign uncategorized_nil_pages = index_pages | where_exp: "p", "p.wiki_category == nil" %}
+    {% assign uncategorized_empty_pages = index_pages | where_exp: "p", "p.wiki_category == ''" %}
+    {% assign uncategorized_pages = uncategorized_nil_pages | concat: uncategorized_empty_pages %}
+    {% assign hub_pages = uncategorized_pages | where_exp: "p", "p.content_kind != 'event-roundup'" | sort: "title" %}
     {% for hub in hub_pages %}
       {% assign seed_hub_id = hub.community_key | default: hub.title | slugify | prepend: 'comm-' | replace: 'comm-comm-', 'comm-' %}
       {% assign seed_hub_name = hub.condo | default: hub.title %}
@@ -238,7 +245,8 @@ saved_view: false
       {"id":"{{ seed_hub_id }}","name":"{{ seed_hub_name | escape }}","url":{{ hub.url | relative_url | jsonify }},"purpose":"{{ hub.tagline | default: 'Local updates and shared community knowledge.' | escape }}","type":"{{ hub.hub_type | default: 'regional' }}","category":"{{ seed_hub_category }}"{% if seed_hub_members > 0 %},"members":{{ seed_hub_members }}{% endif %}}{% unless forloop.last %},{% endunless %}
     {% endfor %}
     {% assign seed_travel_hub_exists = hub_pages | where: "community_key", "comm-travel-community" | size %}
-    {% assign seed_general_hub_exists = hub_pages | where_exp: "hub", "hub.community_key == 'comm-general' or hub.title == 'General'" | size %}
+    {% assign seed_general_hub_exists = hub_pages | where: "community_key", "comm-general" | size %}
+    {% assign seed_general_title_exists = hub_pages | where: "title", "General" | size %}
     {% assign seed_hub_separator = false %}
     {% if hub_pages.size > 0 %}{% assign seed_hub_separator = true %}{% endif %}
     {% if seed_travel_hub_exists == 0 %}
@@ -246,7 +254,7 @@ saved_view: false
       {"id":"comm-travel-community","name":"Travel & Itineraries","url":{{ '/content/canadian-rockies-family-adventure/' | relative_url | jsonify }},"purpose":"Travel planning and shared itineraries.","type":"interest","category":"travel"}
       {% assign seed_hub_separator = true %}
     {% endif %}
-    {% if seed_general_hub_exists == 0 %}
+    {% if seed_general_hub_exists == 0 and seed_general_title_exists == 0 %}
       {% if seed_hub_separator %},{% endif %}
       {"id":"comm-general","name":"General","url":{{ '/communities.html' | relative_url | jsonify }},"purpose":"General community listings and local updates.","type":"regional","category":"more"}
     {% endif %}
@@ -310,7 +318,12 @@ saved_view: false
     {% endfor %}
   ],
   "wikis": [
-    {% assign wiki_guides = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.wiki_category != nil and p.wiki_category != ''" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | sort: "title" %}
+    {% assign content_pages = site.pages | where_exp: "p", "p.path contains 'content/'" %}
+    {% assign markdown_index_pages = content_pages | where: "name", "index.md" %}
+    {% assign html_index_pages = content_pages | where: "name", "index.html" %}
+    {% assign index_pages = markdown_index_pages | concat: html_index_pages %}
+    {% assign categorized_pages = index_pages | where_exp: "p", "p.wiki_category != nil" | where_exp: "p", "p.wiki_category != ''" %}
+    {% assign wiki_guides = categorized_pages | sort: "title" %}
     {% for guide in wiki_guides %}
       {% assign wiki_title_lower = guide.title | downcase %}
       {% assign wiki_feed_category = 'more' %}

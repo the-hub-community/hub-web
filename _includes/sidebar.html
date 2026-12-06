@@ -43,12 +43,14 @@
       </a>
     </div>
 
-    {% assign directory_hubs = site.pages
-      | where_exp: "p", "p.path contains 'content/'"
-      | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'"
-      | where_exp: "p", "p.wiki_category == nil or p.wiki_category == ''"
-      | where_exp: "p", "p.content_kind == nil or p.content_kind != 'event-roundup'"
-      | sort: "title" %}
+    {% assign content_pages = site.pages | where_exp: "p", "p.path contains 'content/'" %}
+    {% assign markdown_index_pages = content_pages | where: "name", "index.md" %}
+    {% assign html_index_pages = content_pages | where: "name", "index.html" %}
+    {% assign index_pages = markdown_index_pages | concat: html_index_pages %}
+    {% assign uncategorized_nil_pages = index_pages | where_exp: "p", "p.wiki_category == nil" %}
+    {% assign uncategorized_empty_pages = index_pages | where_exp: "p", "p.wiki_category == ''" %}
+    {% assign uncategorized_pages = uncategorized_nil_pages | concat: uncategorized_empty_pages %}
+    {% assign directory_hubs = uncategorized_pages | where_exp: "p", "p.content_kind != 'event-roundup'" | sort: "title" %}
     <div class="sidebar-nav__group sidebar-nav__group--communities">
       <span class="sidebar-nav__label">Local chapters</span>
       {% for hub in directory_hubs %}

@@ -87,7 +87,10 @@ sitemap: false
           <label data-i18n="list_service.target_community">Target Community</label>
           <select name="condo" id="marketplaceCommunitySelect" required class="modern-input">
             <option value="General" data-community-key="" data-i18n="list_service.general_all_hubs">General (All Hubs)</option>
-            {% assign community_indices = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" %}
+            {% assign content_pages = site.pages | where_exp: "p", "p.path contains 'content/'" %}
+            {% assign markdown_index_pages = content_pages | where: "name", "index.md" %}
+            {% assign html_index_pages = content_pages | where: "name", "index.html" %}
+            {% assign community_indices = markdown_index_pages | concat: html_index_pages %}
             {% for community in community_indices %}
               {% assign path_parts = community.path | split: '/' %}
               {% assign folder_slug = path_parts[1] %}

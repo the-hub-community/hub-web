@@ -235,7 +235,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (select) {
     const communities = [
-      {% assign community_indices = site.pages | where_exp: "p", "p.path contains 'content/'" | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'" | sort: "condo" %}
+      {% assign content_pages = site.pages | where_exp: "p", "p.path contains 'content/'" %}
+      {% assign markdown_index_pages = content_pages | where: "name", "index.md" %}
+      {% assign html_index_pages = content_pages | where: "name", "index.html" %}
+      {% assign community_indices = markdown_index_pages | concat: html_index_pages | sort: "condo" %}
       {% for c in community_indices %}
         { slug: {{ c.path | split: '/' | slice: 1 | first | jsonify }}, name: {{ c.condo | default: c.title | jsonify }} }{% unless forloop.last %},{% endunless %}
       {% endfor %}

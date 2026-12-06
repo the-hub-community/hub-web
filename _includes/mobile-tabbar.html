@@ -11,11 +11,10 @@
     <span>Home</span>
   </a>
 
-{% assign first_community = site.pages
-   | where_exp: "p", "p.path contains 'content/'"
-   | where_exp: "p", "p.name == 'index.md' or p.name == 'index.html'"
-   | sort: "title"
-   | first %}
+{% assign content_pages = site.pages | where_exp: "p", "p.path contains 'content/'" %}
+{% assign markdown_index_pages = content_pages | where: "name", "index.md" %}
+{% assign html_index_pages = content_pages | where: "name", "index.html" %}
+{% assign first_community = markdown_index_pages | concat: html_index_pages | sort: "title" | first %}
 
 {% assign wiki_href = '/submit.html' %}
 {% if current_condo %}
