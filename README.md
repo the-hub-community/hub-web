@@ -104,6 +104,9 @@ Page content is organized under:
 - `_includes/pages/404-content.html`
 - `_includes/pages/success-content.html`
 
+Cloudflare Workers serves `404.html` for missing routes and preserves the 404
+status through the `assets.not_found_handling` setting in `wrangler.toml`.
+
 ## Local Development
 
 Install dependencies:
