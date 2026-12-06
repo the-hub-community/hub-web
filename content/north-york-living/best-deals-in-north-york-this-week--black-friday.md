@@ -18,11 +18,6 @@ summary: "Best Deals in North York This Week — Black Friday"
 
 Last checked: Dec 4, 2026. Black Friday and Cyber Monday are over — these are the live post-Black Friday and day-to-day deals this week.
 
-
-
-
-
-
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec2-img0-electronics.jpg" alt="Electronics on sale in North York" %}
 
 ## TOP PICKS THIS WEEK
@@ -30,13 +25,6 @@ Last checked: Dec 4, 2026. Black Friday and Cyber Monday are over — these are 
 - **Milwaukee M12 2.0Ah battery — Save $80 (74% off) at Home Depot**
 - **Sony WH-CH720N noise-cancelling headphones — Save $132 (53% off) at Amazon Canada**
 - **Nespresso Vertuo Next coffee maker — Save $135 (54% off) at Canadian Tire**
-
-
-
-
-
-
-
 
 ## ELECTRONICS
 
@@ -51,13 +39,6 @@ Last checked: Dec 4, 2026. Black Friday and Cyber Monday are over — these are 
 - Dyson V9 Motorbar cordless stick vacuum — **$399.99** , **Canadian Tire** , Dec 3-10
 - Apple AirPods 3 wireless earbuds — **$169.99** , **Canadian Tire** , Dec 3-10
 
-
-
-
-
-
-
-
 ## HOME DEPOT (Black Friday collection ends Dec 9)
 
 - Milwaukee M12 REDLITHIUM 2.0Ah compact battery — **$28, was $108, 74% off** , **Home Depot** , to Dec 9
@@ -71,13 +52,6 @@ Last checked: Dec 4, 2026. Black Friday and Cyber Monday are over — these are 
 - DEWALT FLEXVOLT 9.0Ah battery and charger kit — **$398, free FLEXVOLT tool** , **Home Depot** , free-tool offer to Jan 27, 2027
 - Buy an eligible Milwaukee M18 or RYOBI ONE+ battery or combo kit, **get a qualifying tool free** , **Home Depot** , free-tool offers to Jan 27, 2027
 
-
-
-
-
-
-
-
 ## MALL HOURS · DECEMBER
 
 - Yorkdale — Mon-Sat 9:30 AM-9:30 PM, Sun 10 AM-7 PM (holiday hours)
@@ -87,13 +61,6 @@ Last checked: Dec 4, 2026. Black Friday and Cyber Monday are over — these are 
 - daddr=Yorkdale+Shopping+Centre%2C+3401+Dufferin+St%2C+Toronto)
 - daddr=CF+Fairview+Mall%2C+1800+Sheppard+Ave+E%2C+Toronto)
 - daddr=CF+Shops+at+Don+Mills%2C+1090+Don+Mills+Rd%2C+Toronto)
-
-
-
-
-
-
-
 
 ## LAPTOPS AND TABLETS - UNDER $2000 AFTER DEAL
 
@@ -105,11 +72,6 @@ All prices in CAD, after deal, before tax.
 - Apple iPad Air 11-inch, 256GB, M4 — **$998.99, was $1,198.99, save $200** , **Costco** , Nov 30-Dec 6
 - ASUS Vivobook 15, Core 5 320, 16GB, 512GB — **$849.99, save $450** , **Best Buy** , checked Dec 4
 - Lenovo ThinkPad E14 Gen 7 14-inch, Core Ultra 7 258V, 32GB, 1TB — **$1,769.99, save $1,080** , **Best Buy** , checked Dec 4
-
-
-
-
-
 
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec1-img0-groceries.jpg" alt="Groceries on sale in North York" %}
 
@@ -128,11 +90,6 @@ All prices in CAD, after deal, before tax.
 - **Real Canadian Superstore** — Kraft Dinner — **$1.49** , Dec 3-9
 - **Real Canadian Superstore** — Robin Hood / Five Roses flour 10 kg — **$11.97, save 37%** , Dec 3-9
 
-
-
-
-
-
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec3-img0-fashion.jpg" alt="Fashion deals in North York" %}
 
 ## FASHION
@@ -141,11 +98,6 @@ All prices in CAD, after deal, before tax.
 - **Mark's** — **up to 60% off apparel and footwear** , ends Dec 7
 - **Mark's** — **40% off men's sweaters and sweatshirts** , door crasher, ends Dec 5
 
-
-
-
-
-
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794606253347-sec4-img0-food.jpg" alt="Food deals in North York" %}
 
 ## FOOD
@@ -153,25 +105,13 @@ All prices in CAD, after deal, before tax.
 - **McDonald's app** — **free medium fries with a $1+ purchase** , once a week, through Dec 31, 2026
 - **McDonald's app** — **$2 breakfast sandwich** , once a week, through Dec 31, 2026
 
-
-
-
-
-
-
-
 ## LIQUIDATION DEALS - GTA
 - **2XU Pop-Up Warehouse Sale** — **up to 90% off** compression, running and triathlon apparel, Dec 4-6, Venture X Heartland, 600 Matheson Blvd W, Unit 5, Mississauga; Fri Dec 4 5:30-9:30 PM, Sat Dec 5 9:30 AM-5:30 PM, Sun Dec 6 10 AM-5 PM, in person only, all sales final
-- 📍 2XU Pop-Up Warehouse Sale, 600 Matheson Blvd W, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga](https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga)
+- 📍 2XU Pop-Up Warehouse Sale, 600 Matheson Blvd W, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga](https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga)
 - **$10 Shoe and Clothing Warehouse Sale** — Dec 8-13, International Centre Hall 6, 6900 Airport Rd, Mississauga
 - daddr=International+Centre%2C+6900+Airport+Rd%2C+Mississauga)
-
-
-
-
-
-
-
 
 ## FLIPP OFFERS - NORTH YORK FLYERS THIS WEEK
 
@@ -183,25 +123,38 @@ All prices in CAD, after deal, before tax.
 - Canadian Tire — flyer Dec 3-10 — [https://flyerseek.com/canadian-tire-flyer-weekly-flyer/](https://flyerseek.com/canadian-tire-flyer-weekly-flyer/)
 - Home Depot — Black Friday flyer Nov 26-Dec 9 — [https://flyerseek.com/home-depot-circular/](https://flyerseek.com/home-depot-circular/)
 
-
-
-
-
-
-
-
 ## STORE DIRECTIONS
 
-- 📍 Best Buy, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+North+York](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+North+York](https://maps.apple.com/?daddr=Best+Buy+North+York)
-- 📍 Walmart, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Walmart+North+York](https://www.google.com/maps/dir/?api=1&destination=Walmart+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Walmart+North+York](https://maps.apple.com/?daddr=Walmart+North+York)
-- 📍 Canadian Tire, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+North+York](https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Canadian+Tire+North+York](https://maps.apple.com/?daddr=Canadian+Tire+North+York)
-- 📍 Home Depot, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Home+Depot+North+York](https://www.google.com/maps/dir/?api=1&destination=Home+Depot+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Home+Depot+North+York](https://maps.apple.com/?daddr=Home+Depot+North+York)
-- 📍 Costco, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Costco+North+York](https://www.google.com/maps/dir/?api=1&destination=Costco+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Costco+North+York](https://maps.apple.com/?daddr=Costco+North+York)
-- 📍 No Frills, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No+Frills+North+York](https://www.google.com/maps/dir/?api=1&destination=No+Frills+North+York) — Apple Maps: [https://maps.apple.com/?daddr=No+Frills+North+York](https://maps.apple.com/?daddr=No+Frills+North+York)
-- 📍 Food Basics, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Food+Basics+North+York](https://www.google.com/maps/dir/?api=1&destination=Food+Basics+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Food+Basics+North+York](https://maps.apple.com/?daddr=Food+Basics+North+York)
-- 📍 Loblaws, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Loblaws+North+York](https://www.google.com/maps/dir/?api=1&destination=Loblaws+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Loblaws+North+York](https://maps.apple.com/?daddr=Loblaws+North+York)
-- 📍 Real Canadian Superstore, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+North+York](https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Real+Canadian+Superstore+North+York](https://maps.apple.com/?daddr=Real+Canadian+Superstore+North+York)
-- 📍 Mark’s, North York — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Marks+North+York](https://www.google.com/maps/dir/?api=1&destination=Marks+North+York) — Apple Maps: [https://maps.apple.com/?daddr=Marks+North+York](https://maps.apple.com/?daddr=Marks+North+York)
+- 📍 Best Buy, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+North+York](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+North+York](https://maps.apple.com/?daddr=Best+Buy+North+York)
+- 📍 Walmart, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Walmart+North+York](https://www.google.com/maps/dir/?api=1&destination=Walmart+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Walmart+North+York](https://maps.apple.com/?daddr=Walmart+North+York)
+- 📍 Canadian Tire, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+North+York](https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Canadian+Tire+North+York](https://maps.apple.com/?daddr=Canadian+Tire+North+York)
+- 📍 Home Depot, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Home+Depot+North+York](https://www.google.com/maps/dir/?api=1&destination=Home+Depot+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Home+Depot+North+York](https://maps.apple.com/?daddr=Home+Depot+North+York)
+- 📍 Costco, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Costco+North+York](https://www.google.com/maps/dir/?api=1&destination=Costco+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Costco+North+York](https://maps.apple.com/?daddr=Costco+North+York)
+- 📍 No Frills, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No+Frills+North+York](https://www.google.com/maps/dir/?api=1&destination=No+Frills+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=No+Frills+North+York](https://maps.apple.com/?daddr=No+Frills+North+York)
+- 📍 Food Basics, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Food+Basics+North+York](https://www.google.com/maps/dir/?api=1&destination=Food+Basics+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Food+Basics+North+York](https://maps.apple.com/?daddr=Food+Basics+North+York)
+- 📍 Loblaws, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Loblaws+North+York](https://www.google.com/maps/dir/?api=1&destination=Loblaws+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Loblaws+North+York](https://maps.apple.com/?daddr=Loblaws+North+York)
+- 📍 Real Canadian Superstore, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+North+York](https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Real+Canadian+Superstore+North+York](https://maps.apple.com/?daddr=Real+Canadian+Superstore+North+York)
+- 📍 Mark’s, North York
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Marks+North+York](https://www.google.com/maps/dir/?api=1&destination=Marks+North+York)
+  - Apple Maps: [https://maps.apple.com/?daddr=Marks+North+York](https://maps.apple.com/?daddr=Marks+North+York)
 - 📍 McDonald’s, North York
   - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+North+York](https://www.google.com/maps/dir/?api=1&destination=McDonalds+North+York)
   - Apple Maps: [https://maps.apple.com/?daddr=McDonalds+North+York](https://maps.apple.com/?daddr=McDonalds+North+York)
