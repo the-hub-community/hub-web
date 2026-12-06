@@ -383,7 +383,21 @@
       const byId = new Map(serverPosts
         .filter((post) => !civicSeedIds.has(String(post.id)))
         .map((post) => [post.id, normalizeSeedPost(post)]));
-      posts = posts.map((post) => byId.get(post.id) || post);
+      posts = posts.map((post) => {
+        const serverPost = byId.get(post.id);
+        if (!serverPost) return post;
+
+        const currentSeed = seedPostById.get(String(post.id)) ||
+          seedPostById.get(String(post.pageKey || ""));
+        if (!currentSeed) return serverPost;
+
+        const merged = { ...serverPost, ...currentSeed };
+        ["upvotes", "replies", "replyCount", "saved", "voted", "pinned", "resolved", "canResolve"]
+          .forEach((key) => {
+            if (serverPost[key] !== undefined) merged[key] = serverPost[key];
+          });
+        return normalizeSeedPost(merged);
+      });
       serverPosts.forEach((post) => {
         if (civicSeedIds.has(String(post.id))) return;
         if (!posts.some((item) => item.id === post.id)) posts.unshift(normalizeSeedPost(post));
