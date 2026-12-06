@@ -101,6 +101,17 @@ saved_view: false
       <div id="contextEvents" class="civic-context-list"></div>
       <p class="civic-context-empty" id="contextEventsEmpty" hidden>No upcoming events in this scope.</p>
     </section>
+    <section class="civic-context-section" aria-labelledby="local-weather-title">
+      <header><h2 id="local-weather-title">Local weather</h2></header>
+      <div class="civic-context-location">
+        <p id="weatherStatus" role="status" aria-live="polite">Allow location access to see local weather. Your coordinates will be sent to wttr.in for the weather lookup.</p>
+        <div class="civic-weather" id="weatherResult" hidden>
+          <strong id="weatherTemperature"></strong>
+          <p id="weatherDescription"></p>
+        </div>
+        <button type="button" id="requestWeatherLocationButton">Use my location</button>
+      </div>
+    </section>
     <section class="civic-context-section" aria-labelledby="verified-wikis-title">
       <header><h2 id="verified-wikis-title">Recently verified wikis</h2><a href="{{ '/communities.html#wiki-directory' | relative_url }}">Browse all</a></header>
       <div id="contextWikis" class="civic-context-list"></div>
@@ -282,9 +293,9 @@ saved_view: false
           {% if post_index > 0 %},{% endif %}
           {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"{{ post_feed_type }}","category":"{{ post_feed_category | escape }}","hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Hub Moderator' | escape }}","authorRole":"Hub Moderator","createdAt":"{{ post.date | default: '2026-11-18' | date_to_xmlschema }}","expiresAt":"{{ post.expires_at | default: '' }}","pinnedUntilUtc":"{{ post.pinned_until_utc | default: post.expires_at | default: '' }}","eventEndAt":"{{ post.event_end_at | default: '' }}","effectiveWindow":"{{ post.valid_until | default: '' | escape }}","priority":"{{ post.urgency | default: 'Standard' | escape }}","pinned":{{ post.pinned | default: false | jsonify }},"tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"status":"Active","image":"{{ post.image_url | default: '' | escape }}"{% if post_feed_type == 'listing' %},"listingType":"Local Deals","price":"","pickupArea":"{{ hub_name | escape }}"{% endif %}}
           {% assign post_index = post_index | plus: 1 %}
-        {% elsif post.path contains 'content/' and post.guide_updated == true %}
+        {% elsif post.path contains 'content/' and post.layout == 'wiki' %}
           {% if post_index > 0 %},{% endif %}
-          {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"guide-update","hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Community Steward' | escape }}","createdAt":"{{ post.last_checked | default: post.date | date_to_xmlschema }}","lastVerifiedAt":"{{ post.last_checked | default: post.date | date_to_xmlschema }}","tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"status":"Verified","image":"{{ post.image_url | default: '' | escape }}"}
+          {"id":"{{ post.page_key | default: post.url | slugify }}","pageKey":"{{ post.page_key | default: post.url | slugify }}","pageUrl":{{ post.url | relative_url | jsonify }},"communityKey":"{{ post.community_key | default: hub_id }}","type":"guide-update","hub":"{{ hub_name | escape }}","hubId":"{{ hub_id }}","title":"{{ post.title | escape }}","summary":{% if post.description or post.excerpt %}{{ post.description | default: post.excerpt | markdownify | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% else %}{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip_html | replace: '**', '' | strip_newlines | truncate: 220 | jsonify }}{% endif %},"details":{{ post.content | xml_unescape | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '</', ' </' | strip | jsonify }},"source":{{ post.content | jsonify | replace: '</', '<\/' }},"author":"{{ post.author | default: 'Community Steward' | escape }}","createdAt":"{{ post.last_checked | default: post.date | date_to_xmlschema }}","lastVerifiedAt":"{{ post.last_verified | default: post.last_checked | default: post.date | date_to_xmlschema }}","tags":[{% for tag in post.tags %}"{{ tag | escape }}"{% unless forloop.last %},{% endunless %}{% endfor %}],"upvotes":0,"replies":[],"saved":false,"status":"Verified","image":"{{ post.image_url | default: '' | escape }}"}
           {% assign post_index = post_index | plus: 1 %}
         {% endif %}
       {% endfor %}
@@ -340,7 +351,7 @@ saved_view: false
       {% elsif guide.wiki_category contains 'Travel' %}
         {% assign wiki_feed_category = 'travel' %}
       {% endif %}
-      {"pageKey":"{{ guide.page_key | default: guide.url | slugify }}","title":"{{ guide.title | escape }}","url":{{ guide.url | relative_url | jsonify }},"category":"{{ wiki_feed_category }}","createdAt":"{{ guide.date | date_to_xmlschema }}","lastVerifiedAt":"{{ guide.last_checked | default: guide.date | date_to_xmlschema }}"}{% unless forloop.last %},{% endunless %}
+      {"pageKey":"{{ guide.page_key | default: guide.url | slugify }}","title":"{{ guide.title | escape }}","url":{{ guide.url | relative_url | jsonify }},"category":"{{ wiki_feed_category }}","createdAt":"{{ guide.date | date_to_xmlschema }}","lastVerifiedAt":"{{ guide.last_verified | default: guide.last_checked | default: guide.date | date_to_xmlschema }}"}{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ],
   "pageUrls": [

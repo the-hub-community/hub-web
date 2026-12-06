@@ -12,7 +12,7 @@ submission_id: "update-mxbyemub-qvz8k673"
 date: 2026-12-06T14:45:49.272Z
 content_type: wiki
 community: "gta-events"
-last_verified: 2026-12-05
+last_verified: 2026-12-06
 summary: "Niagara Falls Winter Festival of Lights 2026–27"
 ---
 

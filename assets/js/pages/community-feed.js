@@ -57,6 +57,7 @@
   let activeSort = "latest";
   let userLocationCity = "";
   let locationRequestPending = false;
+  let weatherRequestId = 0;
   let topWindowDays = 7;
   const initialParams = new URLSearchParams(location.search);
   let activeCategory = CATEGORY_IDS.has(initialParams.get("category")) ? initialParams.get("category") : "";
@@ -73,6 +74,7 @@
 
   function load() {
     let removedSamplePosts = false;
+    let addedSeedPosts = false;
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (Array.isArray(saved)) {
@@ -89,7 +91,6 @@
       posts = (seed.posts || []).map(normalizeSeedPost);
     } else {
       const currentSeedPosts = new Map((seed.posts || [])
-        .filter((post) => String(post.id || "").startsWith("civic-seed-"))
         .map((post) => [String(post.id), post]));
       posts = posts.map((post) => {
         const id = String(post.id || "");
@@ -105,12 +106,13 @@
       const savedIds = new Set(posts.map((post) => String(post.id || "")));
       const newSeedPosts = Array.from(currentSeedPosts.values())
         .filter((post) => !savedIds.has(String(post.id)));
+      addedSeedPosts = newSeedPosts.length > 0;
       posts = [...newSeedPosts.map(normalizeSeedPost), ...posts];
     }
     posts = posts
       .map((post) => normalizeSeedPost(post))
       .filter((post) => !isSamplePost(post) && isPostWithinVisibilityWindow(post));
-    if (removedSamplePosts) persist();
+    if (removedSamplePosts || addedSeedPosts) persist();
     if (activeCity) {
       activeCity = availableCities().find((city) => city.toLowerCase() === activeCity.toLowerCase()) || "";
     }
@@ -651,17 +653,73 @@
     if (status) status.textContent = message;
   }
 
+  function setWeatherStatus(message) {
+    const status = document.getElementById("weatherStatus");
+    if (status) status.textContent = message;
+  }
+
+  async function loadLocalWeather(latitude, longitude) {
+    const requestId = ++weatherRequestId;
+    const result = document.getElementById("weatherResult");
+    const temperature = document.getElementById("weatherTemperature");
+    const description = document.getElementById("weatherDescription");
+    setWeatherStatus("Loading local weather…");
+
+    try {
+      const location = `${latitude},${longitude}`;
+      const response = await fetch(`https://wttr.in/${encodeURIComponent(location)}?format=j1`, {
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error(`Weather service returned ${response.status}.`);
+      const data = await response.json();
+      if (requestId !== weatherRequestId) return;
+
+      const current = data.current_condition?.[0];
+      const temperatureC = String(current?.temp_C || "").trim();
+      const temperatureF = String(current?.temp_F || "").trim();
+      if (!/^-?\d+(?:\.\d+)?$/.test(temperatureC)) {
+        throw new Error("Weather service returned invalid conditions.");
+      }
+
+      const feelsLikeC = String(current.FeelsLikeC || "").trim();
+      const feelsLikeF = String(current.FeelsLikeF || "").trim();
+      const condition = String(current.weatherDesc?.[0]?.value || "Conditions unavailable").trim();
+      const observedAt = String(current.observation_time || "").trim();
+      const area = String(data.nearest_area?.[0]?.areaName?.[0]?.value || "").trim();
+      const temperatureLabel = `${temperatureC}°C${/^-?\d+(?:\.\d+)?$/.test(temperatureF) ? ` / ${temperatureF}°F` : ""}`;
+      const feelsLikeLabel = /^-?\d+(?:\.\d+)?$/.test(feelsLikeC)
+        ? `Feels like ${feelsLikeC}°C${/^-?\d+(?:\.\d+)?$/.test(feelsLikeF) ? ` / ${feelsLikeF}°F` : ""}`
+        : "";
+
+      temperature.textContent = temperatureLabel;
+      description.textContent = [condition, feelsLikeLabel, observedAt ? `Observed ${observedAt}` : ""]
+        .filter(Boolean)
+        .join(" · ");
+      result.hidden = false;
+      setWeatherStatus(area ? `Current conditions near ${area}.` : "Current conditions for your location.");
+    } catch (error) {
+      if (requestId !== weatherRequestId) return;
+      result.hidden = true;
+      setWeatherStatus("Weather is temporarily unavailable. Please try again later.");
+    }
+  }
+
   function requestUserLocation(selectNearbySort = false) {
     if (!navigator.geolocation) {
       setLocationStatus("Location access is unavailable in this browser.");
+      setWeatherStatus("Location access is unavailable in this browser.");
       return;
     }
     if (locationRequestPending) return;
 
     locationRequestPending = true;
     const locationButton = document.getElementById("requestLocationButton");
-    if (locationButton) locationButton.disabled = true;
+    const weatherButton = document.getElementById("requestWeatherLocationButton");
+    [locationButton, weatherButton].forEach((button) => {
+      if (button) button.disabled = true;
+    });
     setLocationStatus("Requesting location access…");
+    setWeatherStatus("Requesting location access…");
     navigator.geolocation.getCurrentPosition((position) => {
       userLocationCity = nearestSupportedCity(position.coords.latitude, position.coords.longitude);
       locationRequestPending = false;
@@ -669,14 +727,20 @@
         locationButton.disabled = false;
         locationButton.textContent = "Update my location";
       }
+      if (weatherButton) {
+        weatherButton.disabled = false;
+        weatherButton.textContent = "Refresh weather";
+      }
       if (selectNearbySort) activeSort = "nearby";
       setLocationStatus(userLocationCity
-        ? `Using ${userLocationCity} as your closest supported area. Nearby events and posts are prioritized; your precise location is not stored.`
+        ? `Using ${userLocationCity} as your closest supported area. Nearby events and posts are prioritized. Your precise location is not stored by this site; it is shared with wttr.in for weather.`
         : "Your location was received but could not be matched to a supported area.");
+      loadLocalWeather(position.coords.latitude, position.coords.longitude);
       render();
     }, (error) => {
       locationRequestPending = false;
       if (locationButton) locationButton.disabled = false;
+      if (weatherButton) weatherButton.disabled = false;
       const message = error.code === error.PERMISSION_DENIED
         ? "Location access was denied. Allow it in your browser settings to see nearby events and posts."
         : error.code === error.POSITION_UNAVAILABLE
@@ -685,6 +749,9 @@
             ? "The location request timed out. Please try again."
             : "Your location could not be determined. Please try again.";
       setLocationStatus(message);
+      setWeatherStatus(error.code === error.PERMISSION_DENIED
+        ? "Location access was denied. Allow it in your browser settings to see local weather."
+        : message);
       if (selectNearbySort) render();
     }, { enableHighAccuracy: false, maximumAge: 600000, timeout: 10000 });
   }
@@ -808,7 +875,7 @@
       ].join(" ").toLowerCase().includes(query));
     }
     list.sort((a, b) => {
-      if (activeSort === "latest") return new Date(b.createdAt) - new Date(a.createdAt);
+      if (activeSort === "latest") return lastUpdatedAt(b) - lastUpdatedAt(a);
       if (activeSort === "urgent") {
         return Number(isPostInUserCity(b)) - Number(isPostInUserCity(a)) ||
           Number(postIsUrgent(b)) - Number(postIsUrgent(a)) ||
@@ -1764,6 +1831,7 @@
       render();
     });
     document.getElementById("requestLocationButton").addEventListener("click", () => requestUserLocation());
+    document.getElementById("requestWeatherLocationButton").addEventListener("click", () => requestUserLocation());
     document.getElementById("topWindowSelect").addEventListener("change", (event) => {
       topWindowDays = Number(event.target.value) || 7;
       render();

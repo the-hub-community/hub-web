@@ -141,6 +141,9 @@ button, input, select, textarea { font: inherit; }
 .civic-context-location button { min-height: 36px; border: 1px solid var(--civic-border); border-radius: 4px; background: #fff; color: var(--civic-ink); padding: 0 10px; font-size: .76rem; font-weight: 700; cursor: pointer; }
 .civic-context-location button:hover:not(:disabled) { background: #eef3ef; }
 .civic-context-location button:disabled { color: var(--civic-muted); cursor: wait; }
+.civic-weather { display: grid; gap: 3px; padding: 4px 0; }
+.civic-weather strong { color: var(--civic-ink); font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.civic-weather p { color: var(--civic-muted); }
 .civic-category-tile__communities { display: block; margin-top: 5px; color: var(--civic-muted); font-size: .73rem; font-variant-numeric: tabular-nums; }
 .civic-feed [hidden] { display: none !important; }
 
