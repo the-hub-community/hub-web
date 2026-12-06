@@ -16,6 +16,13 @@ A Complete Guide for Indian Families in Canada
 Covering Passport Renewal, OCI Applications, Visa Options for Family Visits, and a Travel Checklist for Trips between Canada and India.
 As an Indian family living in Canada, navigating the complexities of travel documents and visa requirements can be overwhelming. This guide aims to provide a comprehensive overview of the key steps involved in passport renewal, OCI applications, visa options for family visits, and a travel checklist for trips between Canada and India.
 
+## Explore this community
+
+- [Applying for an OCI (Overseas Citizen of India) Card](/content/documents-and-travel/applying-for-an-oci-overseas-citizen-of-india-card.html)
+- [Indian Visa Options for Family Visits](/content/documents-and-travel/indian-visa-options-for-family-visits.html)
+- [Renewing Your Indian Passport in Canada](/content/documents-and-travel/renewing-your-indian-passport-in-canada.html)
+- [Travel Checklist: Canada ↔ India](/content/documents-and-travel/travel-checklist-canada--india.html)
+
 ## Passport Renewal
 If you're a Canadian citizen of Indian origin, you may be eligible for a passport renewal. To apply for a passport renewal, you'll need to submit the following documents:
 - A completed application form

@@ -620,7 +620,7 @@ export function restoreDraft() {
 
 export function prepareEdit() {
   const wikiContainer = document.querySelector(
-    ".wiki-render, .notification-card",
+    ".wiki-render, .broadcast-page, .notification-card",
   );
   const titleInput = document.getElementById("title");
   const typeInput = document.getElementById("type");

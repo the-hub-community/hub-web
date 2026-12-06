@@ -5,7 +5,7 @@ import {
   initDrawer,
   prepareEdit,
   togglePanel,
-} from "./editor/drawer.js";
+} from "./editor/drawer.js?v=2";
 import {
   decodeHtmlEntities,
   deepCleanHTML,

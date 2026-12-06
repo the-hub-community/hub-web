@@ -37,6 +37,9 @@
     if (post.id) seedPostById.set(String(post.id), post);
     if (post.pageKey) seedPostById.set(String(post.pageKey), post);
   });
+  const seedWikiByPageKey = new Map((seed.wikis || [])
+    .filter((wiki) => wiki.pageKey)
+    .map((wiki) => [String(wiki.pageKey), wiki]));
 
   let posts = [];
   let communitySyncPromise = Promise.resolve();
@@ -173,6 +176,7 @@
       : post.type === "evergreen" ? "wiki" : post.type;
     const pageKey = decodeText(post.pageKey || post.page_key || post.id);
     const seedPost = seedPostById.get(String(post.id)) || seedPostById.get(pageKey);
+    const seedWiki = seedWikiByPageKey.get(pageKey);
     const communityKey = decodeText(post.communityKey || post.community_key || post.hubId || "");
     const replies = Array.isArray(post.replies) ? post.replies : [];
     const suppliedReplyCount = post.replyCount ?? post.reply_count;
@@ -195,7 +199,7 @@
       listingType: isRetailDeal ? "Local Deals" : post.listingType,
       city: resolvePostCity(post),
       pageKey,
-      pageUrl: decodeText(post.pageUrl || seedPost?.pageUrl || ""),
+      pageUrl: decodeText(post.pageUrl || seedPost?.pageUrl || seedWiki?.url || ""),
       communityKey,
       author: decodeText(post.author),
       source,

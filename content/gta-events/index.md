@@ -16,6 +16,14 @@ summary: "GTA Events - Winter 2026-27"
 
 Last checked: Nov 20, 2026. Upcoming events in the GTA, winter 2026-27. Check each official link before you go.
 
+## Explore this community
+
+- [GTA Cheap Eats Near Winter Events](/content/gta-events/gta-cheap-eats-near-winter-events.html)
+- [Niagara Falls Winter Festival of Lights 2026–27](/content/gta-events/niagara-falls-winter-festival-of-lights-202627.html)
+- [Ontario Christmas Lights Displays 2026](/content/gta-events/ontario-christmas-lights-displays-2026.html)
+- [Ontario Christmas Markets 2026](/content/gta-events/ontario-christmas-markets-2026.html)
+- [The Most Beautiful Christmas Cities & Places 2026](/content/gta-events/the-most-beautiful-christmas-cities--places-2026.html)
+
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1794515115199-sec0-img0-media_generation_a_cheerful_winter_scene_in_dow_0_d9b2412f_aced_4d21_861e_a206474cc7fd.webp" alt="A cheerful winter scene in downtown Toronto" %}
 
 ## MORE CHRISTMAS EVENTS IN NORTH YORK

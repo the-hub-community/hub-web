@@ -14,6 +14,10 @@ summary: "Stock Market Investors - Daily Analysis, Portfolios and Learning"
 
 ## Last checked: Nov 16, 2026. A community for people who follow the stock market worldwide.
 
+## Explore this community
+
+- [Bluechip Portfolios - Top 10 Large Stocks Down 35-55% in the Last 12 Months](/content/stock-market-investors/bluechip-portfolios---top-10-large-stocks-down-35-55-in-the-last-12-months.html)
+
 ## Welcome to Stock Market Investors
 
 ## Stock Market Investors is a community for people who follow the stock market worldwide. It brings together daily market analysis, portfolios, and learning in one place, so members can follow market moves, compare ideas, and build a clearer understanding over time.
@@ -43,8 +47,6 @@ summary: "Stock Market Investors - Daily Analysis, Portfolios and Learning"
 ## PORTFOLIOS / SECTIONS
 
 ## - Bluechips: large, established companies.
-
-## - https://hubcollective.ca/content/stock-market-investors/bluechip-portfolios---top-10-large-stocks-down-35-55-in-the-last-12-months
 
 ## - Growth: companies expanding revenue and earnings.
 

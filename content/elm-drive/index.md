@@ -16,6 +16,9 @@ Located in the heart of the city, Elm Drive is a vibrant, walkable neighborhood 
 
 Whether you are looking for the best local coffee shop, need to borrow a tool, or want to stay updated on neighborhood news, you’ll find it here.
 
+## Explore this community
+
+- [Local Parks & Trails](/content/elm-drive/local-parks.html)
 
 
 

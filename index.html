@@ -340,7 +340,7 @@ saved_view: false
       {% elsif guide.wiki_category contains 'Travel' %}
         {% assign wiki_feed_category = 'travel' %}
       {% endif %}
-      {"title":"{{ guide.title | escape }}","url":{{ guide.url | relative_url | jsonify }},"category":"{{ wiki_feed_category }}","createdAt":"{{ guide.date | date_to_xmlschema }}","lastVerifiedAt":"{{ guide.last_checked | default: guide.date | date_to_xmlschema }}"}{% unless forloop.last %},{% endunless %}
+      {"pageKey":"{{ guide.page_key | default: guide.url | slugify }}","title":"{{ guide.title | escape }}","url":{{ guide.url | relative_url | jsonify }},"category":"{{ wiki_feed_category }}","createdAt":"{{ guide.date | date_to_xmlschema }}","lastVerifiedAt":"{{ guide.last_checked | default: guide.date | date_to_xmlschema }}"}{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ]
 }

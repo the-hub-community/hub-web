@@ -22,6 +22,10 @@ Top picks: **LuLu Salary Saver** through Dec 13; **Amazon appliance deals** thro
 
 Information only. Updated Fri Dec 4, 2026. Check the store link before you shop.
 
+## Explore this community
+
+- [The Most Beautiful Christmas Places in Bangalore 2026](/content/bangalore-living/the-most-beautiful-christmas-places-in-bangalore-2026.html)
+
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794603584228-sec1-img0-groceries.jpg" alt="Groceries on sale this week" %}
 
 ## Groceries

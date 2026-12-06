@@ -4,11 +4,12 @@ The agent maintains canonical Jekyll content under `content/`, `_pros/`, and `_p
 
 ## Contract
 - Preserve facts, numbers, URLs, dates, and media placeholder tokens.
+- Never invent or add videos/iframes. Only normalize video embeds already present in the input, preserving their exact source/ID and count; add one only when explicitly requested.
 - Canonicalize YAML front matter and Markdown body only.
 - Set wiki/hub `layout`, `title`, `community`, `content_type`, `last_verified`, and `summary`.
 - Set broadcasts `expires_at` and `urgency`; set listings `status` and `expires_at`.
 - Remove legacy wrappers, escaped HTML, duplicate H1 titles, and citation tokens.
-- Hoist images and videos out of lists into standalone media includes.
+- Hoist existing images and videos out of lists into standalone media includes.
 - Reject or avoid transformations that alter factual content or URLs.
 
 ## Jekyll & Kramdown HTML Rules (CRITICAL)

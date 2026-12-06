@@ -22,6 +22,11 @@ summary: "Upcoming Delhi Events & Kids’ Activities (Nov–Dec 2026)"
 
 Last checked: Nov 20, 2026. Events and kids' activities in Delhi, Nov–Dec 2026. Check each link before you go.
 
+## Explore this community
+
+- [Delhi Black Friday, Christmas & New Year Deals](/content/delhi-events-festive-deals/delhi-black-friday-christmas--new-year-deals.html)
+- [The Most Beautiful Christmas Places in Delhi 2026](/content/delhi-events-festive-deals/the-most-beautiful-christmas-places-in-delhi-2026.html)
+
 ## THIS WEEKEND IN DELHI (NOV 20–22, 2026)
 
 - 45th India International Trade Fair (IITF 2026) — Bharat Mandapam, Pragati Maidan — open to the general public Nov 19–27, 10:00 AM–7:30 PM, last entry 5:30 PM. Nearest Metro: Supreme Court (Blue Line).

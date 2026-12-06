@@ -15,6 +15,16 @@ summary: "Education & Kids' Activities"
 A guide for parents to navigate the Ontario school system, from provincial assessments to specialized programs, music exams, cadets, and extracurricular activities.
 As a parent, navigating the Ontario school system can be a daunting task. With so many different programs and activities available, it can be difficult to know where to start. In this guide, we will provide an overview of the key components of the Ontario school system, including provincial assessments, specialized programs, music exams, cadets, and extracurricular activities.
 
+## Explore this community
+
+- [Cadets from Age 12](/content/education-kids-activities/cadets-from-age-12.html)
+- [French Immersion, AP, and IB Programs](/content/education-kids-activities/french-immersion-ap-and-ib-programs.html)
+- [Math and Science Contests](/content/education-kids-activities/math-and-science-contests.html)
+- [Mississauga High Schools: Regional & Specialized Programs (Grade 9 Entry — September 2027)](/content/education-kids-activities/mississauga-high-schools-regional--specialized-programs-grade-9-entry--september-2027.html)
+- [Music Exams: The RCM Pathway](/content/education-kids-activities/music-exams-the-rcm-pathway.html)
+- [Understanding Ontario School Assessments (EQAO & OSSLT)](/content/education-kids-activities/understanding-ontario-school-assessments-eqao--osslt.html)
+- [Youth Activities Beyond School](/content/education-kids-activities/youth-activities-beyond-school.html)
+
 ## Provincial Assessments
 In Ontario, students are required to participate in provincial assessments in certain subjects. These assessments are designed to measure student learning and provide a snapshot of student achievement. The provincial assessments are typically administered in the spring of each year and include:
 - Mathematics

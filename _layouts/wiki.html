@@ -2,11 +2,22 @@
 layout: default
 ---
 
-<article class="wiki-page" data-content-type="wiki">
+<article class="wiki-page wiki-render" data-content-type="wiki">
   <header class="wiki-header">
-    <h1>{{ page.title }}</h1>
-    {% if page.community %}<span class="community-badge">{{ page.community }}</span>{% elsif page.condo %}<span class="community-badge">{{ page.condo }}</span>{% endif %}
-    {% if page.last_verified %}<span class="verified-date">Verified {{ page.last_verified | date: "%b %-d, %Y" }}</span>{% endif %}
+    <div class="wiki-header__copy">
+      <h1>{{ page.title }}</h1>
+      <div class="wiki-header__meta">
+        {% if page.community %}<span class="community-badge">{{ page.community }}</span>{% elsif page.condo %}<span class="community-badge">{{ page.condo }}</span>{% endif %}
+        {% if page.last_verified %}<span class="verified-date">Verified {{ page.last_verified | date: "%b %-d, %Y" }}</span>{% endif %}
+      </div>
+    </div>
+    {% if page.path contains 'content/' and page.path contains '.md' %}
+    <button type="button" id="pageEditBtn" class="btn-edit-action" aria-haspopup="dialog"
+      aria-controls="editor-panel" aria-expanded="false" onclick="prepareEdit()">
+      <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+      <span>Edit page</span>
+    </button>
+    {% endif %}
   </header>
   {% if page.hero_image %}
     {% include media-figure.html src=page.hero_image alt=page.title %}
@@ -27,5 +38,9 @@ layout: default
     </div>
   </nav>
   {% endif %}
-  <div class="wiki-prose">{{ content }}</div>
+  <div class="wiki-prose lh-content-body">
+    <section class="lh-section">
+      <div class="lh-text">{{ content }}</div>
+    </section>
+  </div>
 </article>

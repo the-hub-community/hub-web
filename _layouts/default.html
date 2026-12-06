@@ -29,6 +29,9 @@
     </main>
   </div>
   {% include mobile-tabbar.html %}
+  {% if page.path contains 'content/' and page.path contains '.md' %}
+    {% include editor.html %}
+  {% endif %}
   {% include editor-shell.html %}
   {% include footer.html %}
   {% include command-palette.html %}

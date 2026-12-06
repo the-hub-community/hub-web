@@ -14,6 +14,10 @@ summary: "North York Events — Winter 2026-27"
 
 Last checked: Nov 16, 2026. Upcoming events in North York, winter 2026-27. Check each official link before you go.
 
+## Explore this community
+
+- [Best Deals in North York This Week — Black Friday](/content/north-york-living/best-deals-in-north-york-this-week--black-friday.html)
+
 ## UPCOMING EVENTS
 
 - Joshua Redman Quartet — Thu Nov 19, 8pm, George Weston Recital Hall, Meridian Arts Centre — $49.50-$102.50

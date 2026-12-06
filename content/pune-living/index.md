@@ -14,6 +14,10 @@ summary: "What Are You Watching in Pune - Movies and Shows"
 
 ## What are you watching in Pune
 
+## Explore this community
+
+- [The Most Beautiful Christmas Places in Pune 2026](/content/pune-living/the-most-beautiful-christmas-places-in-pune-2026.html)
+
 - Information only.
 - This is a public wall for Pune.
 - Share what you are watching.

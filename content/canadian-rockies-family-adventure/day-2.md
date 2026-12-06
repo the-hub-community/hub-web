@@ -11,9 +11,6 @@ last_verified: 2026-12-05
 summary: "Day 2: Jasper Highlights – Maligne Lake, SkyTram & Wildlife"
 ---
 
-{% include video-embed.html provider="youtube" id="CLUw6LevPiY" title="Video" %}
-
-
 ## Last checked: Nov 16, 2026. Day 2 highlights in Jasper National Park — Maligne Lake, SkyTram and wildlife. Check official links before you go.
 
 ## Jasper at a glance
@@ -32,9 +29,6 @@ summary: "Day 2: Jasper Highlights – Maligne Lake, SkyTram & Wildlife"
 
 
 
-{% include video-embed.html provider="youtube" id="bayBEe1IkIg" title="Video" %}
-
-
 ## How to get there
 
 - From Edmonton, Jasper is about a 4-hour drive via Highway 16.
@@ -51,9 +45,6 @@ summary: "Day 2: Jasper Highlights – Maligne Lake, SkyTram & Wildlife"
 
 
 
-
-
-{% include video-embed.html provider="youtube" id="VpOLxpINuAY" title="Video" %}
 
 
 ## 3-day itinerary
