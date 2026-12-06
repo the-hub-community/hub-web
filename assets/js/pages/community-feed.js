@@ -567,10 +567,23 @@
     const timestamps = [
       post.updatedAt,
       post.updated_at,
+      post.lastModifiedAt,
+      post.last_modified_at,
+      post.lastModified,
+      post.last_modified,
+      post.lastChecked,
+      post.last_checked,
       post.lastVerifiedAt,
       post.last_verified_at,
       post.createdAt,
-      ...post.replies.map((reply) => reply.createdAt || reply.created_at),
+      post.created_at,
+      post.date,
+      ...post.replies.flatMap((reply) => [
+        reply.updatedAt,
+        reply.updated_at,
+        reply.createdAt,
+        reply.created_at,
+      ]),
     ].map((value) => new Date(value).getTime()).filter(Number.isFinite);
     return timestamps.length ? Math.max(...timestamps) : 0;
   }
@@ -1326,7 +1339,8 @@
 
     const horizon = Date.now() + 7 * 86400000;
     const events = posts.filter((post) => {
-      if (post.category !== "events" || !matchesHubScope(post)) return false;
+      if (post.category !== "events" || !matchesHubScope(post) ||
+        (activeCity && post.city !== activeCity)) return false;
       const expiry = new Date(post.expiresAt || post.createdAt).getTime();
       return Number.isFinite(expiry) && expiry >= Date.now() && expiry <= horizon;
     }).sort((a, b) =>
@@ -1337,7 +1351,11 @@
     eventsElement.innerHTML = events.map((post) =>
       `<button type="button" data-open-post="${escapeHtml(post.id)}"><strong>${escapeHtml(post.title)}</strong><span>${escapeHtml(post.hub)} · ${relativeTime(post.createdAt)}</span></button>`,
     ).join("");
-    document.getElementById("contextEventsEmpty").hidden = events.length > 0;
+    const eventsEmpty = document.getElementById("contextEventsEmpty");
+    eventsEmpty.textContent = activeCity
+      ? `No upcoming events in ${activeCity}.`
+      : "No upcoming events in this scope.";
+    eventsEmpty.hidden = events.length > 0;
 
     const wikis = (seed.wikis || []).slice().sort((a, b) =>
       new Date(b.lastVerifiedAt || b.createdAt) - new Date(a.lastVerifiedAt || a.createdAt),

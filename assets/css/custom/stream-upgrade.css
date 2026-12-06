@@ -69,29 +69,34 @@ button, input, select, textarea { font: inherit; }
 .civic-workspace-heading[data-festival-theme]::after {
   position: absolute;
   z-index: -1;
-  width: 58px;
+  width: 76px;
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 4%, #fbbf24 0 2px, transparent 3px),
-    radial-gradient(circle at 50% 96%, #fbbf24 0 2px, transparent 3px),
-    radial-gradient(circle at 4% 50%, #fbbf24 0 2px, transparent 3px),
-    radial-gradient(circle at 96% 50%, #fbbf24 0 2px, transparent 3px),
-    radial-gradient(circle at 18% 18%, #60a5fa 0 2px, transparent 3px),
-    radial-gradient(circle at 82% 18%, #60a5fa 0 2px, transparent 3px),
-    radial-gradient(circle at 18% 82%, #60a5fa 0 2px, transparent 3px),
-    radial-gradient(circle at 82% 82%, #60a5fa 0 2px, transparent 3px);
+    radial-gradient(circle at 50% 2%, #fbbf24 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 98%, #fbbf24 0 2px, transparent 3px),
+    radial-gradient(circle at 2% 50%, #fbbf24 0 2px, transparent 3px),
+    radial-gradient(circle at 98% 50%, #fbbf24 0 2px, transparent 3px),
+    radial-gradient(circle at 14% 14%, #fb7185 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 14%, #fb7185 0 2px, transparent 3px),
+    radial-gradient(circle at 14% 86%, #fb7185 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 86%, #fb7185 0 2px, transparent 3px),
+    radial-gradient(circle at 30% 4%, #60a5fa 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 96%, #60a5fa 0 2px, transparent 3px),
+    radial-gradient(circle at 4% 70%, #a78bfa 0 2px, transparent 3px),
+    radial-gradient(circle at 96% 30%, #a78bfa 0 2px, transparent 3px);
   content: "";
   opacity: 0;
   pointer-events: none;
+  filter: drop-shadow(0 0 4px rgb(251 191 36 / 40%));
   animation: civic-workspace-firework 3.8s ease-out infinite;
 }
 .civic-workspace-heading[data-festival-theme]::before { top: 0; right: 8%; }
 .civic-workspace-heading[data-festival-theme]::after { top: 24px; right: 42%; animation-delay: 1.9s; }
 @keyframes civic-workspace-firework {
-  0%, 12% { opacity: 0; scale: .2; }
-  22% { opacity: .7; }
-  42%, 100% { opacity: 0; scale: 1.2; }
+  0%, 12% { opacity: 0; scale: .25; }
+  22% { opacity: .95; }
+  42%, 100% { opacity: 0; scale: 1.25; }
 }
 .civic-workspace-heading[data-festival-theme] > * { position: relative; z-index: 1; }
 .civic-workspace-heading .civic-eyebrow { margin: 0 0 8px; color: var(--civic-muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -367,9 +372,9 @@ button, input, select, textarea { font: inherit; }
   .page-civic-feed .civic-workspace-heading { align-items: flex-start; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .page-civic-feed .civic-workspace-heading h1 { max-width: 26ch; font-size: 1.4rem; line-height: 1.35 !important; }
   .page-civic-feed .civic-workspace-heading #workspaceGreetingSubtitle { margin-top: 8px; }
-  .page-civic-feed .civic-workspace-heading[data-festival-theme] .civic-eyebrow { margin-bottom: 12px; }
-  .page-civic-feed .civic-workspace-heading[data-festival-theme] h1 { line-height: 1.55 !important; }
-  .page-civic-feed .civic-workspace-heading[data-festival-theme] #workspaceGreetingSubtitle { margin-top: 12px; }
+  .page-civic-feed .civic-workspace-heading[data-festival-theme] .civic-eyebrow { margin-bottom: 4px; }
+  .page-civic-feed .civic-workspace-heading[data-festival-theme] h1 { line-height: 1.25 !important; }
+  .page-civic-feed .civic-workspace-heading[data-festival-theme] #workspaceGreetingSubtitle { margin-top: 6px; }
   .page-civic-feed .civic-workspace-heading .civic-eyebrow,
   .page-civic-feed .civic-workspace-heading #workspaceGreetingSubtitle { display: block; }
   .civic-workspace-heading .civic-scope-switcher { display: grid; width: 100%; min-width: 0; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
@@ -389,7 +394,7 @@ button, input, select, textarea { font: inherit; }
   .civic-workspace-heading[data-festival-theme]::before,
   .civic-workspace-heading[data-festival-theme]::after {
     animation: none;
-    opacity: .2;
+    opacity: .35;
     scale: .75;
   }
 }
