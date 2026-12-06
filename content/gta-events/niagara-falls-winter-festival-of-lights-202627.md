@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: wiki
 title: "Niagara Falls Winter Festival of Lights 2026–27"
 condo: "gta-events"
 community_key: "comm-gta-events"
@@ -10,16 +10,12 @@ submission_id: "update-mxbyemub-qvz8k673"
 
 
 date: 2026-12-06T14:45:49.272Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "Niagara Falls Winter Festival of Lights 2026–27"
 ---
 
-# Niagara Falls Winter Festival of Lights 2026–27
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 ### Last checked:  Dec 6, 2026
 
 Canada’s largest free outdoor **light festival** is back — more than **3 million lights**, 75+ displays and **fireworks** over the Falls, every night from **November 14, 2026** to **January 10, 2027**.
@@ -30,30 +26,18 @@ Canada’s largest free outdoor **light festival** is back — more than **3 mil
 - Admission: Free
   - [https://www.niagaraparks.com/events/winter-festival-of-lights/](https://www.niagaraparks.com/events/winter-festival-of-lights/) **WHERE** - Niagara Parkway, Queen Victoria Park, Dufferin Islands, Clifton Hill, Fallsview District and Lundy’s Lane, Niagara Falls, Ontario
     - [https://www.niagarafallstourism.com/wfol/](https://www.niagarafallstourism.com/wfol/)
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img0-falls_parkway_aerial.jpg" alt="falls parkway aerial" title="falls parkway aerial" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img0-falls_parkway_aerial.jpg" alt="falls parkway aerial" %}
 **THE LIGHTS**- More than 3 million lights and 75+ displays and interactive installations across an 8 km route
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img1-visitors_light_trees.jpg" alt="visitors light trees" title="visitors light trees" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img1-visitors_light_trees.jpg" alt="visitors light trees" %}
 - [https://www.niagarafallstourism.com/wfol/](https://www.niagarafallstourism.com/wfol/)
-- Walk or drive the illuminated route along the Niagara Parkway, from Clifton Hill to Dufferin Islands<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img2-falls_dusk_parkway.jpg" alt="falls dusk parkway" title="falls dusk parkway" class="lh-fluid-img">
-</figure></div>
+- Walk or drive the illuminated route along the Niagara Parkway, from Clifton Hill to Dufferin Islands{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img2-falls_dusk_parkway.jpg" alt="falls dusk parkway" %}
   - [https://www.niagaraparks.com/events/winter-festival-of-lights/](https://www.niagaraparks.com/events/winter-festival-of-lights/)
-- Dufferin Islands — light displays on the islands along the route<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img3-dufferin_islands_water.jpg" alt="dufferin islands water" title="dufferin islands water" class="lh-fluid-img">
-</figure></div><div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img4-dufferin_inukshuk.jpg" alt="dufferin inukshuk" title="dufferin inukshuk" class="lh-fluid-img">
-</figure></div>
+- Dufferin Islands — light displays on the islands along the route{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img3-dufferin_islands_water.jpg" alt="dufferin islands water" %}{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img4-dufferin_inukshuk.jpg" alt="dufferin inukshuk" %}
   - [https://www.cliftonhill.com/falls_blog/winter-festival-of-lights-in-niagara-falls/](https://www.cliftonhill.com/falls_blog/winter-festival-of-lights-in-niagara-falls/)
 - Falls Illumination : a five-minute choreographed light show on the Canadian Horseshoe Falls nightly at 6:00 PM, 7:00 PM and 8:00 PM
   - [https://www.cliftonhill.com/falls_blog/winter-festival-of-lights-in-niagara-falls/](https://www.cliftonhill.com/falls_blog/winter-festival-of-lights-in-niagara-falls/)
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img5-fireworks_falls.jpg" alt="fireworks falls" title="fireworks falls" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796568345010-sec0-img5-fireworks_falls.jpg" alt="fireworks falls" %}
 **FIREWORKS OVER THE FALLS** - Fridays and Saturdays at 8:00 PM, November 14 – December 12, 2026
 
 - Nightly at 8:00 PM, December 18, 2026 – January 2, 2027
@@ -77,10 +61,3 @@ Video
 
 - **Facebook** reel — Winter Festival of Lights:
   - [https://www.facebook.com/reel/1183165877703061/](https://www.facebook.com/reel/1183165877703061/)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
