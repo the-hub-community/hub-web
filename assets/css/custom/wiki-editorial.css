@@ -9,6 +9,12 @@
   height: auto;
 }
 
+.lh-content-body .wiki-media img {
+  max-width: min(100%, 560px) !important;
+  max-height: min(300px, 45vh) !important;
+  object-fit: contain;
+}
+
 /* 2. Single Image Alignments */
 .lh-align-center {
   display: block;
@@ -17,7 +23,8 @@
 }
 
 .lh-align-center img {
-  max-height: 450px !important;
+  max-width: min(100%, 560px) !important;
+  max-height: min(300px, 45vh) !important;
   width: auto !important;
   object-fit: contain !important;
   border-radius: 12px;
@@ -61,6 +68,14 @@
     float: none;
     width: 100%;
     margin: 1.5rem 0;
+  }
+
+  .lh-align-center img {
+    max-height: min(200px, 38vh) !important;
+  }
+
+  .lh-content-body .wiki-media img {
+    max-height: min(200px, 38vh) !important;
   }
 }
 
@@ -110,25 +125,28 @@
   }
 }
 
-/* 3. The Horizontal Reel */
+/* 3. The Vertical Scrollable Gallery */
 .lh-image-gallery {
-  display: flex;
-  align-items: stretch;
-  gap: clamp(12px, 1.5vw, 20px);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 4px;
-  overscroll-behavior-inline: contain;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  align-items: start;
+  gap: clamp(10px, 1.5vw, 16px);
+  max-height: min(420px, 55vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-padding-block: 4px;
+  overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   margin: clamp(1.5rem, 4vw, 2.5rem) 0;
-  padding: 4px 4px 14px;
+  padding: 4px;
   width: 100%;
   scrollbar-width: thin;
   scrollbar-color: rgba(83, 104, 145, 0.35) transparent;
 }
 
 .lh-image-gallery::-webkit-scrollbar {
-  height: 6px;
+  width: 6px;
 }
 
 .lh-image-gallery::-webkit-scrollbar-thumb {
@@ -137,7 +155,8 @@
 }
 
 .lh-image-gallery figure {
-  flex: 0 0 clamp(150px, 22%, 220px);
+  width: 100%;
+  height: clamp(110px, 16vw, 150px);
   min-width: 0 !important;
   overflow: hidden;
   scroll-snap-align: start;
@@ -151,8 +170,7 @@
 
 .lh-image-gallery img {
   width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 4 / 3;
+  height: 100% !important;
   object-fit: cover !important;
   cursor: zoom-in;
   transition: transform 220ms ease;
@@ -225,7 +243,11 @@
 
 @media (max-width: 640px) {
   .lh-image-gallery figure {
-    flex-basis: clamp(135px, 46%, 190px);
+    height: clamp(100px, 32vw, 140px);
+  }
+
+  .lh-image-gallery {
+    max-height: 45vh;
   }
 }
 
@@ -651,9 +673,8 @@
   outline: none;
 }
 
-.lh-image-gallery[data-image-count="2"] figure {
-  flex-basis: calc(50% - 6px);
-  max-width: calc(50% - 6px);
+.lh-image-gallery[data-image-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .lh-image-gallery figure:hover img {
@@ -671,11 +692,4 @@
 
 .editor-area a {
   overflow-wrap: anywhere;
-}
-
-@media (max-width: 640px) {
-  .lh-image-gallery[data-image-count="2"] figure {
-    flex-basis: calc(50% - 6px);
-    max-width: calc(50% - 6px);
-  }
 }

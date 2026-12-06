@@ -97,6 +97,10 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
   margin-top: 10px;
 }
 
@@ -482,7 +486,12 @@
   .detail-breadcrumb { margin-bottom: 16px; font-size: .68rem; }
   .detail-grid { gap: 14px; }
   .detail-gallery__hero { aspect-ratio: 1 / .9; border-radius: 16px; }
-  .detail-gallery__thumbs { grid-template-columns: repeat(auto-fill, minmax(58px, 72px)); gap: 7px; }
+  .detail-gallery__thumbs {
+    grid-template-columns: repeat(auto-fill, minmax(58px, 72px));
+    gap: 7px;
+    max-height: 160px;
+    -webkit-overflow-scrolling: touch;
+  }
   .detail-info { gap: 15px; padding: 18px 16px; border-radius: 17px; }
   .detail-title { font-size: 1.55rem; }
   .detail-meta-row { font-size: .74rem; }

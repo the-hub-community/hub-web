@@ -160,11 +160,11 @@
   }
 
   function getImageFigure(element) {
-    if (element.matches("figure.lh-image-container")) {
+    if (element.matches(imageFigureSelector)) {
       return element.querySelector("img") ? element : null;
     }
 
-    const figures = element.querySelectorAll("figure.lh-image-container");
+    const figures = element.querySelectorAll(imageFigureSelector);
     if (figures.length !== 1 || !figures[0].querySelector("img")) return null;
     return figures[0];
   }
@@ -192,9 +192,11 @@
     return gallery;
   }
 
+  const imageFigureSelector = "figure.lh-image-container, figure.wiki-media";
+
   function initializeImageGalleryControls(contentBody) {
     contentBody.querySelectorAll(".lh-image-gallery").forEach((gallery) => {
-      const images = gallery.querySelectorAll("figure.lh-image-container img");
+      const images = gallery.querySelectorAll(`${imageFigureSelector} img`);
       gallery.dataset.imageCount = String(images.length);
       images.forEach((image) => {
         if (image.alt.trim() && !image.title) image.title = image.alt.trim();
@@ -218,11 +220,11 @@
         button.setAttribute("aria-label", label);
         button.innerHTML = `<i class="${iconClass}" aria-hidden="true"></i>`;
         button.addEventListener("click", () => {
-          const firstFigure = gallery.querySelector("figure.lh-image-container");
+          const firstFigure = gallery.querySelector(imageFigureSelector);
           if (!firstFigure) return;
-          const gap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0;
-          const step = firstFigure.getBoundingClientRect().width + gap;
-          gallery.scrollLeft += direction === "next" ? step : -step;
+          const gap = Number.parseFloat(getComputedStyle(gallery).rowGap) || 0;
+          const step = firstFigure.getBoundingClientRect().height + gap;
+          gallery.scrollTop += direction === "next" ? step : -step;
           updateControls();
         });
         return button;
@@ -230,13 +232,13 @@
 
       const previousButton = createControl(
         "previous",
-        "fa-solid fa-chevron-left",
+        "fa-solid fa-chevron-up",
         "Previous photos",
       );
       previousButton.disabled = true;
       const nextButton = createControl(
         "next",
-        "fa-solid fa-chevron-right",
+        "fa-solid fa-chevron-down",
         "Next photos",
       );
       const counter = document.createElement("span");
@@ -249,25 +251,25 @@
 
       const updateControls = () => {
         const figures = Array.from(
-          gallery.querySelectorAll("figure.lh-image-container"),
+          gallery.querySelectorAll(imageFigureSelector),
         );
         if (!figures.length) return;
-        const galleryLeft = gallery.getBoundingClientRect().left;
+        const galleryTop = gallery.getBoundingClientRect().top;
         const firstVisibleIndex = figures.findIndex(
-          (figure) => figure.getBoundingClientRect().right > galleryLeft + 1,
+          (figure) => figure.getBoundingClientRect().bottom > galleryTop + 1,
         );
         const activeIndex = Math.max(0, firstVisibleIndex);
         counter.textContent = `${activeIndex + 1} of ${figures.length}`;
-        previousButton.disabled = gallery.scrollLeft <= 1;
+        previousButton.disabled = gallery.scrollTop <= 1;
         nextButton.disabled =
-          gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+          gallery.scrollTop + gallery.clientHeight >= gallery.scrollHeight - 1;
       };
 
       gallery.addEventListener("scroll", updateControls, { passive: true });
       gallery.addEventListener("keydown", (event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
         event.preventDefault();
-        (event.key === "ArrowRight" ? nextButton : previousButton).click();
+        (event.key === "ArrowDown" ? nextButton : previousButton).click();
       });
       window.addEventListener("resize", updateControls, { passive: true });
       updateControls();
@@ -302,9 +304,7 @@
     if (text && text.textContent.trim()) return null;
     if (section.querySelector(".lh-video-container, iframe")) return null;
 
-    const figures = Array.from(
-      section.querySelectorAll("figure.lh-image-container"),
-    );
+    const figures = Array.from(section.querySelectorAll(imageFigureSelector));
     if (!figures.length) return null;
 
     const isAllowedChild = (element) =>
@@ -327,7 +327,7 @@
         );
         imageSections.forEach((section) => {
           section
-            .querySelectorAll("figure.lh-image-container")
+            .querySelectorAll(imageFigureSelector)
             .forEach((figure) => {
               preserveImageAlignment(figure, figure);
               gallery.appendChild(figure);
@@ -346,6 +346,9 @@
   }
 
   function groupConsecutiveImages(contentBody) {
+    const textBlocks = Array.from(contentBody.querySelectorAll(".lh-text"));
+    textBlocks.forEach(groupImagesWithinSection);
+
     const sections = Array.from(contentBody.querySelectorAll(".lh-section"));
     sections.forEach(groupImagesWithinSection);
     groupImageOnlySections(contentBody);
