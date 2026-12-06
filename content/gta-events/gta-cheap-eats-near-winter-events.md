@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: wiki
 title: "GTA Cheap Eats Near Winter Events"
 condo: "GTA Events"
 community_key: "comm-gta-events"
@@ -10,16 +10,12 @@ submission_id: "update-mxccrizo-xcvvqke6"
 
 
 date: 2026-12-06T21:27:42.212Z
+content_type: wiki
+community: "GTA Events"
+last_verified: 2026-12-05
+summary: "GTA Cheap Eats Near Winter Events"
 ---
 
-# GTA Cheap Eats Near Winter Events
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 This page shares options to eat near winter events in the GTA.
 
 **Machida Shoten** Japanese ramen on College Street.**What to try:** the Original ramen.
@@ -44,11 +40,4 @@ Nepalese momos and Hakka dishes in Scarborough.
 
 **Map**: [https://www.google.com/maps/search/?api=1&query=MOBA+869+Dundas+St+W+Toronto](https://www.google.com/maps/search/?api=1&query=MOBA+869+Dundas+St+W+Toronto)
 
-**1 of 2**
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
+## 1 of 2
