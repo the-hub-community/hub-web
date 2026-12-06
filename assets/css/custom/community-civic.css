@@ -137,6 +137,7 @@ button, input, select, textarea { font: inherit; }
 .civic-type-filter button { flex: 0 0 auto; padding: 0 14px; }
 .civic-toolbar__meta { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
 .civic-result-count { color: var(--civic-muted); font-variant-numeric: tabular-nums; }
+.civic-mobile-filter-control { display: none; }
 
 .civic-feed-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .civic-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--civic-border); border-radius: 8px; background: #fff; overflow: hidden; }
@@ -418,9 +419,13 @@ button, input, select, textarea { font: inherit; }
   .civic-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; width: 100%; }
   .civic-hero-actions .civic-btn { width: 100%; min-width: 0; padding: 8px 10px; font-size: .82rem; line-height: 1.25; }
   .civic-hero-alert-link { grid-column: 1 / -1; justify-self: start; }
-  .civic-toolbar__meta { align-items: flex-start; flex-direction: column; padding: 8px 0; }
-  .civic-segments#sortSwitch { width: 100%; overflow-x: auto; }
-  .civic-segments#sortSwitch button { flex: 0 0 auto; padding: 0 10px; }
+  .civic-toolbar__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 8px; padding: 8px 0; }
+  .civic-result-count { grid-column: 1 / -1; }
+  .civic-type-filter, .civic-segments#sortSwitch { display: none; }
+  .civic-mobile-filter-control { display: grid; gap: 4px; min-width: 0; color: var(--civic-muted); font-size: .75rem; font-weight: 750; }
+  .civic-mobile-filter-control select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--civic-border); border-radius: 7px; background: #fff; color: var(--civic-ink); padding: 0 10px; font: inherit; font-size: .84rem; }
+  .civic-sort-controls { display: contents; }
+  .civic-top-window { grid-column: 1 / -1; }
   .civic-card__footer { flex-wrap: wrap; }
   .civic-card__footer button:last-child { margin-left: 0; }
   .civic-pinned { grid-template-columns: auto 1fr; }

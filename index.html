@@ -54,6 +54,28 @@ saved_view: false
       </div>
       <div class="civic-toolbar__meta">
         <span id="resultCount" class="civic-result-count">0 posts</span>
+        <label class="civic-mobile-filter-control">
+          <span>Post type</span>
+          <select id="mobileTypeFilter" aria-label="Filter posts by type">
+            <option value="all">All types</option>
+            <option value="broadcast">Broadcasts</option>
+            <option value="discussion">Discussions</option>
+            <option value="event">Events</option>
+            <option value="request">Requests</option>
+            <option value="deals">Deals</option>
+          </select>
+        </label>
+        <label class="civic-mobile-filter-control">
+          <span>Sort by</span>
+          <select id="mobileSortFilter" aria-label="Sort posts">
+            <option value="forYou">For You</option>
+            <option value="urgent">Urgent Near Me</option>
+            <option value="nearby">Nearby</option>
+            <option value="discussions">Active Discussions</option>
+            <option value="latest">Latest</option>
+            <option value="top">Top Verified</option>
+          </select>
+        </label>
         <div class="civic-sort-controls">
           <div class="civic-segments" id="sortSwitch" aria-label="Sort posts">
             <button type="button" data-sort="forYou" aria-pressed="false">For You</button>

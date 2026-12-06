@@ -1183,6 +1183,8 @@
       button.classList.toggle("is-active", button.dataset.sort === activeSort);
       button.setAttribute("aria-pressed", String(button.dataset.sort === activeSort));
     });
+    document.getElementById("mobileTypeFilter").value = activeType;
+    document.getElementById("mobileSortFilter").value = activeSort;
     const topWindowControl = document.getElementById("topWindowControl");
     const topWindowSelect = document.getElementById("topWindowSelect");
     topWindowControl.hidden = activeSort !== "top";
@@ -1784,6 +1786,20 @@
       if (hubSelect) {
         return;
       }
+      if (event.target.closest("#mobileTypeFilter")) {
+        activeType = event.target.value;
+        render();
+        return;
+      }
+      if (event.target.closest("#mobileSortFilter")) {
+        if (event.target.value === "nearby" && !userLocationCity) {
+          requestUserLocation(true);
+          return;
+        }
+        activeSort = event.target.value;
+        render();
+        return;
+      }
       if (event.target.closest("#homeCitySelect")) selectFeedCity(event.target.value);
     });
 
@@ -1850,10 +1866,29 @@
       render();
     });
     document.getElementById("showAllPosts").addEventListener("click", () => {
-      activeHub = "all"; activeType = "all"; searchText = ""; savedOnly = false;
+      activeHub = "all";
+      activeCategory = "";
+      activeCity = "";
+      activeType = "all";
+      searchText = "";
+      savedOnly = false;
       activeSort = "latest";
+      saveCity("");
+      history.pushState({}, "", categoryUrl("", ""));
       if (feedSearch) feedSearch.value = "";
       closeSiteSearchResults();
+      try {
+        const preferences = JSON.parse(localStorage.getItem(ONBOARDING_KEY) || "null");
+        if (preferences?.seen === true) {
+          localStorage.setItem(ONBOARDING_KEY, JSON.stringify({
+            ...preferences,
+            hubId: "all",
+            type: "all",
+          }));
+        }
+      } catch (error) {
+        console.error("Could not clear saved feed preferences.", error);
+      }
       document.querySelectorAll("[data-type]").forEach((button) => {
         const active = button.dataset.type === "all";
         button.classList.toggle("is-active", active);
