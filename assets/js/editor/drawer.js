@@ -326,45 +326,17 @@ export function addSectionToDrawer(
   const editorArea = sectionElement.querySelector(".editor-area");
   if (aiBtn && editorArea) {
     aiBtn.addEventListener("click", async () => {
-      const inlineMedia = window.ResiHubEditorInlineMedia;
-      const prepared = inlineMedia?.prepareForFormatting(editorArea);
-      if (!prepared) {
-        window.ResiHubSubmissionProgress?.error(
-          "Formatting failed",
-          "Inline media formatter is unavailable. Reload and retry.",
-        );
-        return;
-      }
-      const rawText = prepared.text;
-      if (!rawText || rawText.length < 10) return;
       const originalIcon = aiBtn.innerHTML;
       aiBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
       aiBtn.disabled = true;
       try {
-        const endpoint =
-          window.ResiHubApi?.ENDPOINTS?.autoFormat ||
-          "https://api.hubcollective.ca/api/ai/auto-format";
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: rawText }),
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success || !data.text)
-          throw new Error(data.error || "Could not format content.");
-        if (!prepared.markersPreserved(data.text))
-          throw new Error("AI changed one or more media markers. Original content was kept.");
         const formatter = window.ResiHubContentFormatter;
-        if (!formatter) throw new Error("Content formatter is unavailable.");
-        const formattedHtml = formatter.markdownToHtml(data.text);
-        if (!formatter.preservesText(formattedHtml, rawText))
-          throw new Error("Formatting changed your text. Original content was kept.");
-        const restoredHtml = prepared.restore(formattedHtml);
-        if (restoredHtml === null)
-          throw new Error("Could not restore inline media. Original content was kept.");
-        editorArea.innerHTML = restoredHtml;
-        formatter.formatEditorContent(editorArea);
-        editorArea.dispatchEvent(new Event("input", { bubbles: true }));
+        const title = document.getElementById("title")?.value || "";
+        const templateId = /\bdeals?\b/i.test(title) ? "deals" : undefined;
+        if (!formatter?.formatEditorWithAI) {
+          throw new Error("Content formatter is unavailable. Reload and retry.");
+        }
+        await formatter.formatEditorWithAI(editorArea, templateId);
       } catch (err) {
         console.error("Format failed:", err);
         window.ResiHubSubmissionProgress?.error(

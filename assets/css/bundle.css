@@ -18019,6 +18019,14 @@ html.theme-transitioning * {
   overflow-wrap: anywhere;
 }
 
+.lh-text li a:not(.lh-directions-link) {
+  color: var(--primary, #35568e);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+}
+
 .lh-text ul,
 .lh-text ol {
   margin-block: 0.55rem 1rem;

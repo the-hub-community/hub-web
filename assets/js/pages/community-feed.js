@@ -40,6 +40,9 @@
   const seedWikiByPageKey = new Map((seed.wikis || [])
     .filter((wiki) => wiki.pageKey)
     .map((wiki) => [String(wiki.pageKey), wiki]));
+  const seedPageUrlByKey = new Map((seed.pageUrls || [])
+    .filter((page) => page.pageKey && page.url)
+    .map((page) => [String(page.pageKey), decodeText(page.url)]));
 
   let posts = [];
   let communitySyncPromise = Promise.resolve();
@@ -177,6 +180,19 @@
     const pageKey = decodeText(post.pageKey || post.page_key || post.id);
     const seedPost = seedPostById.get(String(post.id)) || seedPostById.get(pageKey);
     const seedWiki = seedWikiByPageKey.get(pageKey);
+    const pageUrl = [
+      post.pageUrl,
+      seedPost?.pageUrl,
+      seedWiki?.url,
+      seedPageUrlByKey.get(pageKey),
+    ].map(decodeText).find((candidate) => {
+      if (!candidate) return false;
+      try {
+        return new URL(candidate, window.location.href).origin === window.location.origin;
+      } catch {
+        return false;
+      }
+    }) || "";
     const communityKey = decodeText(post.communityKey || post.community_key || post.hubId || "");
     const replies = Array.isArray(post.replies) ? post.replies : [];
     const suppliedReplyCount = post.replyCount ?? post.reply_count;
@@ -199,7 +215,7 @@
       listingType: isRetailDeal ? "Local Deals" : post.listingType,
       city: resolvePostCity(post),
       pageKey,
-      pageUrl: decodeText(post.pageUrl || seedPost?.pageUrl || seedWiki?.url || ""),
+      pageUrl,
       communityKey,
       author: decodeText(post.author),
       source,
@@ -956,7 +972,7 @@
     </button>`;
   }
 
-  function metadata(post) {
+  function metadataText(post) {
     const typeLabel = {
       broadcast: post.priority === "Urgent" ? "Urgent Civic Alert" : "Community Notice",
       listing: "Listing",
@@ -968,7 +984,11 @@
       offer: "Neighbor Offer",
     }[post.type];
     const displayLabel = post.category === "events" ? "Community Event" : typeLabel;
-    return `<span>${escapeHtml(post.hub)} · ${escapeHtml(displayLabel)} · ${relativeTime(post.createdAt)} · ${post.verifiedAt ? "Verified" : "Community"}</span>`;
+    return `${decodeText(post.hub)} · ${displayLabel} · ${relativeTime(post.createdAt)} · ${post.verifiedAt ? "Verified" : "Community"}`;
+  }
+
+  function metadata(post) {
+    return `<span>${escapeHtml(metadataText(post))}</span>`;
   }
 
   function card(post) {
@@ -1259,7 +1279,9 @@
       if (!response.ok) throw new Error(`Community page could not load (${response.status}).`);
 
       const pageDocument = new DOMParser().parseFromString(await response.text(), "text/html");
-      const pageContent = pageDocument.querySelector(".wiki-render");
+      const pageContent =
+        pageDocument.querySelector("main.main-content .wiki-page.wiki-render") ||
+        pageDocument.querySelector("main.main-content .broadcast-page__body");
       if (!pageContent) throw new Error("Community page content was not found.");
       if (page.dataset.postId !== post.id || page.hidden) return;
 
@@ -1380,7 +1402,7 @@
     content.innerHTML = `
       <article class="civic-post-page__article">
       <header class="civic-post-page__header">
-        <div class="civic-detail-meta">${escapeHtml(metadata(post).replace(/<[^>]+>/g, ""))}</div>
+        <div class="civic-detail-meta">${escapeHtml(metadataText(post))}</div>
         <h1 id="postPageTitle">${escapeHtml(post.title)}</h1>
         <p class="civic-detail-author">${escapeHtml(post.author)} · ${escapeHtml(post.authorRole || "Community Member")}</p>
         <p class="civic-detail-reading-time"><i class="fa-regular fa-clock" aria-hidden="true"></i> ${estimatedReadMinutes(post.details || post.summary)} min read</p>
@@ -1567,10 +1589,11 @@
   }
 
   function editPageUrl(post) {
-    if (!post.pageUrl || post.type === "listing") return "";
+    if (!post.pageUrl) return "";
     try {
       const url = new URL(post.pageUrl, window.location.href);
       if (url.origin !== window.location.origin) return "";
+      if (post.type === "listing" && !url.pathname.includes("/content/")) return "";
       url.searchParams.set("edit", "1");
       return url.href;
     } catch (error) {

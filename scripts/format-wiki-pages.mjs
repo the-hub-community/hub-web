@@ -58,6 +58,31 @@ function mediaInclude(media) {
   return `{% include media-figure.html src="${src}" alt="${alt}" %}`;
 }
 
+function indentInlineMapLinks(markdown) {
+  return markdown.split("\n").map((line) => {
+    const bullet = line.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+    if (!bullet) return line;
+
+    const mapLinks = [];
+    const mapLinkPattern =
+      /(?:\s*[—–-]\s*)?(Google Maps|Apple Maps)\s*:\s*(\[[^\]]+\]\(https?:\/\/[^)\s]+\)|https?:\/\/\S+)/gi;
+    const parentText = bullet[3]
+      .replace(mapLinkPattern, (_match, label, url) => {
+        mapLinks.push(`${label}: ${url}`);
+        return "";
+      })
+      .replace(/\s+/g, " ")
+      .replace(/\s+[—–-]\s*$/, "")
+      .trim();
+
+    if (!mapLinks.length || !parentText) return line;
+
+    const parent = `${bullet[1]}${bullet[2]} ${parentText}`;
+    const children = mapLinks.map((mapLink) => `${bullet[1]}  - ${mapLink}`);
+    return [parent, ...children].join("\n");
+  }).join("\n");
+}
+
 function cleanBody(body) {
   let out = body
     .replace(/&lt;/g, "<")
@@ -136,7 +161,7 @@ function cleanBody(body) {
     return chunks.join("\n\n");
   }).join("\n");
   out = out.replace(/^-\s*({%\s*include\s+(?:media-figure|video-embed)[^%]*%})\s*(.+)$/gm, "$1\n\n- $2");
-  return out + "\n";
+  return indentInlineMapLinks(out) + "\n";
 }
 
 const expiredBroadcastNames = [

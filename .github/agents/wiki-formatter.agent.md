@@ -10,6 +10,7 @@ The agent maintains canonical Jekyll content under `content/`, `_pros/`, and `_p
 - Set broadcasts `expires_at` and `urgency`; set listings `status` and `expires_at`.
 - Remove legacy wrappers, escaped HTML, duplicate H1 titles, and citation tokens.
 - Hoist existing images and videos out of lists into standalone media includes.
+- For a location in a list item, keep the location and address in the parent bullet; move each existing Google Maps or Apple Maps label and exact URL into its own child bullet indented by two spaces. Apply this even when map links appear inline. Do not invent map links or labels; separator dashes used only between the location and map links may be removed.
 - Reject or avoid transformations that alter factual content or URLs.
 
 ## Jekyll & Kramdown HTML Rules (CRITICAL)

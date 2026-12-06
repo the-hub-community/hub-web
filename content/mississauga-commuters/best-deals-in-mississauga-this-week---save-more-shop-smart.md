@@ -98,9 +98,6 @@ FASHION
 - **2XU Pop-Up Warehouse Sale — up to 90% off compression, running and triathlon apparel, Dec 4-6, Venture X Heartland, 600 Matheson Blvd W, Unit 5, Mississauga; Fri Dec 4 5:30-9:30 PM, Sat Dec 5 9:30 AM-5:30 PM, Sun Dec 6 10 AM-5 PM, in person only, all sales final**
 - 📍 2XU Pop-Up Warehouse Sale, 600 Matheson Blvd W, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga](https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga)
 - **$10 Shoe and Clothing Warehouse Sale — Dec 8-13, International Centre Hall 6, 6900 Airport Rd, Mississauga**
--
-
-daddr=International+Centre%2C+6900+Airport+Rd%2C+Mississauga)
 
 ## FLIPP OFFERS - MISSISSAUGA FLYERS THIS WEEK
 
@@ -113,7 +110,7 @@ daddr=International+Centre%2C+6900+Airport+Rd%2C+Mississauga)
 - **Home Depot — Black Friday flyer Nov 26-Dec 9 — [https://flyerseek.com/home-depot-circular/](https://flyerseek.com/home-depot-circular/)**
 ****
 
-STORE DIRECTIONS
+**STORE DIRECTIONS**
 
 - 📍 Best Buy, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Mississauga)
 - 📍 Walmart, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Walmart+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Walmart+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Walmart+Mississauga](https://maps.apple.com/?daddr=Walmart+Mississauga)
