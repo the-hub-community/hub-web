@@ -19,7 +19,6 @@ summary: "Upcoming Delhi Events & Kids’ Activities (Nov–Dec 2026)"
 
 {% include video-embed.html provider="youtube" id="Jlxhk9GIMcQ" title="Video" %}
 
-
 Last checked: Nov 20, 2026. Events and kids' activities in Delhi, Nov–Dec 2026. Check each link before you go.
 
 ## Explore this community
@@ -36,37 +35,18 @@ Last checked: Nov 20, 2026. Events and kids' activities in Delhi, Nov–Dec 2026
 - [Official Details](https://in.bookmyshow.com/events/tcs-ruhaniyat-delhi/ET00516686)
 - 22nd SaMaPa Sangeet Sammelan — Kamani Auditorium, Mandi House — Nov 21–22, 5:45 PM. Nearest Metro: Mandi House.
 
-
-
-
-
 {% include video-embed.html provider="youtube" id="Q-bkm16gdyU" title="Video" %}
-
 
 ## UPCOMING MARKETS
 
 - Select Citywalk, Saket & DLF Promenade, Vasant Kunj — Winter / Christmas markets coming up in December, free entry, holiday decor and family dining. Nearest Metro: Malviya Nagar (Saket) or Vasant Vihar (Vasant Kunj).
 - [Official Details](https://www.youtube.com/watch?v=Q-bkm16gdyU)
 
-
-
-
-
-
-
-
 ## KIDS & FAMILY OUTINGS
 
 - National Science Centre — near Pragati Maidan Gate No. 1 — open daily 9:30 AM–6:00 PM. Interactive galleries and 3D shows.
 - India Gate, Kartavya Path & Children's Park — evening family walks, open lawns and play areas. Nearest Metro: Central Secretariat / Khan Market.
 - Surajkund weekend outings — relaxed half-day trip from Delhi. The annual Surajkund Crafts Mela is coming up in early February.
-
-
-
-
-
-
-
 
 ## PRACTICAL LOCAL TIPS
 

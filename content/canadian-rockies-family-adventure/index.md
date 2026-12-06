@@ -19,13 +19,6 @@ The Canadian Rockies are a breathtaking destination for families, but a successf
 
 Whether you are navigating the shuttle system to Moraine Lake or preparing for a day on the Icefields Parkway, use these guides as your trusted travel companion. Start with the **Pre-Trip Checklist** to lock in your reservations, then follow the daily guides for a smooth and memorable family adventure.
 
-
-
-
-
-
-
-
 ## Explore this community
 
 - [Pre-Trip Checklist: Bookings, Passes & Family Prep](/content/canadian-rockies-family-adventure/pre-trip-checklist--bookings-passes--family-prep.html) — Secure shuttle reservations, buy your park pass, book must-do activities, and prepare your vehicle and family for the journey.
