@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: wiki
 title: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
@@ -10,17 +10,13 @@ submission_id: "update-mxcdwh7d-ohpowdp8"
 last_checked: "2026-12-06"
 
 date: 2026-12-06T21:59:33.487Z
+content_type: wiki
+community: "mississauga-commuters"
+last_verified: 2026-12-05
+summary: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 ---
 
-# Best Deals in Mississauga This Week - Save More, Shop Smart
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-**1 of 4**
+## 1 of 4
 
 Last checked: Dec 6, 2026. Black Friday and Cyber Monday are over — these are the live post-Black Friday and day-to-day deals this week.
 
@@ -137,10 +133,3 @@ FASHION
 - 📍 McDonald’s, Mississauga
   - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga](https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga)
   - Apple Maps: [https://maps.apple.com/?daddr=McDonalds+Mississauga](https://maps.apple.com/?daddr=McDonalds+Mississauga)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
