@@ -422,6 +422,7 @@ button, input, select, textarea { font: inherit; }
   .civic-toolbar__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 8px; padding: 8px 0; }
   .civic-result-count { grid-column: 1 / -1; }
   .civic-type-filter, .civic-segments#sortSwitch { display: none; }
+  .civic-category-heading .civic-city-preference { display: none; }
   .civic-mobile-filter-control { display: grid; gap: 4px; min-width: 0; color: var(--civic-muted); font-size: .75rem; font-weight: 750; }
   .civic-mobile-filter-control select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--civic-border); border-radius: 7px; background: #fff; color: var(--civic-ink); padding: 0 10px; font: inherit; font-size: .84rem; }
   .civic-sort-controls { display: contents; }
@@ -454,7 +455,7 @@ button, input, select, textarea { font: inherit; }
 .civic-category-heading p:not(.civic-eyebrow), .civic-category-feed-heading p:not(.civic-eyebrow) { margin: 5px 0 0; color: var(--civic-muted); }
 .civic-eyebrow { margin: 0 0 4px; color: var(--civic-cobalt); font-size: .72rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .civic-city-preference { display: grid; gap: 4px; min-width: 158px; color: var(--civic-muted); font-size: .78rem; font-weight: 750; }
-.civic-city-preference select { min-height: 44px; border: 1px solid var(--civic-border); border-radius: 7px; background: #fff; color: var(--civic-ink); padding: 0 10px; font: inherit; }
+.civic-city-preference select { width: 100%; min-height: 44px; border: 1px solid var(--civic-border); border-radius: 7px; background: #fff; color: var(--civic-ink); padding: 0 10px; font: inherit; }
 .civic-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .civic-category-tile-wrap { position: relative; height: 220px; min-width: 0; }
 .civic-category-tile { width: 100%; height: 220px; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--civic-border); border-radius: 10px; background: linear-gradient(145deg, #fff, #f8fbff); padding: 18px; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }

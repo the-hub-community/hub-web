@@ -4,7 +4,6 @@
   const STORAGE_KEY = "hubcollective-community-posts-v1";
   const ONBOARDING_KEY = "hubcollective-onboarding:v1";
   const CATEGORY_VISITS_KEY = "hubcollective-category-visits:v1";
-  const SAVED_CITY_KEY = "hubcollective:saved-city:v1";
   const CATEGORY_DEFINITIONS = [
     { id: "deals", name: "Deals", icon: "fa-tags", description: "Local offers and finds" },
     { id: "events", name: "Events", icon: "fa-calendar-days", description: "What's happening nearby" },
@@ -61,8 +60,7 @@
   let topWindowDays = 7;
   const initialParams = new URLSearchParams(location.search);
   let activeCategory = CATEGORY_IDS.has(initialParams.get("category")) ? initialParams.get("category") : "";
-  let activeCity = initialParams.get("city") || getSavedCity();
-  if (activeCity || getFollowedHubIds().length) activeSort = "forYou";
+  let activeCity = initialParams.get("city") || "";
   let searchText = "";
   let siteSearchIndexPromise = null;
   let siteSearchRequestId = 0;
@@ -116,7 +114,6 @@
     if (activeCity) {
       activeCity = availableCities().find((city) => city.toLowerCase() === activeCity.toLowerCase()) || "";
     }
-    if (!activeCity && !getFollowedHubIds().length && activeSort === "forYou") activeSort = "latest";
   }
 
   function isRecent(value) {
@@ -840,24 +837,6 @@
     }
   }
 
-  function getSavedCity() {
-    try {
-      return localStorage.getItem(SAVED_CITY_KEY) || "";
-    } catch (error) {
-      console.error("Could not read the saved city preference.", error);
-      return "";
-    }
-  }
-
-  function saveCity(city) {
-    try {
-      if (city) localStorage.setItem(SAVED_CITY_KEY, city);
-      else localStorage.removeItem(SAVED_CITY_KEY);
-    } catch (error) {
-      console.error("Could not save the city preference.", error);
-    }
-  }
-
   function filteredPosts() {
     let list = posts.filter((post) =>
       matchesHubScope(post) &&
@@ -1119,9 +1098,11 @@
     const activity = categoryActivity();
     const tiles = document.getElementById("categoryTiles");
     const citySelect = document.getElementById("homeCitySelect");
+    const mobileCitySelect = document.getElementById("mobileCityFilter");
     const categoryTitle = document.getElementById("categoryHomeTitle");
     const globalStreamHeading = document.getElementById("globalStreamHeading");
     syncCitySelect(citySelect, activeCity);
+    syncCitySelect(mobileCitySelect, activeCity);
     document.querySelector("[data-clear-category]").hidden = !activeCategory;
     categoryTitle.textContent = activeCategory ? categoryLabel(activeCategory) : "Browse by category";
     tiles.hidden = Boolean(activeCategory);
@@ -1154,9 +1135,21 @@
   }
 
   function openHomeFeed() {
+    resetFeedFilters();
+  }
+
+  function resetFeedFilters() {
+    activeHub = "all";
     activeCategory = "";
-    const url = categoryUrl("", "");
-    history.pushState({}, "", url);
+    activeCity = "";
+    activeType = "all";
+    activeSort = "latest";
+    searchText = "";
+    savedOnly = false;
+    history.pushState({}, "", categoryUrl("", ""));
+    const feedSearch = document.getElementById("feedSearch");
+    if (feedSearch) feedSearch.value = "";
+    closeSiteSearchResults();
     showFeedPage();
     updateHubBanner();
     render();
@@ -1164,7 +1157,6 @@
 
   function selectFeedCity(city) {
     activeCity = availableCities().find((availableCity) => availableCity.toLowerCase() === String(city || "").toLowerCase()) || "";
-    saveCity(activeCity);
     const url = categoryUrl(activeCategory, activeCity);
     history.pushState({ category: activeCategory, city: activeCity }, "", url);
     render();
@@ -1191,9 +1183,16 @@
     topWindowSelect.value = String(topWindowDays);
     const list = filteredPosts();
     const resources = categoryResources(activeCategory);
-    document.getElementById("resultCount").textContent = resources.length
+    const resultCount = resources.length
       ? `${list.length + resources.length} result${list.length + resources.length === 1 ? "" : "s"}`
       : `${list.length} post${list.length === 1 ? "" : "s"}`;
+    document.getElementById("resultCount").textContent = activeCity && !resources.length
+      ? `${resultCount} in ${activeCity}`
+      : resultCount;
+    const emptyMessage = document.querySelector("#feedEmpty p");
+    emptyMessage.textContent = activeCity
+      ? `No posts in ${activeCity} yet. Choose All cities to see the global feed.`
+      : "Try another hub or clear current filters.";
     const grid = document.getElementById("feedGrid");
     grid.innerHTML = [...resources, ...list.map(card)].join("");
     document.getElementById("feedEmpty").hidden = list.length + resources.length !== 0;
@@ -1690,16 +1689,21 @@
     const post = posts.find((item) => item.id === postId) ||
       posts.find((item) => canonicalPostUrl(item)?.pathname === currentUrl.pathname);
     if (!post) {
+      activeHub = "all";
+      activeType = "all";
+      activeSort = "latest";
+      searchText = "";
+      savedOnly = currentUrl.searchParams.get("saved") === "1";
       const requestedCategory = currentUrl.searchParams.get("category") || "";
       activeCategory = CATEGORY_IDS.has(requestedCategory) ? requestedCategory : "";
       const requestedCity = currentUrl.searchParams.get("city") || "";
       const matchedCity = availableCities().find((city) => city.toLowerCase() === requestedCity.toLowerCase());
-      if (matchedCity) {
-        activeCity = matchedCity;
-      } else if (activeCategory) {
-        activeCity = "";
-      }
+      activeCity = matchedCity || "";
+      const feedSearch = document.getElementById("feedSearch");
+      if (feedSearch) feedSearch.value = "";
+      closeSiteSearchResults();
       if (activeCategory) markCategoryVisited(activeCategory);
+      updateHubBanner();
       render();
       showFeedPage();
       return;
@@ -1800,6 +1804,10 @@
         render();
         return;
       }
+      if (event.target.closest("#mobileCityFilter")) {
+        selectFeedCity(event.target.value);
+        return;
+      }
       if (event.target.closest("#homeCitySelect")) selectFeedCity(event.target.value);
     });
 
@@ -1866,36 +1874,7 @@
       render();
     });
     document.getElementById("showAllPosts").addEventListener("click", () => {
-      activeHub = "all";
-      activeCategory = "";
-      activeCity = "";
-      activeType = "all";
-      searchText = "";
-      savedOnly = false;
-      activeSort = "latest";
-      saveCity("");
-      history.pushState({}, "", categoryUrl("", ""));
-      if (feedSearch) feedSearch.value = "";
-      closeSiteSearchResults();
-      try {
-        const preferences = JSON.parse(localStorage.getItem(ONBOARDING_KEY) || "null");
-        if (preferences?.seen === true) {
-          localStorage.setItem(ONBOARDING_KEY, JSON.stringify({
-            ...preferences,
-            hubId: "all",
-            type: "all",
-          }));
-        }
-      } catch (error) {
-        console.error("Could not clear saved feed preferences.", error);
-      }
-      document.querySelectorAll("[data-type]").forEach((button) => {
-        const active = button.dataset.type === "all";
-        button.classList.toggle("is-active", active);
-        button.setAttribute("aria-pressed", String(active));
-      });
-      updateHubBanner();
-      render();
+      resetFeedFilters();
     });
 
     document.querySelectorAll("[data-compose-type]").forEach((button) => {
@@ -2260,25 +2239,6 @@
     document.title = activeCategory ? `${categoryLabel(activeCategory)} | HubCollective` : feedPageTitle;
   }
 
-  function restoreOnboardingPreferences() {
-    try {
-      const preferences = JSON.parse(localStorage.getItem(ONBOARDING_KEY) || "null");
-      if (!preferences || preferences.seen !== true) return false;
-      activeHub = preferences.hubId === "my" || hubs.some((hub) => hub.id === preferences.hubId)
-        ? preferences.hubId
-        : "all";
-      const legacyTypeMap = { listing: "request", ask: "request", offer: "request", evergreen: "discussion", update: "discussion" };
-      const selectedType = legacyTypeMap[preferences.type] || preferences.type;
-      const allowedTypes = ["all", "broadcast", "discussion", "event", "request"];
-      activeType = allowedTypes.includes(selectedType) ? selectedType : "all";
-      activeSort = activeHub === "all" ? "latest" : "forYou";
-      return true;
-    } catch (error) {
-      console.error("Could not load newcomer preferences.", error);
-      return false;
-    }
-  }
-
   function setupOnboarding() {
     if (!onboardingDialog) return;
     const form = document.getElementById("newcomerOnboardingForm");
@@ -2293,11 +2253,7 @@
 
     const markOnboardingSeen = () => {
       try {
-        localStorage.setItem(ONBOARDING_KEY, JSON.stringify({
-          seen: true,
-          hubId: activeHub,
-          type: activeType,
-        }));
+        localStorage.setItem(ONBOARDING_KEY, JSON.stringify({ seen: true }));
         return true;
       } catch (error) {
         console.error("Could not save newcomer preferences.", error);
@@ -2336,11 +2292,6 @@
   }
 
   load();
-  const restoredPreferences = restoreOnboardingPreferences();
-  if (!restoredPreferences && getFollowedHubIds().length) {
-    activeHub = "my";
-    activeSort = "forYou";
-  }
   setupActions();
   updateHubBanner();
   render();
