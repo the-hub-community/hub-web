@@ -78,4 +78,5 @@ Last checked: Nov 25, 2026. Christmas markets across Ontario for the 2026 holida
 
 - [https://christmasonthebay.ca](https://christmasonthebay.ca)
 - 📍 Directions ➡️ Google Maps: [https://www.google.com/maps/dir/?api=1&destination=12%20Nelson%20St%20E%2C%20Meaford%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=12%20Nelson%20St%20E%2C%20Meaford%2C%20ON)
-- 📍 Directions ➡️ Apple Maps: [https://maps.apple.com/?daddr=12%20Nelson%20St%20E%2C%20Meaford%2C%20ON](https://maps.apple.com/?daddr=12%20Nelson%20St%20E%2C%20Meaford%2C%20ON) {% include video-embed.html provider="youtube" id="-NhsoJKCz4Y" title="Video" %}{% include video-embed.html provider="youtube" id="JMctJleemig" title="Video" %}{% include video-embed.html provider="youtube" id="nYmfh6VBX7A" title="Video" %}{% include video-embed.html provider="youtube" id="cUUcAsXrXCk" title="Video" %}
+- 📍 Directions ➡️ {% include video-embed.html provider="youtube" id="-NhsoJKCz4Y" title="Video" %}{% include video-embed.html provider="youtube" id="JMctJleemig" title="Video" %}{% include video-embed.html provider="youtube" id="nYmfh6VBX7A" title="Video" %}{% include video-embed.html provider="youtube" id="cUUcAsXrXCk" title="Video" %}
+  - Apple Maps: [https://maps.apple.com/?daddr=12%20Nelson%20St%20E%2C%20Meaford%2C%20ON](https://maps.apple.com/?daddr=12%20Nelson%20St%20E%2C%20Meaford%2C%20ON)
