@@ -124,12 +124,29 @@
   const BROADCAST_VISIBILITY_MS = 5 * 24 * 60 * 60 * 1000;
   const NOTICE_VISIBILITY_MS = 48 * 60 * 60 * 1000;
 
+  function parseTimestamp(value) {
+    if (value instanceof Date) return value.getTime();
+    if (typeof value === "number") return value;
+    const text = String(value ?? "").trim();
+    if (!text) return NaN;
+    const normalized = text.replace(
+      /^(\d{4}-\d{2}-\d{2})[ ](\d{2}:\d{2}:\d{2})(?:\s*(Z|[+-]\d{2}:?\d{2}))?$/i,
+      (_, date, time, zone = "") => {
+        const isoZone = zone && zone.toUpperCase() !== "Z" && !zone.includes(":")
+          ? `${zone.slice(0, 3)}:${zone.slice(3)}`
+          : zone;
+        return `${date}T${time}${isoZone}`;
+      },
+    );
+    return new Date(normalized).getTime();
+  }
+
   function isPostWithinVisibilityWindow(post) {
     if (!post) return false;
     const now = Date.now();
     const explicitExpiries = [post.expiresAt, post.pinnedUntilUtc, post.eventEndAt]
       .filter(Boolean)
-      .map((value) => new Date(value).getTime());
+      .map(parseTimestamp);
     if (explicitExpiries.some((expiry) => !Number.isFinite(expiry) || expiry <= now)) return false;
 
     if (["events", "deals"].includes(post.category)) {
@@ -138,7 +155,7 @@
     }
 
     if (!["broadcast", "notification"].includes(post.type) || explicitExpiries.length) return true;
-    const createdAt = new Date(post.createdAt).getTime();
+    const createdAt = parseTimestamp(post.createdAt);
     if (!Number.isFinite(createdAt)) return false;
     const expiresAt = createdAt + (
       post.type === "notification" ? NOTICE_VISIBILITY_MS : BROADCAST_VISIBILITY_MS

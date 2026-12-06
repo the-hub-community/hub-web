@@ -7,6 +7,11 @@
   --civic-paper: #fbfcfa;
 }
 
+body.page-civic-feed {
+  color-scheme: light;
+  --on-surface: var(--civic-ink);
+  --on-surface-variant: var(--civic-muted);
+}
 html { scroll-padding-top: 82px; }
 body { background: var(--civic-paper) !important; color: var(--civic-ink); }
 h1, h2, h3, .hub-directory__intro h1 { font-family: var(--font-editorial, "Merriweather", Georgia, serif); }
