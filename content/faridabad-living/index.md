@@ -16,7 +16,6 @@ summary: "The Most Beautiful Christmas Places in Faridabad 2026"
 
 {% include video-embed.html provider="youtube" id="dCB8iQXdebM" title="Video" %}
 
-
 Last checked: Nov 23, 2026. The most beautiful Christmas places and events in Faridabad for the 2026 holiday season. Check each official link before you go.
 
 ## FARIDABAD
