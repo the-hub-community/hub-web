@@ -96,7 +96,9 @@ FASHION
 ## LIQUIDATION DEALS - GTA
 
 - **2XU Pop-Up Warehouse Sale — up to 90% off compression, running and triathlon apparel, Dec 4-6, Venture X Heartland, 600 Matheson Blvd W, Unit 5, Mississauga; Fri Dec 4 5:30-9:30 PM, Sat Dec 5 9:30 AM-5:30 PM, Sun Dec 6 10 AM-5 PM, in person only, all sales final**
-- 📍 2XU Pop-Up Warehouse Sale, 600 Matheson Blvd W, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga](https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga)
+- 📍 2XU Pop-Up Warehouse Sale, 600 Matheson Blvd W, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=600+Matheson+Blvd+W%2C+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga](https://maps.apple.com/?daddr=600+Matheson+Blvd+W%2C+Mississauga)
 - **$10 Shoe and Clothing Warehouse Sale — Dec 8-13, International Centre Hall 6, 6900 Airport Rd, Mississauga**
 
 ## FLIPP OFFERS - MISSISSAUGA FLYERS THIS WEEK
@@ -110,16 +112,38 @@ FASHION
 - **Home Depot — Black Friday flyer Nov 26-Dec 9 — [https://flyerseek.com/home-depot-circular/](https://flyerseek.com/home-depot-circular/)**
 ****
 
-**STORE DIRECTIONS**
+## STORE DIRECTIONS
 
-- 📍 Best Buy, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Mississauga)
-- 📍 Walmart, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Walmart+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Walmart+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Walmart+Mississauga](https://maps.apple.com/?daddr=Walmart+Mississauga)
-- 📍 Canadian Tire, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Canadian+Tire+Mississauga](https://maps.apple.com/?daddr=Canadian+Tire+Mississauga)
-- 📍 Home Depot, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Home+Depot+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Home+Depot+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Home+Depot+Mississauga](https://maps.apple.com/?daddr=Home+Depot+Mississauga)
-- 📍 Costco, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Costco+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Costco+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Costco+Mississauga](https://maps.apple.com/?daddr=Costco+Mississauga)
-- 📍 No Frills, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga](https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga](https://maps.apple.com/?daddr=No+Frills+Mississauga)
-- 📍 Food Basics, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Food+Basics+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Food+Basics+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Food+Basics+Mississauga](https://maps.apple.com/?daddr=Food+Basics+Mississauga)
-- 📍 Loblaws, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Loblaws+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Loblaws+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Loblaws+Mississauga](https://maps.apple.com/?daddr=Loblaws+Mississauga)
-- 📍 Real Canadian Superstore, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Real+Canadian+Superstore+Mississauga](https://maps.apple.com/?daddr=Real+Canadian+Superstore+Mississauga)
-- 📍 Mark's, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Marks+Mississauga](https://maps.apple.com/?daddr=Marks+Mississauga)
-- 📍 McDonald's, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga](https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=McDonalds+Mississauga](https://maps.apple.com/?daddr=McDonalds+Mississauga)
+- 📍 Best Buy, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Mississauga)
+- 📍 Walmart, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Walmart+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Walmart+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Walmart+Mississauga](https://maps.apple.com/?daddr=Walmart+Mississauga)
+- 📍 Canadian Tire, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Canadian+Tire+Mississauga](https://maps.apple.com/?daddr=Canadian+Tire+Mississauga)
+- 📍 Home Depot, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Home+Depot+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Home+Depot+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Home+Depot+Mississauga](https://maps.apple.com/?daddr=Home+Depot+Mississauga)
+- 📍 Costco, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Costco+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Costco+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Costco+Mississauga](https://maps.apple.com/?daddr=Costco+Mississauga)
+- 📍 No Frills, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga](https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga](https://maps.apple.com/?daddr=No+Frills+Mississauga)
+- 📍 Food Basics, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Food+Basics+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Food+Basics+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Food+Basics+Mississauga](https://maps.apple.com/?daddr=Food+Basics+Mississauga)
+- 📍 Loblaws, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Loblaws+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Loblaws+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Loblaws+Mississauga](https://maps.apple.com/?daddr=Loblaws+Mississauga)
+- 📍 Real Canadian Superstore, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Real+Canadian+Superstore+Mississauga](https://maps.apple.com/?daddr=Real+Canadian+Superstore+Mississauga)
+- 📍 Mark's, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=Marks+Mississauga](https://maps.apple.com/?daddr=Marks+Mississauga)
+- 📍 McDonald's, Mississauga
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga](https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga)
+  - Apple Maps: [https://maps.apple.com/?daddr=McDonalds+Mississauga](https://maps.apple.com/?daddr=McDonalds+Mississauga)
