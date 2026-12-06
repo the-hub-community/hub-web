@@ -6,7 +6,7 @@ community_key: "comm-gta-events"
 page_key: "page-mwe1wdeq-d7gn1idx"
 date: 2026-11-13T02:49:06.506Z
 content_type: wiki
-community: "GTA Events"
+community: "gta-events"
 last_verified: 2026-12-05
 summary: "GTA Cheap Eats Near Winter Events"
 ---
@@ -35,7 +35,7 @@ Nepalese momos and Hakka dishes in **Scarborough**.
 
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1794524474863-sec1-img0-media_generation_a_plate_of_nepalese_steamed_mo_0_3969b1c1_284a_42c6_8624_49fe4c8953da.webp" alt="Steamed Nepalese momos at MAD MOMO & Hakka" %}
 
-### Habibz Corner** 
+### Habibz Corner**
 
 Halal food on Queen Street West
 
@@ -45,7 +45,7 @@ Halal food on Queen Street West
 
 ### MOBA
 
-**Indian food** in **Trinity-Bellwoods**. 
+**Indian food** in **Trinity-Bellwoods**.
 
 **Address**: 869 Dundas St W, **Toronto**. **Website:** https://www.mobarestaurant.com/
 
