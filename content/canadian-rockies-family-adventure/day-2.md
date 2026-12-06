@@ -25,10 +25,6 @@ summary: "Day 2: Jasper Highlights – Maligne Lake, SkyTram & Wildlife"
 
 - The town of Jasper is a useful base for exploring the park, Maligne Lake, and the Icefields Parkway.
 
-
-
-
-
 ## How to get there
 
 - From Edmonton, Jasper is about a 4-hour drive via Highway 16.
@@ -43,11 +39,8 @@ summary: "Day 2: Jasper Highlights – Maligne Lake, SkyTram & Wildlife"
 
 - The pass is $10 CAD per person per day.
 
-
-
-
-
 ## 3-day itinerary
+
 ## Day 1
 
 - Drive the Icefields Parkway.
@@ -71,13 +64,6 @@ summary: "Day 2: Jasper Highlights – Maligne Lake, SkyTram & Wildlife"
 - Visit Miette Hot Springs.
 
 - Walk the Valley of the Five Lakes.
-
-
-
-
-
-
-
 
 ## What to check before you go
 

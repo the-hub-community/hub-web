@@ -65,12 +65,6 @@ Last checked: Nov 20, 2026. Upcoming events in the GTA, winter 2026-27. Check ea
 
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795218577437-sec0-img5-aga_khan_museum.jpg" alt="Winter holiday workshops at the Aga Khan Museum" %}
 
-
-
-
-
-
-
 ## UPCOMING EVENTS
 
 - Santa Claus Parade — Sun Nov 22, 12:30pm, Christie Pits to St Lawrence Market — FREE.
