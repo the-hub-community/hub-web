@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: wiki
 title: "Understanding Ontario School Assessments (EQAO & OSSLT)"
 condo: "education-kids-activities"
 community_key: "comm-education-kids-activities"
@@ -10,26 +10,21 @@ submission_id: "update-mxdwrtcv-32usqx73"
 last_checked: "2026-12-07"
 
 date: 2026-12-07T23:35:34.738Z
+content_type: wiki
+community: "education-kids-activities"
+last_verified: 2026-12-05
+summary: "Understanding Ontario School Assessments (EQAO & OSSLT)"
 ---
 
-# Understanding Ontario School Assessments (EQAO & OSSLT)
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 7, 2026
 
 Ontario students write province-wide assessments in Grades 3, 6, 9 and 10. This page explains what each one is, what it c
 
 ounts for, and where school ratings actually come from.
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796686533228-sec0-img0-students_testing_laptops.jpg" alt="students testing laptops" title="students testing laptops" class="lh-fluid-img">
-</figure></div>
-**FOR KIDS OR FOR SCHOOL RATINGS? THE SHORT ANSWER**
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796686533228-sec0-img0-students_testing_laptops.jpg" alt="students testing laptops" %}
+
+## FOR KIDS OR FOR SCHOOL RATINGS? THE SHORT ANSWER
 
 - Both — but they are two different uses of the same results.
 - For your child: every student who writes gets an individual report showing how they are doing against the Ontario Curriculum.
@@ -41,7 +36,7 @@ ounts for, and where school ratings actually come from.
 - School ratings come from somewhere else: the Fraser Institute turns EQAO results into a rating out of 10. EQAO produces the data; the Fraser Institute produces the ranking.
 - [https://fraserinstitute.org/studies/report-card-ontarios-elementary-schools-2025](https://fraserinstitute.org/studies/report-card-ontarios-elementary-schools-2025)
 
-**THE FOUR ASSESSMENTS AT A GLANCE**
+## THE FOUR ASSESSMENTS AT A GLANCE
 
 - Grade 3 — Reading, Writing and Mathematics — May 4 to June 8, 2027.
 - [https://www.eqao.com/](https://www.eqao.com/)
@@ -56,7 +51,7 @@ ounts for, and where school ratings actually come from.
 
 ****
 
-**HOW EACH ONE IS SCORED**
+## HOW EACH ONE IS SCORED
 
 - Grades 3, 6 and 9 are reported in Levels 1 to 4. **Level 3** is the provincial standard, and Levels 3 and 4 together count as meeting it.
 - [https://www.eqao.com/about-eqao/news-release/assessment-results-2025/](https://www.eqao.com/about-eqao/news-release/assessment-results-2025/)
@@ -65,7 +60,8 @@ ounts for, and where school ratings actually come from.
 - The provincial standard is not a pass or fail for Grades 3, 6 and 9 — it shows whether a student is meeting curriculum expectations at that grade.
 - [https://www.eqao.com/about-eqao/news-release/assessment-results-2025/](https://www.eqao.com/about-eqao/news-release/assessment-results-2025/)
 ****
-**HOW ONTARIO STUDENTS DID LAST YEAR (2024–25)**
+
+## HOW ONTARIO STUDENTS DID LAST YEAR (2024–25)
 
 - More than 574,000 students across Ontario wrote EQAO assessments in 2024–25.
 - [https://www.eqao.com/about-eqao/news-release/assessment-results-2025/](https://www.eqao.com/about-eqao/news-release/assessment-results-2025/)
@@ -82,7 +78,7 @@ ounts for, and where school ratings actually come from.
 - Math is the weak spot at every grade — and the gap is widest in Grade 6, where only about half of students met the standard.
 - [https://www.eqao.com/about-eqao/news-release/assessment-results-2025/](https://www.eqao.com/about-eqao/news-release/assessment-results-2025/)
 
-**WHAT COUNTS FOR YOUR CHILD**
+## WHAT COUNTS FOR YOUR CHILD
 
 - Grades 3 and 6: the results do not affect report card grades.
 - [https://stalphonsus.pvnccdsb.on.ca/academics/eqao-details-and-results](https://stalphonsus.pvnccdsb.on.ca/academics/eqao-details-and-results)
@@ -93,21 +89,21 @@ ounts for, and where school ratings actually come from.
 - Universities and colleges do not use EQAO scores for admission. The transcript shows only that the literacy requirement was met, not the OSSLT score.
 - [https://litguide.ca/osslt/eqao-vs-osslt](https://litguide.ca/osslt/eqao-vs-osslt)
 
-**IF THE OSSLT IS NOT PASSED**
+## IF THE OSSLT IS NOT PASSED
 
 - A student can write the OSSLT again at a later administration — there are fall and spring windows every year.
 - [https://www.eqao.com/the-assessments/osslt/](https://www.eqao.com/the-assessments/osslt/)
 - After two tries with at least one unsuccessful result, a student can take the Ontario Secondary School Literacy Course (OSSLC) instead. A principal can allow it earlier if it is in the student's best interest, and mature students can enrol directly.
 - [https://www.eqao.com/the-assessments/osslt/](https://www.eqao.com/the-assessments/osslt/)
 
-**HOW SCHOOLS USE THE RESULTS**
+## HOW SCHOOLS USE THE RESULTS
 
 - Schools and boards use the results to build literacy and numeracy improvement plans, direct extra resources where students need help, and give parents tips for home.
 - [https://mayfield.peelschools.org/eqao-and-osslt-results](https://mayfield.peelschools.org/eqao-and-osslt-results)
 - School, board and provincial results are public on EQAO's results pages, so any parent can look up their school.
 - [https://www.eqao.com/results/](https://www.eqao.com/results/)
 
-**WHERE SCHOOL RATINGS COME FROM**
+## WHERE SCHOOL RATINGS COME FROM
 
 - Ontario has no official government ranking of schools.
 - [https://www.peelschools.org/fraser-report](https://www.peelschools.org/fraser-report)
@@ -120,7 +116,7 @@ ounts for, and where school ratings actually come from.
 - EQAO and school boards warn that the ratings give an incomplete picture: they do not account for English-language learners, special education needs, or the social and economic circumstances of a school's students.
 - [https://www.peelschools.org/fraser-report](https://www.peelschools.org/fraser-report)
 
-**PRACTICE AND PREPARATION**
+## PRACTICE AND PREPARATION
 
 - EQAO publishes free sample and practice tests on the same online platform students write on, so your child can try the tools and question types first.
 - [https://www.eqao.com/](https://www.eqao.com/)
@@ -130,10 +126,3 @@ ounts for, and where school ratings actually come from.
 - [https://www.eqao.com/the-assessments/osslt/](https://www.eqao.com/the-assessments/osslt/)
 - EQAO hosts live webinars for parents and educators.
 - [https://www.eqao.com/](https://www.eqao.com/)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
