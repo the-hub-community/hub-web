@@ -8,7 +8,7 @@ submission_id: "update-mxcdwh7d-ohpowdp8"
 last_checked: "2026-12-06"
 date: 2026-12-06T21:59:33.487Z
 content_type: wiki
-community: "Mississauga Commuters"
+community: "mississauga-commuters"
 last_verified: 2026-12-05
 summary: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 ---
