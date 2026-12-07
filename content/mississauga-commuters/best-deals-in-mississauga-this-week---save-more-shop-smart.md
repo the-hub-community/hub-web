@@ -13,8 +13,6 @@ last_verified: 2026-12-05
 summary: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 ---
 
-## 1 of 4
-
 Last checked: Dec 6, 2026. Black Friday and Cyber Monday are over — these are the live post-Black Friday and day-to-day deals this week.
 
 ## TOP PICKS THIS WEEK

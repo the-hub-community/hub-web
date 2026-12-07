@@ -83,6 +83,39 @@ function indentInlineMapLinks(markdown) {
   }).join("\n");
 }
 
+function normalizeHeadingLevels(markdown) {
+  let fenceCharacter = "";
+  let fenceLength = 0;
+  let headingOffset = null;
+  let previousLevel = 1;
+
+  return markdown.split("\n").map((line) => {
+    const fence = line.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (fence) {
+      const character = fence[1][0];
+      if (!fenceCharacter) {
+        fenceCharacter = character;
+        fenceLength = fence[1].length;
+      } else if (character === fenceCharacter && fence[1].length >= fenceLength) {
+        fenceCharacter = "";
+        fenceLength = 0;
+      }
+      return line;
+    }
+    if (fenceCharacter) return line;
+
+    const heading = line.match(/^( {0,3})(#{1,6})(\s+.+?)(\r?)$/);
+    if (!heading) return line;
+
+    const originalLevel = heading[2].length;
+    if (headingOffset === null) headingOffset = Math.max(0, originalLevel - 2);
+    const shiftedLevel = Math.max(2, originalLevel - headingOffset);
+    const level = Math.min(shiftedLevel, previousLevel + 1);
+    previousLevel = level;
+    return `${heading[1]}${"#".repeat(level)}${heading[3]}${heading[4]}`;
+  }).join("\n");
+}
+
 function cleanBody(body) {
   let out = body
     .replace(/&lt;/g, "<")
@@ -247,6 +280,10 @@ for (const file of files) {
     }
 
     body = cleanBody(body);
+    const pageLayout = fm.match(/^layout:\s*["']?([^"'\s]+)/m)?.[1];
+    if (pageLayout === "wiki" || pageLayout === "hub") {
+      body = normalizeHeadingLevels(body);
+    }
     const next = `---\n${fm.trim()}\n---\n\n${body}`;
     if (next !== original) {
       fs.writeFileSync(file, next);

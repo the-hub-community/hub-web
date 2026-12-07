@@ -20,7 +20,7 @@ Whether you are looking for the best local coffee shop, need to borrow a tool, o
 
 - [Local Parks & Trails](/content/elm-drive/local-parks.html)
 
-#Getting Around
+## Getting Around
 
 We are just a short walk from the central transit station and a 15-minute drive to the highway.
 
