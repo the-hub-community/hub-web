@@ -19,11 +19,11 @@ summary: "Morning Transit Options to Union"
 If you are commuting to downtown Toronto, here is a breakdown of the best options from the Mississauga area.
 
 ## The GO Train (Milton Line) - Highly Recommended
-The fastest and most reliable way to get downtown. 
+The fastest and most reliable way to get downtown.
 *   **Stations:** Cooksville GO or Erindale GO.
 *   **Travel Time:** Approximately 30–35 minutes to Union Station.
 *   **Frequency:** Trains run roughly every 30 minutes during peak morning hours (6 AM to 9 AM).
-*   **Cost:** Roughly $8.50 one-way (presto). 
+*   **Cost:** Roughly $8.50 one-way (presto).
 *   **Pro Tip:** If you board at Cooksville, try to sit in the first 3 cars—it drops you closest to the York Concourse exit at Union.
 
 ## MiWay to Kipling Subway
