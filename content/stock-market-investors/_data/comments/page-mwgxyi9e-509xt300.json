@@ -2,7 +2,7 @@
   "page_key": "page-mwgxyi9e-509xt300",
   "community_key": "comm-stock-market-investors",
   "created_at": "2026-11-14T23:09:12.683Z",
-  "updated_at": "2026-12-04T14:19:46.513Z",
+  "updated_at": "2026-12-07T14:13:32.770Z",
   "comments": [
     {
       "id": "cmt-1cd92baf",
@@ -185,6 +185,15 @@
       "text": "EquityScout watch - Fri Dec 4\nNvidia 150.57\nIn near 144-145\nOut near 150-151\nSOXS 38.84\nIn near 43-44\nOut near 46-47\nOracle 107.69\nIn near 101-102\nOut near 107-108\nZscaler 302.75\nIn near 302-303\nOut near 309-310\nPrices change daily. Check live price before you act.",
       "status": "approved",
       "submitted_at": "2026-12-04T14:19:46.513Z",
+      "reviewed_at": null
+    },
+    {
+      "id": "cmt-803b43bb",
+      "author": "EquityScout",
+      "is_anonymous": false,
+      "text": "EquityScout watch - Mon Dec 7\nNvidia 138.81\nIn near 130-131\nOut near 138-139\nSOXS 46.41\nIn near 49-50\nOut near 51-52\nOracle 97.52\nIn near 94-95\nOut near 97-98\nZscaler 296.94\nIn near 291-292\nOut near 302-303\nPrices change daily. Check live price before you act.",
+      "status": "approved",
+      "submitted_at": "2026-12-07T14:13:32.770Z",
       "reviewed_at": null
     }
   ]
