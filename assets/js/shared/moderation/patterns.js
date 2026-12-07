@@ -15,11 +15,28 @@
 
   function hasPaymentCardNumber(text) {
     const textWithoutUrls = text.replace(/https?:\/\/\S+/gi, " ");
+    const candidates =
+      textWithoutUrls.match(
+        /\b\d{4}(?:[ -]?\d{4}){3}\b|\b\d{13,19}\b/g,
+      ) || [];
 
-    return (
-      /\b\d{4}(?:[ -]?\d{4}){3}\b/.test(textWithoutUrls) ||
-      /\b\d{13,19}\b/.test(textWithoutUrls)
-    );
+    return candidates.some((candidate) => {
+      const digits = candidate.replace(/\D/g, "");
+      let sum = 0;
+      let doubleDigit = false;
+
+      for (let i = digits.length - 1; i >= 0; i--) {
+        let digit = Number(digits[i]);
+        if (doubleDigit) {
+          digit *= 2;
+          if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        doubleDigit = !doubleDigit;
+      }
+
+      return sum % 10 === 0;
+    });
   }
 
   const RULES = [
