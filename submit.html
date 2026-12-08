@@ -57,8 +57,31 @@ sitemap: false
         <div class="composer-intent-grid" role="radiogroup" aria-label="Post type">
           <label class="composer-intent"><input type="radio" name="intent" value="broadcast"><i class="fa-solid fa-bullhorn"></i><strong>Broadcast / Alert</strong><span>Urgent or scheduled notice</span></label>
           <label class="composer-intent"><input type="radio" name="intent" value="community" checked><i class="fa-solid fa-book-open"></i><strong>Community Info</strong><span>Helpful long-term resource</span></label>
+          <label class="composer-intent"><input type="radio" name="intent" value="review"><i class="fa-solid fa-star"></i><strong>Review</strong><span>Review a place, service, product, or experience</span></label>
           <label class="composer-intent"><input type="radio" name="intent" value="notification"><i class="fa-solid fa-bell"></i><strong>Notification / Update</strong><span>Routine community change</span></label>
           <label class="composer-intent"><input type="radio" name="intent" value="listing"><i class="fa-solid fa-tag"></i><strong>Marketplace Listing</strong><span>Sell, give away, rent, or request</span></label>
+        </div>
+        <div id="reviewScopeGroup" class="form-group" hidden>
+          <label for="thcReviewScope">Review scope</label>
+          <select id="thcReviewScope" class="modern-input">
+            <option value="standalone" selected>Individual review (Hub-wide)</option>
+            <option value="community">Associate with a community</option>
+          </select>
+          <small class="form-hint">Standalone reviews are stored under the shared Reviews section. Community reviews are stored with that community.</small>
+        </div>
+        <div id="reviewCategoryGroup" class="form-group" hidden>
+          <label for="thcReviewCategory">Review category</label>
+          <select id="thcReviewCategory" class="modern-input">
+            <option value="places">Places</option>
+            <option value="services">Services</option>
+            <option value="products">Products</option>
+            <option value="education">Education</option>
+            <option value="food">Food &amp; Dining</option>
+            <option value="travel">Travel</option>
+            <option value="events">Events</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="other">Other</option>
+          </select>
         </div>
         <div class="form-group">
           <label for="thcCommunitySelect">Community</label>
@@ -117,6 +140,54 @@ sitemap: false
 
       <section class="submit-panel" data-panel="2" hidden>
         <h2 class="submit-panel__title">Add your content</h2>
+        <div id="reviewBuilder" class="submit-review-builder" hidden>
+          <div class="form-group">
+            <label for="reviewKind">Review type</label>
+            <select id="reviewKind" class="modern-input">
+              <option value="place">Place</option>
+              <option value="service">Service</option>
+              <option value="product">Product</option>
+              <option value="event">Event</option>
+              <option value="experience">Experience</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reviewSubject">What are you reviewing?</label>
+            <input type="text" id="reviewSubject" class="modern-input" maxlength="140" placeholder="e.g. Maple Community Swimming Pool">
+          </div>
+          <div class="form-group">
+            <label for="reviewRating">Rating</label>
+            <select id="reviewRating" class="modern-input">
+              <option value="1">1 / 5</option>
+              <option value="2">2 / 5</option>
+              <option value="3" selected>3 / 5</option>
+              <option value="4">4 / 5</option>
+              <option value="5">5 / 5</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reviewVerdict">Verdict</label>
+            <select id="reviewVerdict" class="modern-input">
+              <option value="yes">Recommended</option>
+              <option value="maybe" selected>Recommended with caveats</option>
+              <option value="no">Not recommended</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reviewSummary">Summary</label>
+            <textarea id="reviewSummary" class="modern-input" rows="4" maxlength="2000" placeholder="Give a short overview of your experience."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="reviewPros">Pros <span class="form-optional">(one per line)</span></label>
+            <textarea id="reviewPros" class="modern-input" rows="4" maxlength="2000" placeholder="Friendly staff&#10;Good value"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="reviewCons">Cons <span class="form-optional">(one per line)</span></label>
+            <textarea id="reviewCons" class="modern-input" rows="4" maxlength="2000" placeholder="Limited parking&#10;Busy weekends"></textarea>
+          </div>
+        </div>
+        <div id="communityContentBuilder">
         <div class="form-group">
           <label for="pageTemplateSelect">Start from a template <span class="form-optional">(optional)</span></label>
           <div class="submit-media-options__fields">
@@ -192,6 +263,7 @@ sitemap: false
             </div>
           </div>
         </details>
+        </div>
 
         <div class="submit-actions">
           <button type="button" class="btn btn--secondary submit-back" data-back="1">← Back</button>
@@ -222,12 +294,34 @@ sitemap: false
 <script src="{{ '/assets/js/page-templates.js' | relative_url }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  function syncReviewCommunityAssociation() {
+    const selectedIntent = document.querySelector('input[name="intent"]:checked')?.value || 'community';
+    const scope = document.getElementById('thcReviewScope')?.value || 'standalone';
+    const communityGroup = document.getElementById('thcCommunitySelect')?.closest('.form-group');
+    const communitySelect = document.getElementById('thcCommunitySelect');
+    const isStandaloneReview = selectedIntent === 'review' && scope === 'standalone';
+    if (communityGroup) communityGroup.hidden = isStandaloneReview;
+    if (communitySelect) communitySelect.required = selectedIntent !== 'review' || scope === 'community';
+  }
+
+  function syncReviewBuilder() {
+    const selectedIntent = document.querySelector('input[name="intent"]:checked')?.value || 'community';
+    const isReview = selectedIntent === 'review';
+    document.getElementById('reviewBuilder')?.toggleAttribute('hidden', !isReview);
+    document.getElementById('communityContentBuilder')?.toggleAttribute('hidden', isReview);
+    document.getElementById('reviewScopeGroup')?.toggleAttribute('hidden', !isReview);
+    document.getElementById('reviewCategoryGroup')?.toggleAttribute('hidden', !isReview);
+    syncReviewCommunityAssociation();
+  }
   document.querySelectorAll('.composer-intent input').forEach((radio) => {
     radio.addEventListener('change', () => {
       const hiddenType = document.querySelector('input[name="type"]');
       if (hiddenType) hiddenType.value = radio.value;
+      syncReviewBuilder();
     });
   });
+  document.getElementById('thcReviewScope')?.addEventListener('change', syncReviewCommunityAssociation);
+  syncReviewBuilder();
   const select = document.getElementById('thcCommunitySelect');
   const newGroup = document.getElementById('newCommunityGroup');
   const newCommunityInput = document.getElementById('thcNewCommunity');
@@ -404,6 +498,37 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function generatePreview() {
+    const selectedIntent = form?.querySelector('input[name="intent"]:checked')?.value || 'community';
+    if (selectedIntent === 'review') {
+      let communityName = 'Community';
+      if (select) {
+        if (select.value === '__new__') communityName = document.getElementById('thcNewCommunity')?.value.trim() || 'New Community';
+        else if (select.selectedIndex >= 0) communityName = select.options[select.selectedIndex].text;
+      }
+      const title = document.getElementById('thcPageTitle')?.value.trim() || 'Untitled Review';
+      const subject = escapeHtml(document.getElementById('reviewSubject')?.value.trim() || 'Untitled review');
+      const kind = escapeHtml(document.getElementById('reviewKind')?.value || 'other');
+      const rating = escapeHtml(document.getElementById('reviewRating')?.value || '3');
+      const verdictValue = document.getElementById('reviewVerdict')?.value || 'maybe';
+      const verdict = verdictValue === 'yes' ? 'Recommended' : verdictValue === 'no' ? 'Not recommended' : 'Recommended with caveats';
+      const summary = escapeHtml(document.getElementById('reviewSummary')?.value.trim() || 'Add a short summary.');
+      const pros = (document.getElementById('reviewPros')?.value || '').split('\n').map(v => v.trim()).filter(Boolean);
+      const cons = (document.getElementById('reviewCons')?.value || '').split('\n').map(v => v.trim()).filter(Boolean);
+      const previewContainer = document.querySelector('.submit-preview');
+      if (!previewContainer) return;
+      previewContainer.innerHTML =
+        `<div class="preview-chip"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(communityName)}</div>` +
+        `<h1>${escapeHtml(title)}</h1>` +
+        `<section class="review-preview-card"><header class="review-preview-card__header">` +
+        `<p class="review-preview-card__type">${kind} review</p><h2>${subject}</h2>` +
+        `<div class="review-preview-card__meta-row"><span class="review-preview-pill">${kind}</span><span class="review-preview-pill">${rating}/5</span></div>` +
+        `<p class="review-preview-card__rating">${'★'.repeat(Number(rating))}${'☆'.repeat(5 - Number(rating))} <span>${rating}/5 score</span></p>` +
+        `<p class="review-preview-card__verdict">Verdict: ${escapeHtml(verdict)}</p></header>` +
+        `<p class="review-preview-card__summary">${summary}</p>` +
+        `<div class="review-preview-card__grid"><div><h3>Pros</h3>${pros.length ? `<ul>${pros.map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>` : '<p>No pros added yet.</p>'}</div>` +
+        `<div><h3>Cons</h3>${cons.length ? `<ul>${cons.map(v => `<li>${escapeHtml(v)}</li>`).join('')}</ul>` : '<p>No cons added yet.</p>'}</div></div></section>`;
+      return;
+    }
     let communityName = 'Community';
     if (select) {
       if (select.value === '__new__') communityName = document.getElementById('thcNewCommunity')?.value.trim() || 'New Community';
@@ -606,21 +731,37 @@ document.addEventListener('DOMContentLoaded', function () {
         openMarketplaceListingForm();
         return;
       }
+      const selectedIntent = form.querySelector('input[name="intent"]:checked')?.value || 'community';
+      const isReview = selectedIntent === 'review';
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalBtnHtml = submitBtn.innerHTML;
       const editorArea = document.querySelector('.editor-area');
       const editorHtml = editorArea?.innerHTML || '';
-      if (!editorHtml.trim() || editorHtml === '<br>') { alert('Please write some content before submitting.'); return; }
-      if (hasUnfilledTemplatePrompts()) {
+      if (!isReview && (!editorHtml.trim() || editorHtml === '<br>')) { alert('Please write some content before submitting.'); return; }
+      if (!isReview && hasUnfilledTemplatePrompts()) {
         showStep('3');
         if (templateValidationError) templateValidationError.hidden = false;
         return;
       }
-      if ((editorArea?.innerText || '').length > 8000) {
+      if (!isReview && (editorArea?.innerText || '').length > 8000) {
         if (editorLimitError) editorLimitError.hidden = false;
         showStep('2');
         editorArea?.focus();
         return;
+      }
+      if (isReview) {
+        if (!document.getElementById('reviewSubject')?.value.trim()) {
+          alert('Please enter what you are reviewing.');
+          showStep('2');
+          document.getElementById('reviewSubject')?.focus();
+          return;
+        }
+        if (!document.getElementById('reviewSummary')?.value.trim()) {
+          alert('Please add a short review summary.');
+          showStep('2');
+          document.getElementById('reviewSummary')?.focus();
+          return;
+        }
       }
       
       submitBtn.disabled = true;
@@ -629,13 +770,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
       try {
         const formData = new FormData();
+        const selectedIntent = form.querySelector('input[name="intent"]:checked')?.value || 'community';
         const creatingCommunity = select?.value === '__new__';
-        if (creatingCommunity && (!communityKind?.value || !communityCategory?.value)) {
+        if (selectedIntent !== 'review' && creatingCommunity && (!communityKind?.value || !communityCategory?.value)) {
           throw new Error('Choose a community type and primary category before continuing.');
         }
-        const selectedIntent = form.querySelector('input[name="intent"]:checked')?.value || 'community';
         const submissionTypes = {
           community: 'wiki',
+          review: 'wiki',
           broadcast: 'broadcast',
           notification: 'notification',
         };
@@ -656,10 +798,16 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('last_checked', document.getElementById('thcLastChecked').value);
         formData.append('valid_until', document.getElementById('thcValidUntil').value);
         
-        let condo = select.value;
+        const reviewScope = document.getElementById('thcReviewScope')?.value || 'standalone';
+        let condo = selectedIntent === 'review' && reviewScope === 'standalone'
+          ? 'Reviews'
+          : select.value;
         if (condo === '__new__') condo = document.getElementById('thcNewCommunity').value.trim();
         formData.append('condo', condo);
-        if (creatingCommunity) {
+        if (selectedIntent === 'review' && reviewScope === 'standalone') {
+          formData.append('community_key', 'comm-reviews');
+        }
+        if (creatingCommunity && selectedIntent !== 'review') {
           formData.append('hub_type', communityKind.value);
           formData.append('community_category', communityCategory.value);
         }
@@ -669,29 +817,69 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const images = pickerEl && window.ResiHubImagePicker ? window.ResiHubImagePicker.getImages(pickerEl) : [];
         const imageAlign = images.length === 1 && ['left', 'right'].includes(images[0].align) ? images[0].align : 'center';
-        const inlineEditor = window.ResiHubEditorInlineMedia?.serialize(editorArea);
-        if (!inlineEditor) throw new Error('Inline media editor is unavailable. Reload and retry.');
-        if (typeof window.deepCleanHTML !== 'function' || typeof window.htmlToMarkdown !== 'function') {
-          throw new Error('Content formatter is unavailable. Reload and retry.');
-        }
-        const markdownContent = window.htmlToMarkdown(
-          window.deepCleanHTML(inlineEditor.html),
-        );
-        if (!markdownContent.trim()) {
-          throw new Error('Add readable text before submitting.');
+        let markdownContent;
+        let inlineEditor = null;
+        if (isReview) {
+          const kind = document.getElementById('reviewKind')?.value || 'other';
+          const subject = document.getElementById('reviewSubject')?.value.trim();
+          const rating = document.getElementById('reviewRating')?.value || '3';
+          const verdictValue = document.getElementById('reviewVerdict')?.value || 'maybe';
+          const verdict = verdictValue === 'yes' ? 'Recommended' : verdictValue === 'no' ? 'Not recommended' : 'Recommended with caveats';
+          const summary = document.getElementById('reviewSummary')?.value.trim();
+          const pros = (document.getElementById('reviewPros')?.value || '').split('\n').map(v => v.trim()).filter(Boolean);
+          const cons = (document.getElementById('reviewCons')?.value || '').split('\n').map(v => v.trim()).filter(Boolean);
+          markdownContent = [
+            `## Review: ${subject}`,
+            `**Type:** ${kind.charAt(0).toUpperCase()}${kind.slice(1)}`,
+            `**Rating:** ${rating}/5`,
+            `**Verdict:** ${verdict}`,
+            '',
+            '## Summary',
+            summary,
+            '',
+            '## Pros',
+            pros.length ? pros.map(v => `- ${v}`).join('\n') : '- No clear strengths were listed.',
+            '',
+            '## Cons',
+            cons.length ? cons.map(v => `- ${v}`).join('\n') : '- No clear weaknesses were listed.',
+          ].join('\n').trim();
+          formData.append('submission_layout', 'review');
+          formData.append('content_kind', 'review');
+          formData.append('review_category', document.getElementById('thcReviewCategory')?.value || 'other');
+          formData.append('review_scope', document.getElementById('thcReviewScope')?.value || 'standalone');
+          formData.append('review_json', JSON.stringify({
+            kind,
+            subject,
+            rating,
+            recommend: verdictValue,
+            image_align: imageAlign,
+            summary,
+            pros,
+            cons,
+          }));
+        } else {
+          inlineEditor = window.ResiHubEditorInlineMedia?.serialize(editorArea);
+          if (!inlineEditor) throw new Error('Inline media editor is unavailable. Reload and retry.');
+          if (typeof window.deepCleanHTML !== 'function' || typeof window.htmlToMarkdown !== 'function') {
+            throw new Error('Content formatter is unavailable. Reload and retry.');
+          }
+          markdownContent = window.htmlToMarkdown(
+            window.deepCleanHTML(inlineEditor.html),
+          );
+          if (!markdownContent.trim()) throw new Error('Add readable text before submitting.');
         }
         const sectionsPayload = [{
           text: markdownContent,
           align: imageAlign,
-          video: videoUrl,
+          video: isReview ? '' : videoUrl,
           videoAlign,
-          inlineMedia: inlineEditor.inlineMedia.map((media) => ({
+          inlineMedia: inlineEditor ? inlineEditor.inlineMedia.map((media) => ({
             token: media.token,
             type: media.type,
             ...(media.type === 'video'
               ? { url: media.url }
               : { align: media.align, size: media.size }),
-          })),
+          })) : [],
         }];
         formData.append('sections_json', JSON.stringify(sectionsPayload));
         formData.append('section_count', '1');
@@ -707,7 +895,7 @@ document.addEventListener('DOMContentLoaded', function () {
             imageMeta.push({ isExisting: true, url: img.url, align, alt: img.alt || "", order: imageOrder++ });
           }
         });
-        inlineEditor.inlineMedia
+        (inlineEditor?.inlineMedia || [])
           .filter((media) => media.type === 'image')
           .forEach((media) => {
             const align = ['left', 'right'].includes(media.align) ? media.align : 'center';

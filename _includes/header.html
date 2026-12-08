@@ -10,9 +10,9 @@
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' and page.saved_view != true %} class="is-active" aria-current="page"{% endif %}>Stream</a>
       <a href="{{ '/news.html' | relative_url }}"{% if page.url contains 'daily-updates' or page.url contains 'news.html' %} class="is-active" aria-current="page"{% endif %}>Daily News</a>
       <a href="{{ '/?category=events' | relative_url }}">Events</a>
-      <a href="{{ '/festivals.html' | relative_url }}"{% if page.url contains 'festivals' %} class="is-active" aria-current="page"{% endif %}>Festivals</a>
       <a href="{{ '/communities.html#community-directory' | relative_url }}"{% if page.url contains 'communities' %} class="is-active" aria-current="page"{% endif %}>Communities</a>
       <a href="{{ '/communities.html#wiki-directory' | relative_url }}"{% if page.url contains 'wiki-directory' %} class="is-active" aria-current="page"{% endif %}>Wikis</a>
+      <a href="{{ '/reviews.html' | relative_url }}"{% if page.url contains 'reviews' %} class="is-active" aria-current="page"{% endif %}>Reviews</a>
       <a href="{{ '/marketplace.html' | relative_url }}"{% if page.url contains 'marketplace' or page.url contains 'list-service' %} class="is-active" aria-current="page"{% endif %}>Marketplace</a>
       <a href="{{ '/?saved=1' | relative_url }}"{% if page.url == '/' and page.saved_view %} class="is-active" aria-current="page"{% endif %}>Saved</a>
     </nav>

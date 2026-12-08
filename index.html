@@ -358,6 +358,17 @@ saved_view: false
       {% endif %}
     {% endfor %}
   ],
+  "reviews": [
+    {% assign review_index = 0 %}
+    {% assign review_pages = site.pages | where_exp: "p", "p.content_kind == 'review'" %}
+    {% assign review_layout_pages = site.pages | where_exp: "p", "p.submission_layout == 'review'" %}
+    {% assign review_pages = review_pages | concat: review_layout_pages | uniq %}
+    {% for review in review_pages %}
+      {% if review_index > 0 %},{% endif %}
+      {"pageKey":"{{ review.page_key | default: review.url | slugify }}","title":"{{ review.title | escape }}","summary":{{ review.summary | default: review.review_subject | default: 'Community review' | truncate: 220 | jsonify }},"url":{{ review.url | relative_url | jsonify }},"category":"{{ review.review_category | default: 'other' | escape }}","community":"{{ review.condo | default: 'Hub-wide' | escape }}","rating":"{{ review.review_rating | default: '' }}","createdAt":"{{ review.date | date_to_xmlschema }}"}
+      {% assign review_index = review_index | plus: 1 %}
+    {% endfor %}
+  ],
   "wikis": [
     {% assign content_pages = site.pages | where_exp: "p", "p.path contains 'content/'" %}
     {% assign markdown_index_pages = content_pages | where: "name", "index.md" %}

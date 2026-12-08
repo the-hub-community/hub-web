@@ -1,0 +1,87 @@
+---
+layout: default
+title: Reviews
+permalink: /reviews.html
+---
+
+<main class="hub-directory hub-directory--reviews">
+  <header class="hub-directory__header">
+    <div>
+      <p class="hub-directory__eyebrow">Community reviews</p>
+      <h1>Find a review</h1>
+      <p>Search community reviews and browse by category.</p>
+    </div>
+  </header>
+
+  <div class="hub-directory__toolbar" role="search">
+    <label class="hub-directory__search">
+      <span class="sr-only">Search reviews</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="review-directory-search" placeholder="Search reviews, subjects, or communities" autocomplete="off">
+    </label>
+    <label>
+      <span>Category</span>
+      <select id="review-directory-category">
+        <option value="">All categories</option>
+        <option value="places">Places</option>
+        <option value="services">Services</option>
+        <option value="products">Products</option>
+        <option value="education">Education</option>
+        <option value="food">Food &amp; Dining</option>
+        <option value="travel">Travel</option>
+        <option value="events">Events</option>
+        <option value="entertainment">Entertainment</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="hub-directory__grid" id="review-directory-grid">
+    {% assign review_pages = site.pages | where_exp: "p", "p.content_kind == 'review' or p.submission_layout == 'review'" | sort: "title" %}
+    {% for review in review_pages %}
+      {% assign review_category = review.review_category | default: 'other' | downcase %}
+      {% assign community_name = review.condo | default: 'Hub-wide' %}
+      <article class="hub-directory-card review-directory-card"
+        data-review-card
+        data-category="{{ review_category }}"
+        data-search-text="{{ review.title | append: ' ' | append: review.review_subject | append: ' ' | append: community_name | append: ' ' | append: review.summary | downcase | escape }}">
+        <a href="{{ review.url | relative_url }}">
+          <p class="hub-directory-card__eyebrow">{{ review_category | replace: '-', ' ' | capitalize }}</p>
+          <h2>{{ review.title }}</h2>
+          <p>{{ review.summary | default: review.review_subject | default: 'Community review' | truncate: 180 }}</p>
+          <div class="hub-directory-card__meta">
+            {% if review.review_rating %}<span>{{ review.review_rating }}/5</span>{% endif %}
+            <span>{{ community_name }}</span>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+  <p id="review-directory-empty" class="hub-directory__empty" role="status" hidden>No reviews match your search.</p>
+</main>
+
+<script>
+(function () {
+  const search = document.getElementById("review-directory-search");
+  const category = document.getElementById("review-directory-category");
+  const cards = Array.from(document.querySelectorAll("[data-review-card]"));
+  const empty = document.getElementById("review-directory-empty");
+
+  function filterReviews() {
+    const query = (search?.value || "").trim().toLowerCase();
+    const selectedCategory = category?.value || "";
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchesText = !query || (card.dataset.searchText || "").includes(query);
+      const matchesCategory = !selectedCategory || card.dataset.category === selectedCategory;
+      card.hidden = !(matchesText && matchesCategory);
+      if (!card.hidden) visible += 1;
+    });
+    if (empty) empty.hidden = visible !== 0;
+  }
+
+  search?.addEventListener("input", filterReviews);
+  category?.addEventListener("change", filterReviews);
+  filterReviews();
+})();
+</script>

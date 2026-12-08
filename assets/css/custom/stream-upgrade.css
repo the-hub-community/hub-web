@@ -168,6 +168,41 @@ button, input, select, textarea { font: inherit; }
 .hub-directory__heading p:not(.hub-directory__eyebrow) { margin: 6px 0 0; color: var(--civic-muted); }
 .hub-directory__search { width: min(300px, 100%); min-height: 44px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--civic-border); color: var(--civic-muted); }
 .hub-directory__search input { width: 100%; border: 0; background: transparent; color: var(--civic-ink); outline: 0; }
+.hub-directory__toolbar {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin: 0 0 24px;
+}
+.hub-directory__toolbar label:not(.hub-directory__search) {
+  display: grid;
+  gap: 6px;
+  color: var(--civic-muted);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+#review-directory-category {
+  min-width: 180px;
+  min-height: 44px;
+  padding: 8px 38px 8px 12px;
+  border: 1px solid var(--civic-border);
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--civic-ink);
+  cursor: pointer;
+  font-size: .9rem;
+  line-height: 1.2;
+  appearance: auto;
+}
+#review-directory-category:hover {
+  border-color: #9aaca3;
+}
+#review-directory-category:focus-visible {
+  outline: 3px solid #176a52;
+  outline-offset: 2px;
+  border-color: #176a52;
+}
 .hub-directory__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; }
 .hub-directory__item { min-height: 76px; display: grid; grid-template-columns: 40px minmax(0, 1fr) 20px; align-items: center; gap: 14px; border-top: 1px solid var(--civic-border); color: var(--civic-ink); text-decoration: none; }
 .hub-directory__monogram { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--civic-border); border-radius: 50%; color: #245c4b; font-family: var(--font-editorial, Georgia, serif); }
@@ -263,6 +298,8 @@ button, input, select, textarea { font: inherit; }
   .hub-directory__intro { padding: 28px 0 36px; }
   .hub-directory__heading { align-items: start; flex-direction: column; }
   .hub-directory__search { width: 100%; }
+  .hub-directory__toolbar { align-items: stretch; flex-direction: column; }
+  #review-directory-category { width: 100%; }
   .hub-directory__grid, .hub-wiki-groups, .notification-matrix__rows { grid-template-columns: minmax(0, 1fr); }
 }
 

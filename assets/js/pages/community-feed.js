@@ -11,6 +11,7 @@
     { id: "movies", name: "Movies", icon: "fa-film", description: "Films, shows and watch lists" },
     { id: "education", name: "Education", icon: "fa-graduation-cap", description: "Learning and school resources" },
     { id: "stocks", name: "Stocks", icon: "fa-chart-line", description: "Markets, portfolios and analysis" },
+    { id: "reviews", name: "Reviews", icon: "fa-star", description: "Community and individual reviews" },
     { id: "travel", name: "Travel", icon: "fa-plane", description: "Guides, trips and travel tips" },
     { id: "notices", name: "Notices", icon: "fa-bullhorn", description: "Important neighborhood updates" },
     { id: "more", name: "More", icon: "fa-compass", description: "More community topics" },
@@ -39,6 +40,7 @@
   const seedWikiByPageKey = new Map((seed.wikis || [])
     .filter((wiki) => wiki.pageKey)
     .map((wiki) => [String(wiki.pageKey), wiki]));
+  const seedReviews = Array.isArray(seed.reviews) ? seed.reviews : [];
   const seedPageUrlByKey = new Map((seed.pageUrls || [])
     .filter((page) => page.pageKey && page.url)
     .map((page) => [String(page.pageKey), decodeText(page.url)]));
@@ -1104,13 +1106,15 @@
     const categories = CATEGORY_DEFINITIONS.map((category) => {
       const categoryPosts = posts.filter((post) => categoryForFeed(post) === category.id);
       const categoryWikis = (seed.wikis || []).filter((wiki) => wikiCategory(wiki) === category.id && wiki.url);
+      const categoryReviews = category.id === "reviews" ? seedReviews : [];
       const categoryHubs = hubs.filter((hub) => (hub.category || "more") === category.id && hub.url);
       const newCount = categoryNewCount(category.id, categoryPosts);
       return {
         ...category,
-        count: categoryPosts.length + categoryWikis.length + categoryHubs.length,
+        count: categoryPosts.length + categoryWikis.length + categoryReviews.length + categoryHubs.length,
         postCount: categoryPosts.length,
         wikiCount: categoryWikis.length,
+        reviewCount: categoryReviews.length,
         communityCount: categoryHubs.length,
         newCount,
         posts: categoryPosts,
@@ -1128,13 +1132,16 @@
 
   function categoryResources(categoryId) {
     if (!categoryId) return [];
+    const reviewCards = categoryId === "reviews"
+      ? seedReviews.map((review) => resourceCard(review.title, review.summary || "Community review", review.url, "Review"))
+      : [];
     const wikiCards = (seed.wikis || [])
       .filter((wiki) => wikiCategory(wiki) === categoryId && wiki.url)
       .map((wiki) => resourceCard(wiki.title, "Community guide", wiki.url, "Wiki guide"));
     const hubCards = hubs
       .filter((hub) => (hub.category || "more") === categoryId && hub.url)
       .map((hub) => resourceCard(hub.name, hub.purpose || "Local updates and shared community knowledge.", hub.url, "Community hub"));
-    return [...wikiCards, ...hubCards];
+    return [...reviewCards, ...wikiCards, ...hubCards];
   }
 
   function resourceCard(title, summary, url, label) {
