@@ -18,17 +18,13 @@ submission_id: "update-mxeayqn0-78ziy9s9"
 last_checked: "2026-12-07"
 
 date: 2026-12-08T06:12:52.169Z
+content_type: wiki
+community: "education-kids-activities"
+last_verified: 2026-12-05
+summary: "Understanding Ontario School Assessments (EQAO & OSSLT)"
 ---
 
-# Understanding Ontario School Assessments (EQAO & OSSLT)
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-### Last checked: Dec 7, 2026
+## Last checked: Dec 7, 2026
 
 Ontario students write province-wide assessments in Grades 3, 6, 9 and 10. This page explains what each one is, what it c
 
@@ -135,10 +131,3 @@ ounts for, and where school ratings actually come from.
   - [https://www.eqao.com/the-assessments/osslt/](https://www.eqao.com/the-assessments/osslt/)
 - EQAO hosts live webinars for parents and educators.
   - [https://www.eqao.com/](https://www.eqao.com/)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
