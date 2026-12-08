@@ -183,9 +183,9 @@ async function submitCommunityPostEdit({
 
   const message = canEdit
     ? "Page updated. Reloading to show your changes."
-    : "Full-page edit submitted for steward review.";
+    : "Your edit proposal was sent to stewards for review. The live page has not changed yet.";
   window.ResiHubSubmissionProgress?.complete(
-    canEdit ? "Page updated" : "Edit submitted for review",
+    canEdit ? "Page updated" : "Proposal sent for review",
     message,
   );
   localStorage.removeItem(`editor-draft-community-post-${communityPostId}`);
@@ -199,7 +199,7 @@ async function submitCommunityPostEdit({
   const submitButton = document.getElementById("sync-btn");
   if (submitButton) {
     submitButton.disabled = true;
-    submitButton.textContent = canEdit ? "Saved" : "Submitted";
+    submitButton.textContent = canEdit ? "Saved" : "Sent for review";
   }
   if (canEdit) {
     setTimeout(() => window.location.reload(), 1200);

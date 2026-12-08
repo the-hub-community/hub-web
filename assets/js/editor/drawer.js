@@ -740,6 +740,7 @@ export function prepareCommunityPostEdit(post) {
   const imageInput = document.getElementById("community-post-image");
   const sectionsContainer = document.getElementById("drawer-sections-container");
   const communityPostFields = document.querySelector("[data-community-post-fields]");
+  const postTitle = String(post.title || "");
   if (!form || !titleInput || !summaryInput || !imageInput || !sectionsContainer || !communityPostFields) {
     console.error("Could not open the editor: the community post editor is unavailable.");
     return;
@@ -753,7 +754,7 @@ export function prepareCommunityPostEdit(post) {
     tags: Array.isArray(post.tags) ? post.tags.map(String) : [],
   });
   communityPostFields.hidden = false;
-  titleInput.value = String(post.title || "");
+  titleInput.value = postTitle;
   summaryInput.value = String(post.summary || "");
   imageInput.value = String(post.image || "");
   sectionsContainer.innerHTML = "";
@@ -762,7 +763,10 @@ export function prepareCommunityPostEdit(post) {
   togglePanel("edit");
   document.getElementById("condo").value = String(post.hub || "");
   const heading = document.getElementById("drawerTitle");
-  if (heading) heading.textContent = "Edit Wiki guide";
+  if (heading) {
+    heading.removeAttribute("data-i18n");
+    heading.textContent = `Edit ${postTitle || "Wiki guide"}`;
+  }
   const submitButton = document.getElementById("sync-btn");
   if (submitButton) {
     submitButton.textContent = post.canEdit ? "Save changes" : "Submit for review";
