@@ -627,23 +627,39 @@
       return;
     }
 
-    const communityPosts = posts
+    const communityPages = [];
+    const communityPageUrls = new Set();
+    const communityPageIds = new Set();
+    const pageCandidates = [
+      ...(seed.posts || []),
+      ...posts,
+      post,
+    ];
+    pageCandidates
       .filter((item) =>
         [item.communityKey, item.hubId].some((key) => String(key || "").toLowerCase() === communityKey) &&
         ["review", "wiki", "evergreen", "guide-update"].includes(item.type) &&
         (item.pageUrl || item.id === post.id),
       )
-      .filter((item) => {
-        if (!item.pageUrl) return item.title !== (hub?.name || post.hub);
-        try {
-          return new URL(item.pageUrl, window.location.href).pathname !== homeUrl.pathname;
-        } catch (error) {
-          console.error("Could not resolve a community page link.", error);
-          return false;
+      .forEach((item) => {
+        const url = canonicalPostUrl(item);
+        const pageId = String(item.id || item.pageKey || "");
+        if (
+          !url ||
+          url.pathname === homeUrl.pathname ||
+          communityPageUrls.has(url.href) ||
+          (pageId && communityPageIds.has(pageId))
+        ) {
+          return;
         }
-      })
-      .sort((left, right) => left.title.localeCompare(right.title));
-    if (!communityPosts.length) return;
+        communityPageUrls.add(url.href);
+        if (pageId) communityPageIds.add(pageId);
+        communityPages.push({ post: item, url });
+      });
+    communityPages.sort((left, right) =>
+      left.post.title.localeCompare(right.post.title),
+    );
+    if (!communityPages.length) return;
 
     const dialogId = `feed-wiki-pages-${slugifyPost(post.id) || communitySlug}`;
     const nav = document.createElement("nav");
@@ -673,7 +689,7 @@
     browseLabel.textContent = "Browse community pages";
     const count = document.createElement("span");
     count.className = "wiki-community-nav__count";
-    count.textContent = String(communityPosts.length);
+    count.textContent = String(communityPages.length);
     browseButton.append(browseIcon, browseLabel, count);
     nav.append(browseButton);
 
@@ -693,7 +709,7 @@
     heading.textContent = "Community pages";
     const pageCount = document.createElement("p");
     pageCount.className = "wiki-pages-dialog__count";
-    pageCount.textContent = `${communityPosts.length} pages`;
+    pageCount.textContent = `${communityPages.length} pages`;
     headingBlock.append(eyebrow, heading, pageCount);
 
     const closeForm = document.createElement("form");
@@ -738,12 +754,10 @@
     const list = document.createElement("div");
     list.className = "wiki-pages-dialog__list";
     list.setAttribute("aria-label", `Pages in ${hub?.name || post.hub || "community"}`);
-    communityPosts.forEach((communityPost) => {
+    communityPages.forEach(({ post: communityPost, url }) => {
       const link = document.createElement("a");
       link.className = "wiki-pages-dialog__link";
-      const targetUrl = canonicalPostUrl(communityPost);
-      if (!targetUrl) return;
-      link.href = targetUrl.href;
+      link.href = url.href;
       link.dataset.searchText = communityPost.title.toLocaleLowerCase();
       const title = document.createElement("span");
       title.textContent = communityPost.title;
