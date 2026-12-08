@@ -3,7 +3,15 @@ layout: default
 ---
 
 {% assign fallback_page_id = page.page_key | default: page.url | slugify %}
-{% assign page_community_key = page.community_key | default: page.community | default: page.condo | slugify %}
+{% assign page_community_value = page.community_key | default: page.community | default: page.condo %}
+{% if page_community_value == nil or page_community_value == '' %}
+  {% assign page_community_value = page.path | split: '/' | slice: 1 | first %}
+{% endif %}
+{% assign page_community_slug = page_community_value | slugify | remove_first: 'comm-' %}
+{% assign page_community_key = '' %}
+{% if page_community_slug != '' %}
+  {% assign page_community_key = 'comm-' | append: page_community_slug %}
+{% endif %}
 {% assign wiki_page_id = page.page_key | default: page.submission_id | default: fallback_page_id %}
 
 <article class="wiki-page wiki-render" data-content-type="wiki">

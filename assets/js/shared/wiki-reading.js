@@ -8,45 +8,38 @@
   if (window.__resiHubWikiReadingLoaded) return;
   window.__resiHubWikiReadingLoaded = true;
 
-  const article = document.querySelector(".wiki-render");
-  if (!article) return;
-  const validUntil = article.dataset.validUntil;
-  if (validUntil && /^\d{4}-\d{2}-\d{2}$/.test(validUntil)) {
-    const expiresAt = new Date(`${validUntil}T23:59:59Z`);
-    if (!Number.isNaN(expiresAt.getTime()) && expiresAt.getTime() < Date.now()) {
-      article.replaceChildren();
-      const notice = document.createElement("p");
-      notice.className = "wiki-expired-notice";
-      notice.setAttribute("role", "status");
-      notice.textContent = "This page has expired and is no longer available.";
-      article.appendChild(notice);
-      return;
-    }
-  }
-  window.ResiHubContentFormatter?.formatLegacyContent(article);
+  function initializeWikiControls(root) {
+    root
+      .querySelectorAll(
+        ".wiki-community-nav__browse, .sidebar-nav__browse-pages[aria-controls]",
+      )
+      .forEach((browseButton) => {
+        if (browseButton.dataset.wikiBrowserReady) return;
 
-  const openWikiPageBrowser = new Map();
-  document
-    .querySelectorAll(
-      ".wiki-community-nav__browse, .sidebar-nav__browse-pages",
-    )
-    .forEach((browseButton) => {
-      const dialogId = browseButton.getAttribute("aria-controls");
-      const dialog = dialogId ? document.getElementById(dialogId) : null;
-      if (!dialog) return;
+        const dialogId = browseButton.getAttribute("aria-controls");
+        const dialog = dialogId
+          ? browseButton.ownerDocument.getElementById(dialogId)
+          : null;
+        if (!dialog) {
+          console.error("Community page browser dialog was not found.", {
+            dialogId,
+          });
+          return;
+        }
 
-      let openBrowser = openWikiPageBrowser.get(dialog);
-      if (!openBrowser) {
         const searchInput = dialog.querySelector(
           ".wiki-pages-dialog__search input",
         );
         const links = Array.from(
           dialog.querySelectorAll(".wiki-pages-dialog__link"),
         );
-        const emptyState = dialog.querySelector(
-          ".wiki-pages-dialog__empty",
-        );
-        if (!searchInput || !links.length || !emptyState) return;
+        const emptyState = dialog.querySelector(".wiki-pages-dialog__empty");
+        if (!searchInput || !emptyState) {
+          console.error("Community page browser is missing search controls.", {
+            dialogId,
+          });
+          return;
+        }
 
         const filterPages = () => {
           const query = searchInput.value.trim().toLocaleLowerCase();
@@ -60,19 +53,73 @@
           emptyState.hidden = visibleCount > 0;
         };
 
-        openBrowser = () => {
+        browseButton.addEventListener("click", () => {
           searchInput.value = "";
           filterPages();
           dialog.showModal();
           searchInput.focus();
-        };
-
+        });
         searchInput.addEventListener("input", filterPages);
-        openWikiPageBrowser.set(dialog, openBrowser);
-      }
+        browseButton.dataset.wikiBrowserReady = "true";
+      });
 
-      browseButton.addEventListener("click", openBrowser);
+    root.querySelectorAll(".wiki-toc__link").forEach((link) => {
+      if (link.dataset.wikiTocReady) return;
+
+      link.addEventListener("click", (event) => {
+        let targetUrl;
+        try {
+          targetUrl = new URL(link.href, window.location.href);
+        } catch (error) {
+          console.error("Could not resolve wiki table-of-contents link.", error);
+          return;
+        }
+        if (
+          targetUrl.origin !== window.location.origin ||
+          targetUrl.pathname !== window.location.pathname ||
+          !targetUrl.hash
+        ) {
+          return;
+        }
+
+        const targetId = decodeURIComponent(targetUrl.hash.slice(1));
+        const article = link.closest(".wiki-render");
+        const target = document.getElementById(targetId);
+        if (!article || !target || !article.contains(target)) return;
+
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        targetUrl.search = window.location.search;
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`,
+        );
+      });
+      link.dataset.wikiTocReady = "true";
     });
+  }
+
+  window.ResiHubWikiReading = { initializePage: initializeWikiControls };
+  const article = document.querySelector(".wiki-render");
+  if (article) {
+    const validUntil = article.dataset.validUntil;
+    if (validUntil && /^\d{4}-\d{2}-\d{2}$/.test(validUntil)) {
+      const expiresAt = new Date(`${validUntil}T23:59:59Z`);
+      if (!Number.isNaN(expiresAt.getTime()) && expiresAt.getTime() < Date.now()) {
+        article.replaceChildren();
+        const notice = document.createElement("p");
+        notice.className = "wiki-expired-notice";
+        notice.setAttribute("role", "status");
+        notice.textContent = "This page has expired and is no longer available.";
+        article.appendChild(notice);
+        return;
+      }
+    }
+    window.ResiHubContentFormatter?.formatLegacyContent(article);
+  }
+  initializeWikiControls(document);
+  if (!article) return;
 
   const progress = document.getElementById("reading-progress");
   const progressFill = document.getElementById("reading-progress-fill");

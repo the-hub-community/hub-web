@@ -1,5 +1,8 @@
-{% assign wiki_community_key = page.community_key | default: page.community | default: page.condo | slugify %}
-{% assign community_slug = wiki_community_key | remove: 'comm-' %}
+{% assign wiki_community_key = page_community_key | default: page.community_key | default: page.community | default: page.condo | slugify %}
+{% assign community_slug = wiki_community_key | remove_first: 'comm-' %}
+{% if community_slug != '' %}
+{% assign wiki_community_key = 'comm-' | append: community_slug %}
+{% endif %}
 {% assign community_home_url = '/content/' | append: community_slug | append: '/' %}
 {% assign community_pages = site.pages | where: "community_key", wiki_community_key | sort: "title" %}
 {% assign markdown_home_pages = community_pages | where: "name", "index.md" %}

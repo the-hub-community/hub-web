@@ -193,6 +193,14 @@ button, input, select, textarea { font: inherit; }
 .civic-detail-prose { min-width: 0; max-width: 100%; color: var(--civic-ink); line-height: 1.65; white-space: normal; overflow-wrap: anywhere; }
 .civic-detail-prose .wiki-render { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
 .civic-detail-prose .lh-content-body { padding-block: 0; }
+.civic-detail-prose .wiki-toc__link { font-size: max(.9rem, 14px); }
+.civic-detail-prose .wiki-community-nav__home,
+.civic-detail-prose .wiki-community-nav__browse {
+  max-width: 100%;
+  min-width: 0;
+  font-size: max(.9rem, 14px);
+  white-space: normal;
+}
 .civic-detail-prose a, .civic-detail-prose p, .civic-detail-prose li { overflow-wrap: anywhere; }
 .civic-detail-prose pre, .civic-detail-prose code { max-width: 100%; font-family: var(--font-body); white-space: pre-wrap; overflow-wrap: anywhere; }
 .civic-detail-prose img, .civic-detail-prose iframe { max-width: 100%; }
@@ -435,6 +443,13 @@ button, input, select, textarea { font: inherit; }
   .civic-form-grid { grid-template-columns: 1fr; }
   .civic-form-wide { grid-column: auto; }
   .civic-post-page__article { padding: 18px; }
+  .civic-detail-prose .wiki-community-nav__home,
+  .civic-detail-prose .wiki-community-nav__browse {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    border-radius: 12px;
+  }
+  .civic-detail-prose .wiki-toc__link { line-height: 1.45; }
   .civic-replies { padding: 14px; }
   .civic-replies #replyList > article { padding: 11px 12px; }
   .civic-confirmation { left: 12px; right: 12px; bottom: 68px; }

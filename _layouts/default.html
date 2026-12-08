@@ -9,7 +9,15 @@
   {% endif %}
 </head>
 {% assign fallback_page_id = page.page_key | default: page.url | slugify %}
-{% assign page_community_key = page.community_key | default: page.community | default: page.condo | slugify %}
+  {% assign page_community_value = page.community_key | default: page.community | default: page.condo %}
+  {% if page_community_value == nil or page_community_value == '' %}
+    {% assign page_community_value = page.path | split: '/' | slice: 1 | first %}
+  {% endif %}
+  {% assign page_community_slug = page_community_value | slugify | remove_first: 'comm-' %}
+  {% assign page_community_key = '' %}
+  {% if page_community_slug != '' %}
+    {% assign page_community_key = 'comm-' | append: page_community_slug %}
+  {% endif %}
 <body class="{% if page.url == '/' %}page-civic-feed{% endif %}{% if page.url == '/submit.html' %}layout-submit{% endif %}{% if page.page_theme %} {{ page.page_theme }}{% endif %}"
       data-baseurl="{{ site.baseurl | default: '' }}"
       data-page-condo="{{ page.condo | default: '' | escape }}"

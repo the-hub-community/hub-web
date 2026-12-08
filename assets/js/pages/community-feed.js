@@ -65,6 +65,7 @@
   let siteSearchIndexPromise = null;
   let siteSearchRequestId = 0;
   let composerContextCategory = "";
+  let editingPostId = null;
   let savedOnly = new URLSearchParams(location.search).get("saved") === "1";
   let selectedPostType = "update";
   let publishedPostId = null;
@@ -209,7 +210,19 @@
         return false;
       }
     }) || "";
-    const communityKey = decodeText(post.communityKey || post.community_key || post.hubId || "");
+    const communitySlug = pageUrl
+      ? new URL(pageUrl, window.location.href).pathname.match(
+        /^\/content\/([^/]+)\//,
+      )?.[1]
+      : "";
+    const communityKey = decodeText(
+      post.communityKey ||
+      post.community_key ||
+      post.hubId ||
+      seedWiki?.communityKey ||
+      seedWiki?.community_key ||
+      (communitySlug ? `comm-${communitySlug}` : ""),
+    );
     const replies = Array.isArray(post.replies) ? post.replies : [];
     const suppliedReplyCount = post.replyCount ?? post.reply_count;
     const parsedReplyCount = Number(suppliedReplyCount);
@@ -224,6 +237,8 @@
       ...post,
       type: normalizedType,
       title,
+      publicSlug: slugifyPost(decodeText(post.publicSlug || post.public_slug)) ||
+        createPostSlug(title, decodeText(post.hub), post.createdAt),
       summary: readableText(post.summary).replace(/\s+/g, " ").trim(),
       details: decodeText(post.source || post.details),
       hub: decodeText(post.hub),
@@ -255,6 +270,7 @@
         : post.pinned === true,
       resolved: post.resolved === true,
       canResolve: Boolean(post.canResolve),
+      canEdit: Boolean(post.canEdit),
       voted: Boolean(post.voted),
       facts: Object.fromEntries(Object.entries(post.facts || {}).map(([label, value]) => [decodeText(label), decodeText(value)])),
     };
@@ -264,6 +280,29 @@
     const textarea = document.createElement("textarea");
     textarea.innerHTML = String(value ?? "");
     return textarea.value;
+  }
+
+  function slugifyPost(value) {
+    return String(value || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 140)
+      .replace(/-+$/g, "");
+  }
+
+  function legacyPostSlug(post) {
+    return slugifyPost(`${post.title}-${post.hub}-${String(post.createdAt || "").slice(0, 10)}`);
+  }
+
+  function createPostSlug(title, hub, createdAt) {
+    const suffix = slugifyPost(String(createdAt || "").slice(0, 23));
+    const base = slugifyPost(`${title}-${hub}`);
+    if (!suffix) return base;
+    const baseLimit = Math.max(1, 140 - suffix.length - 1);
+    return `${base.slice(0, baseLimit).replace(/-+$/g, "")}-${suffix}`;
   }
 
   function readableText(value) {
@@ -392,7 +431,7 @@
         if (!currentSeed) return serverPost;
 
         const merged = { ...serverPost, ...currentSeed };
-        ["upvotes", "replies", "replyCount", "saved", "voted", "pinned", "resolved", "canResolve"]
+        ["upvotes", "replies", "replyCount", "saved", "voted", "pinned", "resolved", "canResolve", "canEdit"]
           .forEach((key) => {
             if (serverPost[key] !== undefined) merged[key] = serverPost[key];
           });
@@ -1457,6 +1496,7 @@
       }
 
       content.querySelector(".civic-detail-prose").replaceChildren(renderedContent);
+      window.ResiHubWikiReading?.initializePage?.(renderedContent);
     } catch (error) {
       console.error("Could not load rendered community page in post view.", error);
     }
@@ -1467,21 +1507,23 @@
     if (!post) return;
     const currentUrl = new URL(window.location.href);
     const canonicalUrl = canonicalPostUrl(post);
-    if (canonicalUrl) {
-      if (currentUrl.searchParams.get("post") === post.id) {
-        history.replaceState({ postId: post.id }, "", canonicalUrl);
-      } else if (currentUrl.href !== canonicalUrl.href) {
-        history.pushState({ postId: post.id }, "", canonicalUrl);
-      }
-    } else if (currentUrl.searchParams.get("post") !== post.id) {
-      currentUrl.searchParams.set("post", post.id);
-      history.pushState({ postId: post.id }, "", currentUrl);
+    if (canonicalUrl && currentUrl.href !== canonicalUrl.href) {
+      const currentPost = currentUrl.searchParams.get("post");
+      const replaceCurrentId = currentPost === post.id;
+      history[replaceCurrentId ? "replaceState" : "pushState"]({ postId: post.id }, "", canonicalUrl);
     }
     showPostPage(post);
   }
 
   function canonicalPostUrl(post) {
-    if (!post.pageUrl) return null;
+    if (!post.pageUrl) {
+      const url = new URL("/", window.location.href);
+      const category = categoryForFeed(post);
+      if (CATEGORY_IDS.has(category)) url.searchParams.set("category", category);
+      if (post.city) url.searchParams.set("city", post.city);
+      url.searchParams.set("post", post.publicSlug || createPostSlug(post.title, post.hub, post.createdAt));
+      return url;
+    }
     try {
       const url = new URL(post.pageUrl, window.location.href);
       if (url.origin !== window.location.origin) return null;
@@ -1722,8 +1764,12 @@
   function detailActions(post) {
     const editUrl = editPageUrl(post);
     const editButton = editUrl
-      ? `<a class="civic-btn civic-btn--secondary" href="${escapeHtml(editUrl)}" aria-label="Edit page with full editor"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Edit</a>`
-      : "";
+      ? `<a class="btn-edit-action" href="${escapeHtml(editUrl)}" aria-label="Edit page"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit page</span></a>`
+      : post.canEdit && ["wiki", "evergreen"].includes(post.type)
+        ? `<button type="button" class="btn-edit-action" data-edit-post="${escapeHtml(post.id)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit page</span></button>`
+        : ["wiki", "evergreen"].includes(post.type)
+          ? `<button type="button" class="btn-edit-action" data-suggest-edit="${escapeHtml(post.id)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Suggest edit</span></button>`
+          : "";
     const reportButton = post.pageKey && post.communityKey
       ? `<div class="ugc-report-wrap" data-ugc-type="wiki" data-ugc-id="${escapeHtml(post.pageKey)}" data-community-key="${escapeHtml(post.communityKey)}" data-page-key="${escapeHtml(post.pageKey)}" data-ugc-text="${escapeHtml((post.details || post.summary).slice(0, 220))}"><button type="button" class="civic-btn civic-btn--secondary report-content-btn" aria-label="Report this page"><i class="fa-solid fa-flag" aria-hidden="true"></i> Report</button></div>`
       : "";
@@ -1735,8 +1781,10 @@
   function openLinkedPost() {
     const currentUrl = new URL(location.href);
     const postId = currentUrl.searchParams.get("post");
-    const post = posts.find((item) => item.id === postId) ||
-      posts.find((item) => canonicalPostUrl(item)?.pathname === currentUrl.pathname);
+    const post = posts.find((item) =>
+      item.id === postId || item.publicSlug === postId || legacyPostSlug(item) === postId,
+    ) ||
+      posts.find((item) => item.pageUrl && canonicalPostUrl(item)?.pathname === currentUrl.pathname);
     if (!post) {
       activeHub = "all";
       activeType = "all";
@@ -1812,6 +1860,18 @@
       if (save) toggleSave(save.dataset.save);
       const open = event.target.closest("[data-open-post]");
       if (open) openPost(open.dataset.openPost);
+      const editPostButton = event.target.closest("[data-edit-post]");
+      if (editPostButton) {
+        const post = posts.find((item) => item.id === editPostButton.dataset.editPost);
+        if (post) openEditPost(post);
+        return;
+      }
+      const suggestEditButton = event.target.closest("[data-suggest-edit]");
+      if (suggestEditButton) {
+        const post = posts.find((item) => item.id === suggestEditButton.dataset.suggestEdit);
+        if (post) openWikiEditProposal(post);
+        return;
+      }
       const replies = event.target.closest("[data-replies]");
       if (replies) openPost(replies.dataset.replies);
       const resolvePostButton = event.target.closest("[data-resolve-post]");
@@ -2127,7 +2187,110 @@
   }
 
   function closeComposer() {
+    const wasEditing = Boolean(editingPostId);
     document.getElementById("shareComposer").close();
+    editingPostId = null;
+    setComposerEditMode(false);
+    if (wasEditing) {
+      const form = document.getElementById("sharePostForm");
+      form.reset();
+      document.getElementById("composerDetailsEditor").replaceChildren();
+      selectComposerType("update");
+    }
+  }
+
+  function setComposerEditMode(isEditing) {
+    const form = document.getElementById("sharePostForm");
+    document.getElementById("shareComposerTitle").textContent = isEditing ? "Edit Post" : "Share Post";
+    form.querySelector('button[type="submit"]').textContent = isEditing ? "Save Changes" : "Publish Post";
+    form.querySelector(".civic-composer__types").hidden = isEditing;
+    ["author", "city", "hub"].forEach((name) => {
+      form.elements.namedItem(name).disabled = isEditing;
+    });
+  }
+
+  function openEditPost(post) {
+    if (!post.canEdit || !["wiki", "evergreen"].includes(post.type)) return;
+    editingPostId = post.id;
+    openComposer(categoryForFeed(post), post.city);
+    selectComposerType("wiki");
+    const form = document.getElementById("sharePostForm");
+    form.elements.namedItem("headline").value = post.title;
+    form.elements.namedItem("summary").value = post.summary;
+    form.elements.namedItem("author").value = post.author || "";
+    form.elements.namedItem("category").value = post.category;
+    form.elements.namedItem("wikiCategory").value = post.wikiCategory || "Local Guides";
+    form.elements.namedItem("image").value = post.image || "";
+    form.elements.namedItem("tags").value = (post.tags || []).join(", ");
+    const hub = hubs.find((item) => item.id === post.hubId) ||
+      hubs.find((item) => item.name === post.hub);
+    if (hub) form.elements.namedItem("hub").value = hub.id;
+    const editor = document.getElementById("composerDetailsEditor");
+    const formatter = window.ResiHubContentFormatter;
+    const html = formatter?.markdownToHtml(post.details || "") ||
+      escapeHtml(post.details || "").replace(/\n/g, "<br>");
+    editor.innerHTML = window.deepCleanHTML(html);
+    editor.setAttribute("aria-invalid", "false");
+    setComposerEditMode(true);
+  }
+
+  function openWikiEditProposal(post) {
+    let dialog = document.getElementById("communityWikiProposalDialog");
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.className = "wiki-governance-dialog";
+      dialog.id = "communityWikiProposalDialog";
+      dialog.innerHTML = `
+        <form>
+          <header><h2>Suggest an edit</h2></header>
+          <label for="communityWikiProposalText">Describe the change needed for this guide</label>
+          <textarea id="communityWikiProposalText" maxlength="4000" required></textarea>
+          <p role="status"></p>
+          <footer>
+            <button type="button" data-proposal-close>Cancel</button>
+            <button type="submit">Submit suggestion</button>
+          </footer>
+        </form>`;
+      document.body.append(dialog);
+      dialog.querySelector("[data-proposal-close]").addEventListener("click", () => dialog.close());
+      dialog.querySelector("form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const textarea = dialog.querySelector("textarea");
+        const status = dialog.querySelector("[role=status]");
+        const suggestion = textarea.value.trim();
+        const targetPostId = dialog.dataset.postId;
+        try {
+          const endpoint = window.ResiHubApi?.ENDPOINTS?.communityPosts;
+          if (!endpoint) throw new Error("Wiki edit suggestions are unavailable.");
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              action: "wiki-propose",
+              id: targetPostId,
+              actor_id: getActorId(),
+              proposal: suggestion,
+            }),
+          });
+          const payload = await response.json();
+          if (!response.ok || payload?.success !== true) {
+            throw new Error(payload?.error || `Suggestion could not be submitted (${response.status}).`);
+          }
+          status.textContent = "Suggestion submitted for steward review.";
+          textarea.disabled = true;
+          dialog.querySelector('button[type="submit"]').hidden = true;
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      });
+    }
+    dialog.dataset.postId = post.id;
+    dialog.querySelector("textarea").value = "";
+    dialog.querySelector("textarea").disabled = false;
+    dialog.querySelector("[role=status]").textContent = "";
+    dialog.querySelector('button[type="submit"]').hidden = false;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
   }
 
   function populateComposerHubs(city) {
@@ -2203,6 +2366,10 @@
         return;
       }
     }
+    if (editingPostId) {
+      await updatePostFromComposer(form, data);
+      return;
+    }
     const now = new Date().toISOString();
     const id = `post-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
     const post = normalizeSeedPost({
@@ -2240,6 +2407,7 @@
       facts: {},
       lastVerifiedAt: now,
       canResolve: selectedPostType === "ask",
+      canEdit: selectedPostType === "wiki",
     });
     posts.unshift(post);
     persist();
@@ -2274,9 +2442,72 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ ...post, action: "create", actor_id: getActorId() }),
       });
-      if (!response.ok) throw new Error(`Post server sync failed (${response.status}).`);
+      const payload = await response.json();
+      if (!response.ok || payload?.success !== true) {
+        throw new Error(payload?.error || `Post server sync failed (${response.status}).`);
+      }
+      if (payload.post) {
+        const syncedPost = normalizeSeedPost(payload.post);
+        posts = posts.map((item) => item.id === syncedPost.id ? syncedPost : item);
+        persist();
+      }
     } catch (error) {
       showPersistenceWarning(error);
+    }
+  }
+
+  async function updatePostFromComposer(form, data) {
+    const original = posts.find((post) => post.id === editingPostId);
+    const errorElement = document.getElementById("composerDetailsError");
+    const editor = document.getElementById("composerDetailsEditor");
+    try {
+      if (!original?.canEdit) throw new Error("You can only edit a Wiki post you created.");
+      const endpoint = window.ResiHubApi?.ENDPOINTS?.communityPosts;
+      if (!endpoint) throw new Error("The post editing service is unavailable.");
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          action: "edit",
+          id: original.id,
+          actor_id: getActorId(),
+          title: String(data.get("headline") || "").trim(),
+          summary: String(data.get("summary") || "").trim(),
+          details: String(data.get("details") || "").trim(),
+          category: String(data.get("category") || "").trim(),
+          wikiCategory: String(data.get("wikiCategory") || "").trim(),
+          tags: String(data.get("tags") || "").split(",").map((tag) => tag.trim()).filter(Boolean),
+          image: String(data.get("image") || "").trim(),
+        }),
+      });
+      const payload = await response.json();
+      if (!response.ok || payload?.success !== true || !payload.post) {
+        throw new Error(payload?.error || `Post update failed (${response.status}).`);
+      }
+      const updatedPost = normalizeSeedPost({
+        ...payload.post,
+        publicSlug: "",
+        pageKey: original.pageKey,
+        pageUrl: original.pageUrl,
+        communityKey: original.communityKey,
+      });
+      posts = posts.map((post) => post.id === updatedPost.id ? updatedPost : post);
+      persist();
+      publishedPostId = updatedPost.id;
+      closeComposer();
+      form.reset();
+      document.getElementById("composerDetailsEditor").replaceChildren();
+      errorElement.hidden = true;
+      errorElement.textContent = "";
+      const confirmation = document.getElementById("publishConfirmation");
+      confirmation.querySelector("span").textContent = "Post updated";
+      confirmation.hidden = false;
+      render();
+      openPost(updatedPost.id);
+    } catch (error) {
+      errorElement.textContent = error.message;
+      errorElement.hidden = false;
+      editor.focus();
     }
   }
 
