@@ -41,6 +41,18 @@
                             <label class="floating-label" data-i18n="common.page_title">Post Title</label>
                         </div>
                     </div>
+                    <div class="field-row" data-community-post-fields hidden>
+                        <div class="floating-group">
+                            <textarea class="floating-input" id="community-post-summary" name="community-post-summary"
+                                placeholder=" " maxlength="280" rows="2"></textarea>
+                            <label class="floating-label" for="community-post-summary">Page summary</label>
+                        </div>
+                        <div class="floating-group">
+                            <input type="url" class="floating-input" id="community-post-image" name="community-post-image"
+                                placeholder=" " maxlength="2048">
+                            <label class="floating-label" for="community-post-image">Cover image URL</label>
+                        </div>
+                    </div>
                     <div class="field-row">
                         <div class="floating-group">
                             <input type="date" class="floating-input" id="last_checked" name="last_checked"
@@ -66,7 +78,7 @@
                         <p class="editor-section-hint">Start a new section for a different topic; use Photo or Video to place media inside current text.</p>
                     </div>
                 </div>
-                <p id="drawerSubmissionError" class="submission-error-inline" style="display: none;"></p>
+                <p id="drawerSubmissionError" class="submission-error-inline" role="status" aria-live="polite" style="display: none;"></p>
             </div>
 
             <div id="drawer-preview-view" class="drawer-preview-hidden">

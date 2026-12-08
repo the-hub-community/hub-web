@@ -138,6 +138,19 @@
           const proposal = document.createElement("p");
           proposal.textContent = revision.proposal;
           item.append(meta, proposal);
+          if (revision.proposedPage) {
+            const preview = document.createElement("details");
+            const previewTitle = document.createElement("summary");
+            previewTitle.textContent = "View proposed full page";
+            const pageTitle = document.createElement("h3");
+            pageTitle.textContent = revision.proposedPage.title || "";
+            const pageSummary = document.createElement("p");
+            pageSummary.textContent = revision.proposedPage.summary || "";
+            const pageDetails = document.createElement("pre");
+            pageDetails.textContent = revision.proposedPage.details || "";
+            preview.append(previewTitle, pageTitle, pageSummary, pageDetails);
+            item.append(preview);
+          }
           if (revision.status === "pending") {
             const rollback = document.createElement("button");
             rollback.type = "button";

@@ -3,6 +3,7 @@ import {
   addNewSection,
   addSectionToDrawer,
   initDrawer,
+  prepareCommunityPostEdit,
   prepareEdit,
   togglePanel,
 } from "./editor/drawer.js?v=2";
@@ -92,6 +93,7 @@ function initShareLinks() {
 
 function bindLegacyGlobals() {
   window.toggleAlertFeed = toggleAlertFeed;
+  window.prepareCommunityPostEdit = prepareCommunityPostEdit;
   window.prepareEdit = prepareEdit;
   window.togglePanel = togglePanel;
   window.addNewSection = addNewSection;

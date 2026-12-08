@@ -81,6 +81,8 @@ function initDrawerKeyboardTracking() {
 }
 
 function getDraftKey() {
+  const communityPostId = document.getElementById("drawer-form")?.dataset.communityPostId;
+  if (communityPostId) return `editor-draft-community-post-${communityPostId}`;
   return `editor-draft-${document.body?.dataset?.pageKey || "global"}`;
 }
 
@@ -90,7 +92,11 @@ function clearLegacyGlobalDraft() {
   const currentKey = getDraftKey();
   for (let i = localStorage.length - 1; i >= 0; i -= 1) {
     const key = localStorage.key(i);
-    if (key?.startsWith("editor-draft-") && key !== currentKey) {
+    if (
+      key?.startsWith("editor-draft-") &&
+      !key.startsWith("editor-draft-community-post-") &&
+      key !== currentKey
+    ) {
       localStorage.removeItem(key);
     }
   }
@@ -364,6 +370,8 @@ export async function saveDraft() {
   const draft = {
     condo: document.getElementById("condo")?.value || "",
     title: document.getElementById("title")?.value || "",
+    summary: document.getElementById("community-post-summary")?.value || "",
+    image: document.getElementById("community-post-image")?.value || "",
     sections: [],
   };
 
@@ -475,6 +483,7 @@ export function restoreDraft() {
     if (!data.sections || data.sections.length === 0) return;
 
     const promptBox = document.createElement("div");
+    promptBox.id = "editorDraftRestorePrompt";
     promptBox.className = "undo-toast";
     promptBox.style.bottom = "90px";
     promptBox.innerHTML = `
@@ -494,6 +503,14 @@ export function restoreDraft() {
         if (data.condo) {
           const condoInput = document.getElementById("condo");
           if (condoInput) condoInput.value = data.condo;
+        }
+        const summaryInput = document.getElementById("community-post-summary");
+        if (summaryInput && typeof data.summary === "string") {
+          summaryInput.value = data.summary;
+        }
+        const imageInput = document.getElementById("community-post-image");
+        if (imageInput && typeof data.image === "string") {
+          imageInput.value = data.image;
         }
 
         const container = document.getElementById("drawer-sections-container");
@@ -570,7 +587,9 @@ export function restoreDraft() {
           }
         }
         promptBox.remove();
-        togglePanel("edit"); // ACTUALLY OPEN THE PANEL
+        if (!document.getElementById("editor-panel")?.classList.contains("is-open")) {
+          togglePanel("edit");
+        }
       });
 
     document
@@ -591,6 +610,14 @@ export function restoreDraft() {
 }
 
 export function prepareEdit() {
+  const form = document.getElementById("drawer-form");
+  if (form) {
+    delete form.dataset.communityPostId;
+    delete form.dataset.communityPostMetadata;
+  }
+  const communityPostFields = document.querySelector("[data-community-post-fields]");
+  if (communityPostFields) communityPostFields.hidden = true;
+
   const wikiContainer = document.querySelector(
     ".wiki-render, .broadcast-page, .notification-card",
   );
@@ -699,6 +726,48 @@ export function prepareEdit() {
   }
 
   togglePanel("edit");
+}
+
+export function prepareCommunityPostEdit(post) {
+  if (!post?.id || !["wiki", "evergreen"].includes(post.type)) {
+    console.error("Could not open the editor: this is not a community Wiki guide.");
+    return;
+  }
+
+  const form = document.getElementById("drawer-form");
+  const titleInput = document.getElementById("title");
+  const summaryInput = document.getElementById("community-post-summary");
+  const imageInput = document.getElementById("community-post-image");
+  const sectionsContainer = document.getElementById("drawer-sections-container");
+  const communityPostFields = document.querySelector("[data-community-post-fields]");
+  if (!form || !titleInput || !summaryInput || !imageInput || !sectionsContainer || !communityPostFields) {
+    console.error("Could not open the editor: the community post editor is unavailable.");
+    return;
+  }
+
+  form.dataset.communityPostId = String(post.id);
+  form.dataset.communityPostMetadata = JSON.stringify({
+    canEdit: Boolean(post.canEdit),
+    category: String(post.category || "community"),
+    wikiCategory: String(post.wikiCategory || ""),
+    tags: Array.isArray(post.tags) ? post.tags.map(String) : [],
+  });
+  communityPostFields.hidden = false;
+  titleInput.value = String(post.title || "");
+  summaryInput.value = String(post.summary || "");
+  imageInput.value = String(post.image || "");
+  sectionsContainer.innerHTML = "";
+  addSectionToDrawer(normalizeEditorHtml(String(post.details || "")));
+
+  togglePanel("edit");
+  document.getElementById("condo").value = String(post.hub || "");
+  const heading = document.getElementById("drawerTitle");
+  if (heading) heading.textContent = "Edit Wiki guide";
+  const submitButton = document.getElementById("sync-btn");
+  if (submitButton) {
+    submitButton.textContent = post.canEdit ? "Save changes" : "Submit for review";
+  }
+  restoreDraft();
 }
 
 export function togglePanel(mode = "create") {
@@ -858,5 +927,10 @@ export function initDrawer() {
   if (contentArea) {
     contentArea.addEventListener("input", saveDraft);
     contentArea.addEventListener("change", saveDraft);
+  }
+  const communityPostFields = document.querySelector("[data-community-post-fields]");
+  if (communityPostFields) {
+    communityPostFields.addEventListener("input", saveDraft);
+    communityPostFields.addEventListener("change", saveDraft);
   }
 }

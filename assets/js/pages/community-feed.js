@@ -65,7 +65,6 @@
   let siteSearchIndexPromise = null;
   let siteSearchRequestId = 0;
   let composerContextCategory = "";
-  let editingPostId = null;
   let savedOnly = new URLSearchParams(location.search).get("saved") === "1";
   let selectedPostType = "update";
   let publishedPostId = null;
@@ -510,6 +509,256 @@
       firstBlock.remove();
     }
     return rendered.body.innerHTML;
+  }
+
+  const SMALL_HEADING_WORDS = new Set([
+    "a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or",
+    "the", "to", "up", "via", "with",
+  ]);
+
+  function titleCaseSectionHeading(value) {
+    let capitalizeNext = true;
+    return String(value).toLocaleLowerCase().split(/(\s+)/).map((token) => {
+      if (!token.trim()) return token;
+      if (/^[—-]+$/.test(token)) {
+        capitalizeNext = true;
+        return token;
+      }
+
+      const result = capitalizeNext || !SMALL_HEADING_WORDS.has(token)
+        ? token.replace(/^[a-z]/, (letter) => letter.toLocaleUpperCase())
+        : token;
+      capitalizeNext = false;
+      return result;
+    }).join("");
+  }
+
+  function addPageTableOfContents(post, prose) {
+    if (!prose || prose.querySelector(".wiki-table-of-contents, .wiki-toc")) return;
+
+    if (["review", "wiki", "evergreen", "guide-update"].includes(post.type)) {
+      prose.querySelectorAll("p").forEach((paragraph) => {
+        const [child] = paragraph.children;
+        if (
+          paragraph.children.length !== 1 ||
+          !["B", "STRONG"].includes(child.tagName)
+        ) return;
+
+        const text = paragraph.textContent.trim();
+        const letters = text.replace(/[^a-z]/gi, "");
+        if (letters.length < 4 || letters !== letters.toLocaleUpperCase()) return;
+
+        const heading = document.createElement("h2");
+        heading.textContent = titleCaseSectionHeading(text);
+        paragraph.replaceWith(heading);
+      });
+    }
+
+    const headings = Array.from(prose.querySelectorAll("h2, h3"))
+      .filter((heading) => heading.textContent.trim());
+    if (!headings.length) return;
+
+    const headingSet = new Set(headings);
+    const usedIds = new Set(Array.from(document.querySelectorAll("[id]"))
+      .filter((element) => !headingSet.has(element))
+      .map((element) => element.id)
+      .filter(Boolean));
+    const list = document.createElement("div");
+    list.className = "wiki-toc__nav";
+
+    headings.forEach((heading, index) => {
+      const text = heading.textContent.trim();
+      const slug = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const baseId = heading.id && !usedIds.has(heading.id)
+        ? heading.id
+        : `wiki-section-${slug || index + 1}`;
+      let id = baseId;
+      let suffix = 2;
+      while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+      heading.id = id;
+      usedIds.add(id);
+
+      const link = document.createElement("a");
+      link.className = `wiki-toc__link${heading.tagName === "H3" ? " wiki-toc__link--h3" : ""}`;
+      link.href = `#${id}`;
+      link.textContent = text;
+      list.append(link);
+    });
+
+    const nav = document.createElement("nav");
+    nav.className = "wiki-toc";
+    nav.setAttribute("aria-label", "On this page");
+    const title = document.createElement("span");
+    title.className = "wiki-toc__label";
+    title.textContent = "On this page";
+    nav.append(title, list);
+    prose.prepend(nav);
+  }
+
+  function addFeedCommunityNavigation(post, prose) {
+    if (
+      post.pageUrl ||
+      !prose ||
+      prose.querySelector(".wiki-community-nav") ||
+      !post.communityKey ||
+      !["review", "wiki", "evergreen", "guide-update"].includes(post.type)
+    ) return;
+
+    const communityKey = String(post.communityKey).toLowerCase();
+    const communitySlug = communityKey.replace(/^comm-/, "");
+    if (!communitySlug) return;
+
+    const hub = hubs.find((item) =>
+      [item.id, item.name].some((value) => String(value || "").toLowerCase() === communityKey) ||
+      slugifyPost(item.name) === communitySlug,
+    );
+    const baseUrl = (document.body?.dataset.baseurl || "").replace(/\/+$/, "");
+    let homeUrl;
+    try {
+      homeUrl = new URL(hub?.url || `${baseUrl}/content/${communitySlug}/`, window.location.href);
+    } catch (error) {
+      console.error("Could not create the community home link.", error);
+      return;
+    }
+    if (homeUrl.origin !== window.location.origin) {
+      console.error("Community home link must stay on this site.", { communityKey });
+      return;
+    }
+
+    const communityPosts = posts
+      .filter((item) =>
+        [item.communityKey, item.hubId].some((key) => String(key || "").toLowerCase() === communityKey) &&
+        ["review", "wiki", "evergreen", "guide-update"].includes(item.type) &&
+        (item.pageUrl || item.id === post.id),
+      )
+      .filter((item) => {
+        if (!item.pageUrl) return item.title !== (hub?.name || post.hub);
+        try {
+          return new URL(item.pageUrl, window.location.href).pathname !== homeUrl.pathname;
+        } catch (error) {
+          console.error("Could not resolve a community page link.", error);
+          return false;
+        }
+      })
+      .sort((left, right) => left.title.localeCompare(right.title));
+    if (!communityPosts.length) return;
+
+    const dialogId = `feed-wiki-pages-${slugifyPost(post.id) || communitySlug}`;
+    const nav = document.createElement("nav");
+    nav.className = "wiki-community-nav";
+    nav.setAttribute("aria-label", "Community pages");
+
+    const homeLink = document.createElement("a");
+    homeLink.className = "wiki-community-nav__home";
+    homeLink.href = homeUrl.href;
+    const homeIcon = document.createElement("i");
+    homeIcon.className = "fa-solid fa-house";
+    homeIcon.setAttribute("aria-hidden", "true");
+    const homeLabel = document.createElement("span");
+    homeLabel.textContent = `${hub?.name || post.hub || "Community"} home`;
+    homeLink.append(homeIcon, homeLabel);
+    nav.append(homeLink);
+
+    const browseButton = document.createElement("button");
+    browseButton.className = "wiki-community-nav__browse";
+    browseButton.type = "button";
+    browseButton.setAttribute("aria-haspopup", "dialog");
+    browseButton.setAttribute("aria-controls", dialogId);
+    const browseIcon = document.createElement("i");
+    browseIcon.className = "fa-solid fa-list";
+    browseIcon.setAttribute("aria-hidden", "true");
+    const browseLabel = document.createElement("span");
+    browseLabel.textContent = "Browse community pages";
+    const count = document.createElement("span");
+    count.className = "wiki-community-nav__count";
+    count.textContent = String(communityPosts.length);
+    browseButton.append(browseIcon, browseLabel, count);
+    nav.append(browseButton);
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "wiki-pages-dialog";
+    dialog.id = dialogId;
+    dialog.setAttribute("aria-labelledby", `${dialogId}-title`);
+
+    const header = document.createElement("div");
+    header.className = "wiki-pages-dialog__header";
+    const headingBlock = document.createElement("div");
+    const eyebrow = document.createElement("p");
+    eyebrow.className = "wiki-pages-dialog__eyebrow";
+    eyebrow.textContent = hub?.name || post.hub || "Community";
+    const heading = document.createElement("h2");
+    heading.id = `${dialogId}-title`;
+    heading.textContent = "Community pages";
+    const pageCount = document.createElement("p");
+    pageCount.className = "wiki-pages-dialog__count";
+    pageCount.textContent = `${communityPosts.length} pages`;
+    headingBlock.append(eyebrow, heading, pageCount);
+
+    const closeForm = document.createElement("form");
+    closeForm.method = "dialog";
+    const closeButton = document.createElement("button");
+    closeButton.className = "wiki-pages-dialog__close";
+    closeButton.type = "submit";
+    closeButton.setAttribute("aria-label", "Close page browser");
+    const closeIcon = document.createElement("i");
+    closeIcon.className = "fa-solid fa-xmark";
+    closeIcon.setAttribute("aria-hidden", "true");
+    closeButton.append(closeIcon);
+    closeForm.append(closeButton);
+    header.append(headingBlock, closeForm);
+    dialog.append(header);
+
+    const searchLabel = document.createElement("label");
+    searchLabel.className = "wiki-pages-dialog__search-label";
+    searchLabel.htmlFor = `${dialogId}-search`;
+    searchLabel.textContent = "Search pages";
+    const search = document.createElement("div");
+    search.className = "wiki-pages-dialog__search";
+    const searchIcon = document.createElement("i");
+    searchIcon.className = "fa-solid fa-magnifying-glass";
+    searchIcon.setAttribute("aria-hidden", "true");
+    const searchInput = document.createElement("input");
+    searchInput.id = `${dialogId}-search`;
+    searchInput.type = "search";
+    searchInput.placeholder = "Search by page title";
+    searchInput.autocomplete = "off";
+    search.append(searchIcon, searchInput);
+    dialog.append(searchLabel, search);
+
+    const emptyState = document.createElement("p");
+    emptyState.className = "wiki-pages-dialog__empty";
+    emptyState.setAttribute("role", "status");
+    emptyState.setAttribute("aria-live", "polite");
+    emptyState.hidden = true;
+    emptyState.textContent = "No pages match your search.";
+    dialog.append(emptyState);
+
+    const list = document.createElement("div");
+    list.className = "wiki-pages-dialog__list";
+    list.setAttribute("aria-label", `Pages in ${hub?.name || post.hub || "community"}`);
+    communityPosts.forEach((communityPost) => {
+      const link = document.createElement("a");
+      link.className = "wiki-pages-dialog__link";
+      const targetUrl = canonicalPostUrl(communityPost);
+      if (!targetUrl) return;
+      link.href = targetUrl.href;
+      link.dataset.searchText = communityPost.title.toLocaleLowerCase();
+      const title = document.createElement("span");
+      title.textContent = communityPost.title;
+      link.append(title);
+      if (communityPost.id === post.id) {
+        link.setAttribute("aria-current", "page");
+        const currentLabel = document.createElement("span");
+        currentLabel.className = "wiki-pages-dialog__current";
+        currentLabel.textContent = "Current page";
+        link.append(currentLabel);
+      }
+      list.append(link);
+    });
+    dialog.append(list);
+    nav.append(dialog);
+    prose.insertBefore(nav, prose.firstChild);
+    window.ResiHubWikiReading?.initializePage?.(nav);
   }
 
   function relativeTime(value) {
@@ -1495,7 +1744,9 @@
         firstHeading.remove();
       }
 
-      content.querySelector(".civic-detail-prose").replaceChildren(renderedContent);
+      const prose = content.querySelector(".civic-detail-prose");
+      prose.replaceChildren(renderedContent);
+      addPageTableOfContents(post, prose);
       window.ResiHubWikiReading?.initializePage?.(renderedContent);
     } catch (error) {
       console.error("Could not load rendered community page in post view.", error);
@@ -1589,6 +1840,8 @@
         <h2 id="relatedPostsTitle">Related posts in ${escapeHtml(categoryLabel(detailCategory))}</h2>
         <div class="civic-feed-grid">${related.map(card).join("") || "<p>No related posts yet.</p>"}</div>
       </section>`;
+    addPageTableOfContents(post, content.querySelector(".civic-detail-prose"));
+    addFeedCommunityNavigation(post, content.querySelector(".civic-detail-prose"));
     syncReplyToggles(content.querySelector("#replyList"));
     bindImageFallbacks();
     void loadPostPageContent(post, page, content);
@@ -1765,11 +2018,9 @@
     const editUrl = editPageUrl(post);
     const editButton = editUrl
       ? `<a class="btn-edit-action" href="${escapeHtml(editUrl)}" aria-label="Edit page"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit page</span></a>`
-      : post.canEdit && ["wiki", "evergreen"].includes(post.type)
-        ? `<button type="button" class="btn-edit-action" data-edit-post="${escapeHtml(post.id)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit page</span></button>`
-        : ["wiki", "evergreen"].includes(post.type)
-          ? `<button type="button" class="btn-edit-action" data-suggest-edit="${escapeHtml(post.id)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Suggest edit</span></button>`
-          : "";
+      : ["wiki", "evergreen"].includes(post.type)
+        ? `<button type="button" class="btn-edit-action" data-edit-community-post="${escapeHtml(post.id)}" aria-haspopup="dialog" aria-controls="editor-panel"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Edit page</span></button>`
+        : "";
     const reportButton = post.pageKey && post.communityKey
       ? `<div class="ugc-report-wrap" data-ugc-type="wiki" data-ugc-id="${escapeHtml(post.pageKey)}" data-community-key="${escapeHtml(post.communityKey)}" data-page-key="${escapeHtml(post.pageKey)}" data-ugc-text="${escapeHtml((post.details || post.summary).slice(0, 220))}"><button type="button" class="civic-btn civic-btn--secondary report-content-btn" aria-label="Report this page"><i class="fa-solid fa-flag" aria-hidden="true"></i> Report</button></div>`
       : "";
@@ -1860,16 +2111,18 @@
       if (save) toggleSave(save.dataset.save);
       const open = event.target.closest("[data-open-post]");
       if (open) openPost(open.dataset.openPost);
-      const editPostButton = event.target.closest("[data-edit-post]");
-      if (editPostButton) {
-        const post = posts.find((item) => item.id === editPostButton.dataset.editPost);
-        if (post) openEditPost(post);
-        return;
-      }
-      const suggestEditButton = event.target.closest("[data-suggest-edit]");
-      if (suggestEditButton) {
-        const post = posts.find((item) => item.id === suggestEditButton.dataset.suggestEdit);
-        if (post) openWikiEditProposal(post);
+      const editCommunityPostButton = event.target.closest("[data-edit-community-post]");
+      if (editCommunityPostButton) {
+        const post = posts.find((item) => item.id === editCommunityPostButton.dataset.editCommunityPost);
+        if (!post) {
+          showPersistenceWarning(new Error("This community guide is no longer available."));
+          return;
+        }
+        if (typeof window.prepareCommunityPostEdit !== "function") {
+          showPersistenceWarning(new Error("The page editor is unavailable. Reload and try again."));
+          return;
+        }
+        window.prepareCommunityPostEdit(post);
         return;
       }
       const replies = event.target.closest("[data-replies]");
@@ -2187,110 +2440,7 @@
   }
 
   function closeComposer() {
-    const wasEditing = Boolean(editingPostId);
     document.getElementById("shareComposer").close();
-    editingPostId = null;
-    setComposerEditMode(false);
-    if (wasEditing) {
-      const form = document.getElementById("sharePostForm");
-      form.reset();
-      document.getElementById("composerDetailsEditor").replaceChildren();
-      selectComposerType("update");
-    }
-  }
-
-  function setComposerEditMode(isEditing) {
-    const form = document.getElementById("sharePostForm");
-    document.getElementById("shareComposerTitle").textContent = isEditing ? "Edit Post" : "Share Post";
-    form.querySelector('button[type="submit"]').textContent = isEditing ? "Save Changes" : "Publish Post";
-    form.querySelector(".civic-composer__types").hidden = isEditing;
-    ["author", "city", "hub"].forEach((name) => {
-      form.elements.namedItem(name).disabled = isEditing;
-    });
-  }
-
-  function openEditPost(post) {
-    if (!post.canEdit || !["wiki", "evergreen"].includes(post.type)) return;
-    editingPostId = post.id;
-    openComposer(categoryForFeed(post), post.city);
-    selectComposerType("wiki");
-    const form = document.getElementById("sharePostForm");
-    form.elements.namedItem("headline").value = post.title;
-    form.elements.namedItem("summary").value = post.summary;
-    form.elements.namedItem("author").value = post.author || "";
-    form.elements.namedItem("category").value = post.category;
-    form.elements.namedItem("wikiCategory").value = post.wikiCategory || "Local Guides";
-    form.elements.namedItem("image").value = post.image || "";
-    form.elements.namedItem("tags").value = (post.tags || []).join(", ");
-    const hub = hubs.find((item) => item.id === post.hubId) ||
-      hubs.find((item) => item.name === post.hub);
-    if (hub) form.elements.namedItem("hub").value = hub.id;
-    const editor = document.getElementById("composerDetailsEditor");
-    const formatter = window.ResiHubContentFormatter;
-    const html = formatter?.markdownToHtml(post.details || "") ||
-      escapeHtml(post.details || "").replace(/\n/g, "<br>");
-    editor.innerHTML = window.deepCleanHTML(html);
-    editor.setAttribute("aria-invalid", "false");
-    setComposerEditMode(true);
-  }
-
-  function openWikiEditProposal(post) {
-    let dialog = document.getElementById("communityWikiProposalDialog");
-    if (!dialog) {
-      dialog = document.createElement("dialog");
-      dialog.className = "wiki-governance-dialog";
-      dialog.id = "communityWikiProposalDialog";
-      dialog.innerHTML = `
-        <form>
-          <header><h2>Suggest an edit</h2></header>
-          <label for="communityWikiProposalText">Describe the change needed for this guide</label>
-          <textarea id="communityWikiProposalText" maxlength="4000" required></textarea>
-          <p role="status"></p>
-          <footer>
-            <button type="button" data-proposal-close>Cancel</button>
-            <button type="submit">Submit suggestion</button>
-          </footer>
-        </form>`;
-      document.body.append(dialog);
-      dialog.querySelector("[data-proposal-close]").addEventListener("click", () => dialog.close());
-      dialog.querySelector("form").addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const textarea = dialog.querySelector("textarea");
-        const status = dialog.querySelector("[role=status]");
-        const suggestion = textarea.value.trim();
-        const targetPostId = dialog.dataset.postId;
-        try {
-          const endpoint = window.ResiHubApi?.ENDPOINTS?.communityPosts;
-          if (!endpoint) throw new Error("Wiki edit suggestions are unavailable.");
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              action: "wiki-propose",
-              id: targetPostId,
-              actor_id: getActorId(),
-              proposal: suggestion,
-            }),
-          });
-          const payload = await response.json();
-          if (!response.ok || payload?.success !== true) {
-            throw new Error(payload?.error || `Suggestion could not be submitted (${response.status}).`);
-          }
-          status.textContent = "Suggestion submitted for steward review.";
-          textarea.disabled = true;
-          dialog.querySelector('button[type="submit"]').hidden = true;
-        } catch (error) {
-          status.textContent = error.message;
-        }
-      });
-    }
-    dialog.dataset.postId = post.id;
-    dialog.querySelector("textarea").value = "";
-    dialog.querySelector("textarea").disabled = false;
-    dialog.querySelector("[role=status]").textContent = "";
-    dialog.querySelector('button[type="submit"]').hidden = false;
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
   }
 
   function populateComposerHubs(city) {
@@ -2365,10 +2515,6 @@
         form.elements.namedItem("pinnedUntilUtc").focus();
         return;
       }
-    }
-    if (editingPostId) {
-      await updatePostFromComposer(form, data);
-      return;
     }
     const now = new Date().toISOString();
     const id = `post-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -2453,61 +2599,6 @@
       }
     } catch (error) {
       showPersistenceWarning(error);
-    }
-  }
-
-  async function updatePostFromComposer(form, data) {
-    const original = posts.find((post) => post.id === editingPostId);
-    const errorElement = document.getElementById("composerDetailsError");
-    const editor = document.getElementById("composerDetailsEditor");
-    try {
-      if (!original?.canEdit) throw new Error("You can only edit a Wiki post you created.");
-      const endpoint = window.ResiHubApi?.ENDPOINTS?.communityPosts;
-      if (!endpoint) throw new Error("The post editing service is unavailable.");
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          action: "edit",
-          id: original.id,
-          actor_id: getActorId(),
-          title: String(data.get("headline") || "").trim(),
-          summary: String(data.get("summary") || "").trim(),
-          details: String(data.get("details") || "").trim(),
-          category: String(data.get("category") || "").trim(),
-          wikiCategory: String(data.get("wikiCategory") || "").trim(),
-          tags: String(data.get("tags") || "").split(",").map((tag) => tag.trim()).filter(Boolean),
-          image: String(data.get("image") || "").trim(),
-        }),
-      });
-      const payload = await response.json();
-      if (!response.ok || payload?.success !== true || !payload.post) {
-        throw new Error(payload?.error || `Post update failed (${response.status}).`);
-      }
-      const updatedPost = normalizeSeedPost({
-        ...payload.post,
-        publicSlug: "",
-        pageKey: original.pageKey,
-        pageUrl: original.pageUrl,
-        communityKey: original.communityKey,
-      });
-      posts = posts.map((post) => post.id === updatedPost.id ? updatedPost : post);
-      persist();
-      publishedPostId = updatedPost.id;
-      closeComposer();
-      form.reset();
-      document.getElementById("composerDetailsEditor").replaceChildren();
-      errorElement.hidden = true;
-      errorElement.textContent = "";
-      const confirmation = document.getElementById("publishConfirmation");
-      confirmation.querySelector("span").textContent = "Post updated";
-      confirmation.hidden = false;
-      render();
-      openPost(updatedPost.id);
-    } catch (error) {
-      errorElement.textContent = error.message;
-      errorElement.hidden = false;
-      editor.focus();
     }
   }
 

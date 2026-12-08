@@ -828,15 +828,15 @@ async function handleFormSubmit(e) {
       `**Rating:** ${reviewRating}/5 (${ratingStars})`,
       `**Verdict:** ${verdictLabel}`,
       "",
-      "### Summary",
+      "## Summary",
       reviewSummary,
       "",
-      "### Pros",
+      "## Pros",
       reviewPros.length
         ? reviewPros.map((item) => `- ${item}`).join("\n")
         : "- No clear strengths were listed.",
       "",
-      "### Cons",
+      "## Cons",
       reviewCons.length
         ? reviewCons.map((item) => `- ${item}`).join("\n")
         : "- No clear weaknesses were listed.",

@@ -220,6 +220,13 @@ button, input, select, textarea { font: inherit; }
 .civic-detail-actions .civic-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: #f1f5f9; font-weight: 800; text-decoration: none; }
 .civic-detail-actions .report-status-text { color: var(--civic-muted); font-size: .8rem; }
 .civic-detail-actions .civic-btn:hover { background: #eff6ff; }
+[data-community-post-fields][hidden] { display: none !important; }
+#drawerSubmissionError.is-success {
+  background: var(--success-container, #dcfce7);
+  border-color: color-mix(in srgb, var(--success, #15803d) 30%, transparent);
+  color: var(--on-success-container, #166534);
+}
+#drawerSubmissionError.is-success::before { content: "✓ "; }
 .civic-replies {
   margin-top: 24px;
   border: 1px solid var(--civic-border);

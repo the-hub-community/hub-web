@@ -67,6 +67,145 @@ function parseJsonSafe(raw) {
   }
 }
 
+function getActorId() {
+  const identity = window.ResiHubIdentity?.getActorId?.();
+  if (/^[a-f0-9]{32}$/i.test(identity || "")) return identity.toLowerCase();
+
+  const key = "hubcollective:anonymous-actor:v1";
+  let id = localStorage.getItem(key);
+  if (!/^[a-f0-9]{32}$/i.test(id || "")) {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    id = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem(key, id);
+  }
+  return id;
+}
+
+function communityPostDetails(sections) {
+  const normalizeMediaUrl = (value) => {
+    let url;
+    try {
+      url = new URL(String(value || ""), window.location.href);
+    } catch {
+      throw new Error("A page media URL is invalid. Remove or correct it before saving.");
+    }
+    if (!["http:", "https:"].includes(url.protocol)) {
+      throw new Error("Page media must use an HTTP or HTTPS URL.");
+    }
+    return url.href.replace(/[<>]/g, "");
+  };
+  const renderedSections = sections.map((section) => {
+    let text = String(section.text || "");
+    (section.inlineMedia || []).forEach((media) => {
+      const marker = `[[HUB_INLINE_MEDIA:${media.token}]]`;
+      if (!text.includes(marker)) return;
+      if (media.type === "video") {
+        text = text.split(marker).join(`\n\n${normalizeMediaUrl(media.url)}\n\n`);
+      } else if (media.url) {
+        const safeAlt = String(media.alt || "").replace(/[[\]\\]/g, "\\$&");
+        const safeUrl = normalizeMediaUrl(media.url);
+        text = text.split(marker).join(`\n\n![${safeAlt}](<${safeUrl}>)\n\n`);
+      } else {
+        throw new Error("A page image could not be preserved. Remove it and try again.");
+      }
+    });
+
+    const galleryImages = (section.images_meta || [])
+      .filter((image) => image.isExisting && image.url)
+      .map((image) => `![${String(image.alt || "").replace(/[[\]\\]/g, "\\$&")}](<${normalizeMediaUrl(image.url)}>)`);
+    const legacyImage = section.image_url
+      ? `![${String(section.image_alt || "").replace(/[[\]\\]/g, "\\$&")}](<${normalizeMediaUrl(section.image_url)}>)`
+      : "";
+    return [
+      text,
+      ...galleryImages,
+      legacyImage,
+      section.video ? normalizeMediaUrl(section.video) : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+  });
+  return renderedSections.filter(Boolean).join("\n\n").trim();
+}
+
+async function submitCommunityPostEdit({
+  communityPostId,
+  metadata,
+  title,
+  sectionsData,
+}) {
+  const endpoint = window.ResiHubApi?.ENDPOINTS?.communityPosts;
+  if (!endpoint) throw new Error("The community page editing service is unavailable.");
+
+  const summary = document.getElementById("community-post-summary")?.value?.trim() || "";
+  const image = document.getElementById("community-post-image")?.value?.trim() || "";
+  const details = communityPostDetails(sectionsData);
+  if (!summary || summary.length > 280) {
+    throw new Error("Add a page summary of 1–280 characters.");
+  }
+  if (!details || details.length > 8000) {
+    throw new Error("Page content is required and must be 8,000 characters or fewer.");
+  }
+
+  const page = {
+    title,
+    summary,
+    details,
+    category: metadata.category,
+    wikiCategory: metadata.wikiCategory,
+    tags: metadata.tags,
+    image,
+  };
+  const canEdit = metadata.canEdit === true;
+  const body = {
+    action: canEdit ? "edit" : "wiki-propose",
+    id: communityPostId,
+    actor_id: getActorId(),
+    ...(canEdit
+      ? page
+      : { proposal: "Full-page edit proposal", proposedPage: page }),
+  };
+
+  const response = await fetchWithTimeout(
+    endpoint,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(body),
+    },
+    SUBMIT_TIMEOUT_MS,
+  );
+  const payload = await response.json();
+  if (!response.ok || payload?.success !== true) {
+    throw new Error(payload?.error || `Page edit could not be submitted (${response.status}).`);
+  }
+
+  const message = canEdit
+    ? "Page updated. Reloading to show your changes."
+    : "Full-page edit submitted for steward review.";
+  window.ResiHubSubmissionProgress?.complete(
+    canEdit ? "Page updated" : "Edit submitted for review",
+    message,
+  );
+  localStorage.removeItem(`editor-draft-community-post-${communityPostId}`);
+  document.getElementById("editorDraftRestorePrompt")?.remove();
+  const status = document.getElementById("drawerSubmissionError");
+  if (status) {
+    status.classList.add("is-success");
+    status.textContent = message;
+    status.style.display = "block";
+  }
+  const submitButton = document.getElementById("sync-btn");
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = canEdit ? "Saved" : "Submitted";
+  }
+  if (canEdit) {
+    setTimeout(() => window.location.reload(), 1200);
+  }
+}
+
 async function fetchWithTimeout(
   url,
   options = {},
@@ -104,6 +243,7 @@ async function fetchWithTimeout(
 async function handleDrawerSubmit(e) {
   e.preventDefault();
 
+  const drawerForm = e.currentTarget;
   const btn = document.getElementById("sync-btn");
   const drawerSubmissionError = document.getElementById(
     "drawerSubmissionError",
@@ -112,6 +252,7 @@ async function handleDrawerSubmit(e) {
   if (btn.dataset.submitting === "true") return;
 
   if (drawerSubmissionError) {
+    drawerSubmissionError.classList.remove("is-success");
     drawerSubmissionError.textContent = "";
     drawerSubmissionError.style.display = "none";
   }
@@ -137,6 +278,14 @@ async function handleDrawerSubmit(e) {
   );
 
   try {
+    const communityPostId = drawerForm.dataset.communityPostId || "";
+    const communityPostMetadata = communityPostId
+      ? parseJsonSafe(drawerForm.dataset.communityPostMetadata)
+      : null;
+    if (communityPostId && !communityPostMetadata) {
+      throw new Error("The community page editor could not load its page details. Reload and retry.");
+    }
+
     const condo =
       document.getElementById("condo")?.value?.trim() ||
       document.getElementById("community")?.value?.trim();
@@ -199,6 +348,14 @@ async function handleDrawerSubmit(e) {
       if (!serializedEditor) {
         throw new Error("Inline media editor is unavailable. Reload and retry.");
       }
+      if (
+        communityPostId &&
+        serializedEditor.inlineMedia.some(
+          (media) => media.type === "image" && media.file instanceof File,
+        )
+      ) {
+        throw new Error("Upload of new page images is not available here yet. Use an existing image or remove the new image.");
+      }
       const cleanedContent = deepCleanHTML(serializedEditor.html);
       const markdownContent = htmlToMarkdown(cleanedContent);
       if (RAW_HTML_TAG_PATTERN.test(markdownContent)) {
@@ -230,6 +387,12 @@ async function handleDrawerSubmit(e) {
         pickerEl && window.ResiHubImagePicker
           ? window.ResiHubImagePicker.getImages(pickerEl)
           : [];
+      if (
+        communityPostId &&
+        pickedImages.some((image) => image.isLocal && image.file instanceof File)
+      ) {
+        throw new Error("Upload of new page images is not available here yet. Use an existing image or remove the new image.");
+      }
       const legacyAlign =
         sec.querySelector(".existing-image-path")?.dataset.align || "center";
       const alignValue = pickedImages.length === 1
@@ -256,7 +419,12 @@ async function handleDrawerSubmit(e) {
           type: media.type,
           ...(media.type === "video"
             ? { url: media.url }
-            : { align: media.align, size: media.size }),
+            : {
+                url: media.url,
+                alt: media.alt || "",
+                align: media.align,
+                size: media.size,
+              }),
         })),
       };
 
@@ -308,6 +476,9 @@ async function handleDrawerSubmit(e) {
         const legacyFile = sec.querySelector(".file-input");
         const legacyPath = sec.querySelector(".existing-image-path");
         if (legacyFile && legacyFile.files[0]) {
+          if (communityPostId) {
+            throw new Error("Upload of new page images is not available here yet. Use an existing image or remove the new image.");
+          }
           fd.append(`section_image_${count}`, legacyFile.files[0]);
           sectionData.image = legacyFile.files[0].name;
         } else if (legacyPath) {
@@ -384,6 +555,21 @@ async function handleDrawerSubmit(e) {
       fd.append("moderation_flag", verdict.flagReason || "auto");
     }
     // ── End moderation check ──────────────────────────────────
+
+    if (communityPostId) {
+      window.ResiHubSubmissionProgress?.start(
+        "Submitting page edit",
+        "Please wait while your full-page edit is submitted.",
+      );
+      progressStarted = true;
+      await submitCommunityPostEdit({
+        communityPostId,
+        metadata: communityPostMetadata,
+        title,
+        sectionsData,
+      });
+      return;
+    }
 
     window.ResiHubSubmissionProgress?.start(
       i18nText("messages.editing_in_progress", "Editing in Progress..."),
