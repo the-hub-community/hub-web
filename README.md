@@ -11,11 +11,11 @@ This project supports:
 - Marketplace listings
 - Inline editor updates for existing pages
 
-All submissions are routed through a single worker entry point:
+All submissions are routed through the public API gateway:
 
-- `assets/combined-worker.js`
+- `https://api.hubcollective.ca/api/submit`
 
-The worker creates a branch, writes files, opens a pull request, and returns sanitized API responses to the UI.
+The gateway forwards validated submissions to the dedicated submission worker, which creates a branch, writes files, opens a pull request, and returns sanitized API responses to the UI.
 
 ## Architecture
 
@@ -138,7 +138,7 @@ npm run minify:site -- ./_site
 wrangler deploy
 ```
 
-Worker deployment should include latest `assets/combined-worker.js` changes and required environment bindings.
+Deploy `hub-community-apis` as the public gateway and `hub-worker` as the submission target, with matching `API_CLIENT_ID` and `API_SECRET` bindings.
 
 ## Required Worker Environment
 

@@ -994,6 +994,16 @@ async function handleFormSubmit(e) {
         pros: reviewPros,
         cons: reviewCons,
       };
+      formData.append(
+        "review_category",
+        document.getElementById("thcReviewCategory")?.value ||
+          reviewPayload.kind ||
+          "other",
+      );
+      formData.append(
+        "review_scope",
+        document.getElementById("thcReviewScope")?.value || "standalone",
+      );
       formData.append("review_json", JSON.stringify(reviewPayload));
     }
 
