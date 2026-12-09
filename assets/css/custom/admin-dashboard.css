@@ -50,7 +50,11 @@
 .admin-dialog input,
 .admin-dialog select,
 .admin-dialog textarea,
-.admin-search input {
+.admin-search input,
+.admin-content-controls select,
+.admin-page-data-search input,
+.admin-page-data-search select,
+.admin-community-post-search input {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--civic-border);
@@ -125,12 +129,107 @@
   margin: 4px 0 0;
 }
 
+.admin-content-controls,
+.admin-page-key-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-content-controls {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.admin-content-controls > label {
+  flex: 1 1 150px;
+}
+
+.admin-page-key-search {
+  flex: 2 1 340px;
+}
+
+.admin-page-key-search .admin-search {
+  flex: 1;
+}
+
 .admin-search {
   width: min(100%, 300px);
 }
 
+.admin-content-category {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-content-category h3,
+.admin-page-data-results h3 {
+  margin: 0;
+}
+
 .admin-content-list,
 .admin-festival-list {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-page-data-search {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px 12px;
+}
+
+.admin-community-post-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 12px;
+}
+
+.admin-community-post-search label {
+  font-weight: 700;
+}
+
+.admin-community-post-message {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+}
+
+.admin-community-post-message.is-error {
+  color: #b42318;
+}
+
+.admin-page-data-search label {
+  font-weight: 700;
+}
+
+.admin-page-data-search button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.admin-page-data-message {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+}
+
+.admin-page-data-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-page-data-results > section {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  border-top: 1px solid var(--civic-border);
+  padding-top: 12px;
+}
+
+.admin-page-data-record {
   display: grid;
   gap: 8px;
 }
@@ -245,6 +344,16 @@
 
   .admin-search {
     width: 100%;
+  }
+
+  .admin-page-key-search {
+    flex-basis: 100%;
+  }
+
+  .admin-page-data-search,
+  .admin-page-data-results,
+  .admin-community-post-search {
+    grid-template-columns: 1fr;
   }
 
   .admin-festival-groups {

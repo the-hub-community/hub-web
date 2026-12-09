@@ -54,14 +54,92 @@ custom_stylesheets:
       <header class="admin-section__header">
         <div>
           <h2 id="content-list-title">Pages and announcements</h2>
-          <p>Search Markdown content in communities.</p>
+          <p>Search and manage Markdown content by title, path, or page key.</p>
         </div>
+      </header>
+      <div class="admin-content-controls">
         <label class="admin-search">
           <span class="sr-only">Search content</span>
           <input id="contentSearch" type="search" placeholder="Search title or path">
         </label>
-      </header>
+        <form class="admin-page-key-search" id="pageKeySearchForm">
+          <label class="admin-search">
+            <span class="sr-only">Search by page key</span>
+            <input id="contentPageKeySearch" type="search" placeholder="Search exact page key">
+          </label>
+          <button class="btn btn--secondary" type="submit">Find page key</button>
+        </form>
+        <label>
+          <span class="sr-only">Filter by community</span>
+          <select id="communityFilter">
+            <option value="">All communities</option>
+          </select>
+        </label>
+        <label>
+          <span class="sr-only">Filter by stream</span>
+          <select id="streamFilter">
+            <option value="">All streams</option>
+            <option value="wiki">Wiki</option>
+            <option value="broadcast">Broadcasts</option>
+            <option value="notice">Notices</option>
+          </select>
+        </label>
+      </div>
       <div class="admin-content-list" id="contentList"></div>
+    </section>
+
+    <section class="admin-section" aria-labelledby="page-data-title">
+      <header class="admin-section__header">
+        <div>
+          <h2 id="page-data-title">Community data by page key</h2>
+          <p>Find and remove page comments or Cloudflare reaction counters.</p>
+        </div>
+      </header>
+      <form class="admin-page-data-search" id="pageDataSearchForm">
+        <label for="pageDataCommunity">Community key
+          <input id="pageDataCommunity" name="communityKey" type="text" placeholder="comm-elm-drive" required>
+        </label>
+        <label for="pageDataStream">Stream
+          <select id="pageDataStream" name="stream" required>
+            <option value="wiki">Wiki</option>
+            <option value="broadcast">Broadcast</option>
+            <option value="notification">Notice</option>
+            <option value="marketplace">Marketplace</option>
+          </select>
+        </label>
+        <label for="pageDataPageKey">Page key
+          <input id="pageDataPageKey" name="pageKey" type="search" required>
+        </label>
+        <button class="btn btn--primary" type="submit">Search page data</button>
+      </form>
+      <p class="admin-page-data-message" id="pageDataMessage" role="status" aria-live="polite"></p>
+      <div class="admin-page-data-results" id="pageDataResults" hidden>
+        <section aria-labelledby="page-comments-title">
+          <h3 id="page-comments-title">Comments</h3>
+          <div id="pageComments"></div>
+        </section>
+        <section aria-labelledby="page-reactions-title">
+          <h3 id="page-reactions-title">Cloudflare reactions</h3>
+          <div id="pageReactions"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="admin-section" aria-labelledby="community-posts-title">
+      <header class="admin-section__header">
+        <div>
+          <h2 id="community-posts-title">Community posts</h2>
+          <p>Search Cloudflare posts by ID, title, or community. Deleting removes the post only; related comments and reactions remain.</p>
+        </div>
+      </header>
+      <form class="admin-community-post-search" id="communityPostSearchForm">
+        <label for="communityPostSearch">Post ID or title
+          <input id="communityPostSearch" name="query" type="search" minlength="2" required>
+        </label>
+        <button class="btn btn--primary" type="submit">Search community posts</button>
+      </form>
+      <p class="admin-community-post-message" id="communityPostMessage" role="status" aria-live="polite"></p>
+      <div class="admin-content-list" id="communityPostList"></div>
     </section>
 
     <section class="admin-section" aria-labelledby="festivals-title">
@@ -101,6 +179,37 @@ custom_stylesheets:
     <div class="admin-dialog__actions">
       <button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button>
       <button class="btn btn--primary" type="submit">Save to main</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="admin-dialog" id="communityPostDialog">
+  <form id="communityPostForm">
+    <header class="admin-dialog__header">
+      <div>
+        <p class="admin-dashboard__eyebrow">Cloudflare CommunityPostStore</p>
+        <h2 id="communityPostDialogTitle">Edit community post</h2>
+      </div>
+      <button class="admin-icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+    </header>
+    <p class="admin-dialog__path" id="communityPostDialogId"></p>
+    <label for="communityPostTitle">Title</label>
+    <input id="communityPostTitle" name="title" type="text" maxlength="140" required>
+    <label for="communityPostSummary">Summary</label>
+    <textarea id="communityPostSummary" name="summary" rows="3" maxlength="280"></textarea>
+    <label for="communityPostDetails">Details</label>
+    <textarea id="communityPostDetails" name="details" rows="12" maxlength="8000"></textarea>
+    <label for="communityPostCategory">Category</label>
+    <input id="communityPostCategory" name="category" type="text" maxlength="64">
+    <label for="communityPostWikiCategory">Wiki category</label>
+    <input id="communityPostWikiCategory" name="wikiCategory" type="text" maxlength="120">
+    <label for="communityPostTags">Tags (comma-separated)</label>
+    <input id="communityPostTags" name="tags" type="text">
+    <label for="communityPostImage">Image URL</label>
+    <input id="communityPostImage" name="image" type="url">
+    <div class="admin-dialog__actions">
+      <button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button>
+      <button class="btn btn--primary" type="submit">Save community post</button>
     </div>
   </form>
 </dialog>

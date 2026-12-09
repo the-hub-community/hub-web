@@ -445,6 +445,7 @@
       posts = posts.filter(isPostWithinVisibilityWindow);
       const storedIds = new Set(serverPosts.map((post) => post.id));
       const missingPosts = posts.filter((post) => !storedIds.has(post.id));
+      const deletedPostIds = new Set();
       if (missingPosts.length) {
         for (let index = 0; index < missingPosts.length; index += 25) {
           const migration = await fetch(endpoint, {
@@ -452,8 +453,17 @@
             headers: { "Content-Type": "application/json", "Accept": "application/json" },
             body: JSON.stringify({ action: "seed", posts: missingPosts.slice(index, index + 25) }),
           });
-          if (!migration.ok) throw new Error(`Community archive sync failed (${migration.status}).`);
+          const migrationPayload = await migration.json();
+          if (!migration.ok || migrationPayload?.success !== true) {
+            throw new Error(migrationPayload?.error || `Community archive sync failed (${migration.status}).`);
+          }
+          (migrationPayload.deletedIds || []).forEach((id) => {
+            if (typeof id === "string") deletedPostIds.add(id);
+          });
         }
+      }
+      if (deletedPostIds.size) {
+        posts = posts.filter((post) => !deletedPostIds.has(String(post.id)));
       }
       persist();
       render();

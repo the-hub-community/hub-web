@@ -3,6 +3,8 @@ const API_BASE = String(
 ).replace(/\/+$/, "");
 const CONTENT_ENDPOINT = `${API_BASE}/api/admin/content`;
 const FESTIVALS_ENDPOINT = `${API_BASE}/api/admin/festivals`;
+const PAGE_DATA_ENDPOINT = `${API_BASE}/api/admin/page-data`;
+const COMMUNITY_POSTS_ENDPOINT = `${API_BASE}/api/admin/community-posts`;
 
 const login = document.getElementById("adminLogin");
 const loginForm = document.getElementById("adminLoginForm");
@@ -13,12 +15,17 @@ const contentList = document.getElementById("contentList");
 const festivalForm = document.getElementById("festivalForm");
 const festivalDialog = document.getElementById("festivalDialog");
 const contentDialog = document.getElementById("contentDialog");
+const communityPostDialog = document.getElementById("communityPostDialog");
+const communityPostForm = document.getElementById("communityPostForm");
 
 let adminKey = "";
 let inventory = [];
+let pageKeyResults = null;
 let festivals = { fixed: [], annual: [] };
 let editingFestivalIndex = null;
 let editingFestivalGroup = "";
+let pageDataSnapshot = null;
+let editingCommunityPost = null;
 
 function setMessage(text, isError = false) {
   message.textContent = text;
@@ -50,6 +57,7 @@ async function loadDashboard() {
   const result = await adminFetch(CONTENT_ENDPOINT);
   inventory = result.items;
   festivals = result.festivals;
+  populateCommunityFilter();
   document.getElementById("wikiCount").textContent = result.counts.pages;
   document.getElementById("broadcastCount").textContent = result.counts.broadcasts;
   document.getElementById("noticeCount").textContent = result.counts.notices;
@@ -64,28 +72,130 @@ async function loadDashboard() {
 
 function renderContent() {
   const query = document.getElementById("contentSearch").value.trim().toLowerCase();
-  const filtered = inventory.filter((item) =>
-    `${item.title} ${item.path} ${item.type}`.toLowerCase().includes(query),
-  );
+  const community = document.getElementById("communityFilter").value;
+  const stream = document.getElementById("streamFilter").value;
+  const source = pageKeyResults === null ? inventory : pageKeyResults;
+  const filtered = source.filter((item) => {
+    const itemCommunity = item.path.split("/")[1] || "";
+    return (
+      `${item.title} ${item.path} ${item.type} ${item.pageKey || ""}`.toLowerCase().includes(query) &&
+      (!community || itemCommunity === community) &&
+      (!stream || item.type === stream)
+    );
+  });
   contentList.replaceChildren();
   if (!filtered.length) {
     contentList.textContent = "No matching content.";
     return;
   }
 
-  filtered.forEach((item) => {
+  const categories = [
+    ["wiki", "Wiki pages"],
+    ["broadcast", "Broadcasts"],
+    ["notice", "Notices"],
+  ];
+  categories.forEach(([type, heading]) => {
+    const items = filtered.filter((item) => item.type === type);
+    if (!items.length) return;
+    const category = document.createElement("section");
+    category.className = "admin-content-category";
+    const title = document.createElement("h3");
+    title.textContent = `${heading} (${items.length})`;
+    category.append(title);
+    items.forEach((item) => category.append(createContentRow(item)));
+    contentList.append(category);
+  });
+}
+
+function createContentRow(item) {
+  const row = document.createElement("article");
+  row.className = "admin-content-row";
+  const details = document.createElement("div");
+  details.className = "admin-content-row__details";
+  const title = document.createElement("strong");
+  title.textContent = item.title;
+  const path = document.createElement("code");
+  path.textContent = item.path;
+  const type = document.createElement("span");
+  type.className = "admin-content-row__type";
+  type.textContent = item.type;
+  details.append(title, path, type);
+  if (item.pageKey) {
+    const pageKey = document.createElement("code");
+    pageKey.textContent = `page_key: ${item.pageKey}`;
+    details.append(pageKey);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "admin-actions";
+  const edit = document.createElement("button");
+  edit.className = "btn btn--secondary";
+  edit.type = "button";
+  edit.textContent = "Edit";
+  edit.addEventListener("click", () => openContentEditor(item));
+  const remove = document.createElement("button");
+  remove.className = "btn btn--danger";
+  remove.type = "button";
+  remove.textContent = "Delete";
+  remove.addEventListener("click", () => deleteContent(item));
+  actions.append(edit, remove);
+  row.append(details, actions);
+  return row;
+}
+
+function populateCommunityFilter() {
+  const filter = document.getElementById("communityFilter");
+  const selected = filter.value;
+  filter.replaceChildren(new Option("All communities", ""));
+  const communities = [...new Set(
+    inventory.map((item) => item.path.split("/")[1]).filter(Boolean),
+  )].sort((left, right) => left.localeCompare(right));
+  communities.forEach((community) => {
+    filter.add(new Option(community.replace(/[-_]+/g, " "), community));
+  });
+  filter.value = communities.includes(selected) ? selected : "";
+}
+
+async function findContentByPageKey(event) {
+  event.preventDefault();
+  const pageKey = document.getElementById("contentPageKeySearch").value.trim();
+  if (!pageKey) {
+    pageKeyResults = null;
+    renderContent();
+    return;
+  }
+  try {
+    setMessage(`Searching for page key ${pageKey}...`);
+    const query = new URLSearchParams({ page_key: pageKey });
+    const result = await adminFetch(`${CONTENT_ENDPOINT}?${query}`);
+    pageKeyResults = result.items;
+    renderContent();
+    setMessage(`Found ${result.items.length} page(s) for ${pageKey}.`);
+  } catch (error) {
+    setMessage(error.message, true);
+  }
+}
+
+function renderCommunityPosts(posts, truncated) {
+  const list = document.getElementById("communityPostList");
+  list.replaceChildren();
+  if (!posts.length) {
+    list.textContent = "No matching community posts.";
+    return;
+  }
+  posts.forEach((post) => {
     const row = document.createElement("article");
     row.className = "admin-content-row";
     const details = document.createElement("div");
     details.className = "admin-content-row__details";
     const title = document.createElement("strong");
-    title.textContent = item.title;
-    const path = document.createElement("code");
-    path.textContent = item.path;
-    const type = document.createElement("span");
-    type.className = "admin-content-row__type";
-    type.textContent = item.type;
-    details.append(title, path, type);
+    title.textContent = post.title || "(untitled)";
+    const meta = document.createElement("span");
+    meta.className = "admin-content-row__type";
+    meta.textContent = `${post.type || "post"} · ${post.hub || "Community"}`;
+    const id = document.createElement("code");
+    id.textContent = `id: ${post.id}`;
+    details.append(title, meta, id);
 
     const actions = document.createElement("div");
     actions.className = "admin-actions";
@@ -93,16 +203,220 @@ function renderContent() {
     edit.className = "btn btn--secondary";
     edit.type = "button";
     edit.textContent = "Edit";
-    edit.addEventListener("click", () => openContentEditor(item));
+    edit.addEventListener("click", () => openCommunityPostEditor(post));
     const remove = document.createElement("button");
     remove.className = "btn btn--danger";
     remove.type = "button";
     remove.textContent = "Delete";
-    remove.addEventListener("click", () => deleteContent(item));
+    remove.addEventListener("click", () => deleteCommunityPost(post));
     actions.append(edit, remove);
     row.append(details, actions);
-    contentList.append(row);
+    list.append(row);
   });
+  if (truncated) {
+    const note = document.createElement("p");
+    note.textContent = "Showing the first 100 matches. Refine the search to see other posts.";
+    list.append(note);
+  }
+}
+
+async function searchCommunityPosts(query = document.getElementById("communityPostSearch").value.trim()) {
+  if (query.length < 2 || query.length > 120) {
+    setCommunityPostMessage("Enter 2 to 120 characters to search.", true);
+    return false;
+  }
+  setCommunityPostMessage("Searching Cloudflare community posts...");
+  try {
+    const params = new URLSearchParams({ q: query });
+    const result = await adminFetch(`${COMMUNITY_POSTS_ENDPOINT}?${params}`);
+    renderCommunityPosts(result.posts, result.truncated);
+    setCommunityPostMessage(
+      `Found ${result.total} community post(s)${result.truncated ? "; showing first 100." : "."}`,
+    );
+    return true;
+  } catch (error) {
+    setCommunityPostMessage(error.message, true);
+    return false;
+  }
+}
+
+function setCommunityPostMessage(text, isError = false) {
+  const status = document.getElementById("communityPostMessage");
+  status.textContent = text;
+  status.classList.toggle("is-error", isError);
+}
+
+function openCommunityPostEditor(post) {
+  editingCommunityPost = post;
+  document.getElementById("communityPostDialogTitle").textContent = `Edit ${post.title || "community post"}`;
+  document.getElementById("communityPostDialogId").textContent =
+    `ID: ${post.id} · ${post.type || "post"} · ${post.hub || "Community"}`;
+  communityPostForm.elements.title.value = post.title || "";
+  communityPostForm.elements.summary.value = post.summary || "";
+  communityPostForm.elements.details.value = post.details || "";
+  communityPostForm.elements.category.value = post.category || "";
+  communityPostForm.elements.wikiCategory.value = post.wikiCategory || "";
+  communityPostForm.elements.tags.value = (post.tags || []).join(", ");
+  communityPostForm.elements.image.value = post.image || "";
+  communityPostDialog.showModal();
+}
+
+communityPostForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!editingCommunityPost) return;
+  const fields = communityPostForm.elements;
+  const changes = {
+    title: fields.title.value,
+    summary: fields.summary.value,
+    details: fields.details.value,
+    category: fields.category.value,
+    wikiCategory: fields.wikiCategory.value,
+    tags: fields.tags.value.split(",").map((tag) => tag.trim()).filter(Boolean),
+    image: fields.image.value,
+  };
+  const post = editingCommunityPost;
+  try {
+    setCommunityPostMessage(`Saving ${post.id} to Cloudflare...`);
+    await adminFetch(COMMUNITY_POSTS_ENDPOINT, {
+      method: "PUT",
+      body: JSON.stringify({
+        id: post.id,
+        expectedUpdatedAt: post.updatedAt || "",
+        changes,
+      }),
+    });
+    communityPostDialog.close();
+    editingCommunityPost = null;
+    document.getElementById("communityPostSearch").value = post.id;
+    if (await searchCommunityPosts(post.id)) {
+      setCommunityPostMessage(`Saved community post ${post.id}.`);
+    }
+  } catch (error) {
+    setCommunityPostMessage(error.message, true);
+  }
+});
+
+async function deleteCommunityPost(post) {
+  const confirmed = window.confirm(
+    `Permanently delete "${post.title}" (${post.id}) from CommunityPostStore? This removes only the post; related comments and reactions remain.`,
+  );
+  if (!confirmed) return;
+  try {
+    setCommunityPostMessage(`Deleting ${post.id} from Cloudflare...`);
+    await adminFetch(COMMUNITY_POSTS_ENDPOINT, {
+      method: "DELETE",
+      body: JSON.stringify({
+        id: post.id,
+        expectedUpdatedAt: post.updatedAt || "",
+      }),
+    });
+    const query = document.getElementById("communityPostSearch").value.trim();
+    if (query.length >= 2) await searchCommunityPosts(query);
+    setCommunityPostMessage(`Deleted community post ${post.id}.`);
+  } catch (error) {
+    setCommunityPostMessage(error.message, true);
+  }
+}
+
+function renderPageData(result) {
+  pageDataSnapshot = result;
+  const results = document.getElementById("pageDataResults");
+  const comments = document.getElementById("pageComments");
+  const reactions = document.getElementById("pageReactions");
+  comments.replaceChildren();
+  reactions.replaceChildren();
+  results.hidden = false;
+
+  const commentSummary = document.createElement("p");
+  commentSummary.textContent = result.comments.exists
+    ? `${result.comments.count} comment(s) across ${result.comments.files.length} file(s).`
+    : "No comment records found.";
+  comments.append(commentSummary);
+  if (result.comments.exists) {
+    const paths = document.createElement("div");
+    paths.className = "admin-page-data-record";
+    result.comments.files.forEach((file) => {
+      const path = document.createElement("code");
+      path.textContent = file.path;
+      paths.append(path);
+    });
+    const remove = document.createElement("button");
+    remove.className = "btn btn--danger";
+    remove.type = "button";
+    remove.textContent = "Delete comments";
+    remove.addEventListener("click", () => deletePageData("comments"));
+    paths.append(remove);
+    comments.append(paths);
+  }
+
+  const counts = result.reactions.counts;
+  const reactionSummary = document.createElement("p");
+  reactionSummary.textContent = `Likes: ${counts.like}; dislikes: ${counts.dislike}.`;
+  reactions.append(reactionSummary);
+  if (result.reactions.exists) {
+    const remove = document.createElement("button");
+    remove.className = "btn btn--danger";
+    remove.type = "button";
+    remove.textContent = "Delete Cloudflare reactions";
+    remove.addEventListener("click", () => deletePageData("reactions"));
+    reactions.append(remove);
+  }
+}
+
+async function searchPageData() {
+  const values = {
+    community_key: document.getElementById("pageDataCommunity").value.trim(),
+    stream: document.getElementById("pageDataStream").value,
+    page_key: document.getElementById("pageDataPageKey").value.trim(),
+  };
+  const query = new URLSearchParams(values);
+  setPageDataMessage(`Searching ${values.page_key}...`);
+  document.getElementById("pageDataResults").hidden = true;
+  try {
+    const result = await adminFetch(`${PAGE_DATA_ENDPOINT}?${query}`);
+    renderPageData(result);
+    setPageDataMessage(`Found data for ${result.page_key} in ${result.community_key}.`);
+    return true;
+  } catch (error) {
+    setPageDataMessage(error.message, true);
+    return false;
+  }
+}
+
+async function deletePageData(storage) {
+  const result = pageDataSnapshot;
+  if (!result) return;
+  const description = storage === "comments"
+    ? "comments"
+    : "all Cloudflare reactions";
+  if (!window.confirm(`Delete ${description} for page key "${result.page_key}"? This cannot be undone.`)) {
+    return;
+  }
+  const payload = {
+    storage,
+    community_key: result.community_key,
+    stream: result.stream,
+    page_key: result.page_key,
+  };
+  if (storage === "comments") payload.files = result.comments.files;
+  try {
+    setPageDataMessage(`Deleting ${description}...`);
+    await adminFetch(PAGE_DATA_ENDPOINT, {
+      method: "DELETE",
+      body: JSON.stringify(payload),
+    });
+    if (await searchPageData()) {
+      setPageDataMessage(`Deleted ${description} for ${result.page_key}.`);
+    }
+  } catch (error) {
+    setPageDataMessage(error.message, true);
+  }
+}
+
+function setPageDataMessage(text, isError = false) {
+  const status = document.getElementById("pageDataMessage");
+  status.textContent = text;
+  status.classList.toggle("is-error", isError);
 }
 
 function renderFestivals() {
@@ -228,8 +542,14 @@ function logout() {
   keyInput.value = "";
   panel.hidden = true;
   login.hidden = false;
+  pageKeyResults = null;
+  pageDataSnapshot = null;
+  editingCommunityPost = null;
   contentList.replaceChildren();
+  document.getElementById("communityPostList").replaceChildren();
+  document.getElementById("pageDataResults").hidden = true;
   document.getElementById("adminLogout").hidden = true;
+  closeDialogs();
 }
 
 loginForm.addEventListener("submit", async (event) => {
@@ -249,6 +569,17 @@ document.getElementById("adminLogout").addEventListener("click", () => {
   setMessage("Logged out.");
 });
 document.getElementById("contentSearch").addEventListener("input", renderContent);
+document.getElementById("pageKeySearchForm").addEventListener("submit", findContentByPageKey);
+document.getElementById("communityFilter").addEventListener("change", renderContent);
+document.getElementById("streamFilter").addEventListener("change", renderContent);
+document.getElementById("pageDataSearchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  searchPageData();
+});
+document.getElementById("communityPostSearchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  searchCommunityPosts();
+});
 document.getElementById("addFestival").addEventListener("click", () => openFestivalEditor());
 document.getElementById("festivalGroup").addEventListener("change", updateFestivalDateFields);
 document.getElementById("festivalDateMode").addEventListener("change", updateFestivalDateFields);
