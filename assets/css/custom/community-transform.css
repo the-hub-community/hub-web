@@ -162,7 +162,7 @@
   .community-pinned-strip a { display: none; }
   .community-resource-nav { overflow-x: auto; }
   .wiki-render { border-radius: 12px; }
-  .composer-intent-grid { grid-template-columns: 1fr; }
+  .composer-intent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .composer-intent { min-height: 108px; gap: 4px; padding: 10px 12px; }
   .composer-intent i { width: 30px; height: 30px; }
   .community-retention-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -181,4 +181,8 @@
   .community-hub-header__copy { grid-column: 1; padding-bottom: 0; }
   .community-hub-header__copy h1 { font-size: 1.25rem !important; line-height: 1.2; overflow-wrap: break-word; }
   .community-hub-header__follow { grid-column: 1; }
+}
+
+@media (max-width: 340px) {
+  .composer-intent-grid { grid-template-columns: 1fr; }
 }
