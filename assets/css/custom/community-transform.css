@@ -128,10 +128,22 @@
 .composer-intent i { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: #eef5f2; color: #235f52; }
 .composer-intent span { color: var(--on-surface-variant, #64748b); font-weight: 400; }
 .composer-intent:has(input:checked) { border: 2px solid #235f52; background: #f3f8f6; }
+.page-hero__title { color: var(--civic-ink, var(--on-surface)); }
+.submit-step.active { color: var(--civic-cobalt, #235f52); }
+.submit-step.active .submit-step__num {
+  background: var(--civic-cobalt, #235f52);
+  color: #fff;
+}
 
 @media (max-width: 768px) {
-  .app-shell { margin-top: 64px; padding: 0 12px; }
-  .main-content { padding-top: 12px; }
+  .app-shell { padding: 0 12px; padding-right: 0; }
+  body:not(.page-civic-feed) > .app-shell { margin-top: 44px; }
+  .header-brand-name { display: inline !important; }
+  body:not(.page-civic-feed) .main-content { padding-top: 0 !important; }
+  body:not(.page-civic-feed) .main-content > .app-shell--page {
+    margin-top: 0;
+    padding-top: 0 !important;
+  }
   .header-inner { padding: 0 12px; }
   .header-center { max-width: none; }
   .header-search { min-height: 38px; }
@@ -150,7 +162,9 @@
   .community-pinned-strip a { display: none; }
   .community-resource-nav { overflow-x: auto; }
   .wiki-render { border-radius: 12px; }
-  .composer-intent-grid { grid-template-columns: 1fr; }
+  .composer-intent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .composer-intent { min-height: 108px; gap: 4px; padding: 10px 12px; }
+  .composer-intent i { width: 30px; height: 30px; }
   .community-retention-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .community-retention-footer button { grid-column: 1 / -1; }
 }
@@ -167,4 +181,8 @@
   .community-hub-header__copy { grid-column: 1; padding-bottom: 0; }
   .community-hub-header__copy h1 { font-size: 1.25rem !important; line-height: 1.2; overflow-wrap: break-word; }
   .community-hub-header__follow { grid-column: 1; }
+}
+
+@media (max-width: 340px) {
+  .composer-intent-grid { grid-template-columns: 1fr; }
 }

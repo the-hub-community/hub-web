@@ -2161,8 +2161,7 @@
         void postAction(post, "resolve", { resolved: post.resolved });
         render();
       }
-      if (event.target.closest("[data-share-post-open], [data-publish-entry]")) {
-        if (event.target.closest("[data-publish-entry]")) event.preventDefault();
+      if (event.target.closest("[data-share-post-open]")) {
         openComposer(activeCategory, activeCity);
       }
       if (event.target.closest("[data-composer-close]")) closeComposer();
