@@ -18,16 +18,12 @@ submission_id: "update-mxg6xiea-adwpzi98"
 last_checked: "2026-12-09"
 
 date: 2026-12-09T13:55:28.272Z
+content_type: wiki
+community: "north-york-living"
+last_verified: 2026-12-05
+summary: "Best Deals in North York This Week — Black Friday"
 ---
 
-# Best Deals in North York This Week — Black Friday
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 9, 2026. Black Friday and Cyber Monday are over — these are the live post-Black Friday and day-to-day deals this week.
 
 ## TOP PICKS THIS WEEK
@@ -135,10 +131,3 @@ All prices in CAD, after deal, before tax.
 - 📍 McDonald’s, North York
   - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+North+York](https://www.google.com/maps/dir/?api=1&destination=McDonalds+North+York)
   - Apple Maps: [https://maps.apple.com/?daddr=McDonalds+North+York](https://maps.apple.com/?daddr=McDonalds+North+York)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
