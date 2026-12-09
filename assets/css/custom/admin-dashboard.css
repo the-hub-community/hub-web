@@ -1,0 +1,257 @@
+.admin-dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 0 40px;
+}
+
+.admin-dashboard__header {
+  margin-bottom: 24px;
+}
+
+.admin-dashboard__header h1,
+.admin-section__header h2,
+.admin-dialog h2 {
+  margin: 0;
+}
+
+.admin-dashboard__header > p:last-child,
+.admin-section__header p {
+  color: var(--civic-muted);
+}
+
+.admin-dashboard__eyebrow {
+  margin: 0 0 6px;
+  color: var(--civic-cobalt);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.admin-login {
+  max-width: 440px;
+}
+
+.admin-card,
+.admin-section,
+.admin-stat {
+  border: 1px solid var(--civic-border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 18px;
+}
+
+.admin-card {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-card input,
+.admin-dialog input,
+.admin-dialog select,
+.admin-dialog textarea,
+.admin-search input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--civic-border);
+  border-radius: 7px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.admin-message {
+  min-height: 1.5em;
+  margin: 12px 0;
+}
+
+.admin-message.is-error {
+  color: #b42318;
+}
+
+.admin-dashboard__toolbar,
+.admin-section__header,
+.admin-content-row,
+.admin-festival-row,
+.admin-dialog__header,
+.admin-dialog__actions,
+.admin-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-dashboard__toolbar {
+  margin: 0 0 14px;
+}
+
+.admin-dashboard__toolbar p {
+  margin: 0;
+  color: var(--civic-muted);
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-stat {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-stat span {
+  color: var(--civic-muted);
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.admin-stat strong {
+  font-size: 1.7rem;
+}
+
+.admin-section {
+  margin-bottom: 18px;
+}
+
+.admin-section__header {
+  margin-bottom: 14px;
+}
+
+.admin-section__header p {
+  margin: 4px 0 0;
+}
+
+.admin-search {
+  width: min(100%, 300px);
+}
+
+.admin-content-list,
+.admin-festival-list {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-content-row,
+.admin-festival-row {
+  align-items: flex-start;
+  border-top: 1px solid var(--civic-border);
+  padding-top: 12px;
+}
+
+.admin-content-row__details,
+.admin-festival-row > div:first-child {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.admin-content-row code,
+.admin-dialog__path {
+  overflow-wrap: anywhere;
+  color: var(--civic-muted);
+  font-size: .76rem;
+}
+
+.admin-content-row__type {
+  color: var(--civic-cobalt);
+  font-size: .75rem;
+  text-transform: capitalize;
+}
+
+.admin-festival-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-festival-groups h3 {
+  margin: 0 0 12px;
+}
+
+.admin-festival-row small,
+.admin-festival-row span {
+  color: var(--civic-muted);
+}
+
+.admin-actions {
+  flex-shrink: 0;
+}
+
+.btn--danger {
+  border: 1px solid #f2b8b5;
+  border-radius: 7px;
+  background: #fff;
+  color: #b42318;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-dialog {
+  width: min(720px, calc(100vw - 24px));
+  max-height: min(90vh, 900px);
+  overflow: auto;
+  border: 1px solid var(--civic-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.admin-dialog::backdrop {
+  background: rgba(15, 23, 42, .55);
+}
+
+.admin-dialog form {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-dialog__header {
+  margin-bottom: 8px;
+}
+
+.admin-dialog textarea {
+  resize: vertical;
+}
+
+.admin-icon-button {
+  border: 0;
+  background: transparent;
+  color: var(--civic-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.admin-dialog__actions {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-section__header,
+  .admin-content-row,
+  .admin-festival-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-search {
+    width: 100%;
+  }
+
+  .admin-festival-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-actions {
+    justify-content: flex-start;
+  }
+}

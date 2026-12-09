@@ -1,0 +1,161 @@
+---
+layout: default
+title: Hub Admin
+description: Admin tools for managing Hub Collective content.
+robots: noindex, nofollow
+sitemap: false
+custom_stylesheets:
+  - custom/admin-dashboard
+---
+
+<section class="admin-dashboard" aria-labelledby="admin-title">
+  <header class="admin-dashboard__header">
+    <p class="admin-dashboard__eyebrow">Hub Collective</p>
+    <h1 id="admin-title">Admin dashboard</h1>
+    <p>Changes publish directly to the main branch.</p>
+  </header>
+
+  <section class="admin-login" id="adminLogin">
+    <form id="adminLoginForm" class="admin-card">
+      <label for="adminKey">Admin key</label>
+      <input id="adminKey" name="adminKey" type="password" autocomplete="off" required>
+      <button class="btn btn--primary" type="submit">Open dashboard</button>
+    </form>
+  </section>
+
+  <p class="admin-message" id="adminMessage" role="status" aria-live="polite"></p>
+
+  <section id="adminPanel" hidden>
+    <div class="admin-dashboard__toolbar">
+      <p>Edits and deletions commit directly to <code>main</code>.</p>
+      <button class="btn btn--secondary" type="button" id="adminLogout">Log out</button>
+    </div>
+
+    <section class="admin-stats" aria-label="Content totals">
+      <article class="admin-stat">
+        <span>Wiki pages</span>
+        <strong id="wikiCount">0</strong>
+      </article>
+      <article class="admin-stat">
+        <span>Broadcasts</span>
+        <strong id="broadcastCount">0</strong>
+      </article>
+      <article class="admin-stat">
+        <span>Notices</span>
+        <strong id="noticeCount">0</strong>
+      </article>
+      <article class="admin-stat">
+        <span>Festivals</span>
+        <strong id="festivalCount">0</strong>
+      </article>
+    </section>
+
+    <section class="admin-section" aria-labelledby="content-list-title">
+      <header class="admin-section__header">
+        <div>
+          <h2 id="content-list-title">Pages and announcements</h2>
+          <p>Search Markdown content in communities.</p>
+        </div>
+        <label class="admin-search">
+          <span class="sr-only">Search content</span>
+          <input id="contentSearch" type="search" placeholder="Search title or path">
+        </label>
+      </header>
+      <div class="admin-content-list" id="contentList"></div>
+    </section>
+
+    <section class="admin-section" aria-labelledby="festivals-title">
+      <header class="admin-section__header">
+        <div>
+          <h2 id="festivals-title">Festivals and observances</h2>
+          <p>Manage recurring and year-specific dates.</p>
+        </div>
+        <button class="btn btn--primary" type="button" id="addFestival">Add festival</button>
+      </header>
+      <div class="admin-festival-groups">
+        <section>
+          <h3>Recurring dates</h3>
+          <div class="admin-festival-list" id="fixedFestivals"></div>
+        </section>
+        <section>
+          <h3>Year-specific dates</h3>
+          <div class="admin-festival-list" id="annualFestivals"></div>
+        </section>
+      </div>
+    </section>
+  </section>
+</section>
+
+<dialog class="admin-dialog" id="contentDialog">
+  <form id="contentForm">
+    <header class="admin-dialog__header">
+      <div>
+        <p class="admin-dashboard__eyebrow">Edit Markdown</p>
+        <h2 id="contentDialogTitle">Page content</h2>
+      </div>
+      <button class="admin-icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+    </header>
+    <p class="admin-dialog__path" id="contentDialogPath"></p>
+    <label for="pageMarkdown">Markdown source</label>
+    <textarea id="pageMarkdown" name="content" rows="20" required></textarea>
+    <div class="admin-dialog__actions">
+      <button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button>
+      <button class="btn btn--primary" type="submit">Save to main</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="admin-dialog" id="festivalDialog">
+  <form id="festivalForm">
+    <header class="admin-dialog__header">
+      <div>
+        <p class="admin-dashboard__eyebrow">Festival schedule</p>
+        <h2 id="festivalDialogTitle">Add festival</h2>
+      </div>
+      <button class="admin-icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+    </header>
+    <label for="festivalGroup">Schedule</label>
+    <select id="festivalGroup" name="group" required>
+      <option value="fixed">Recurring</option>
+      <option value="annual">Year-specific</option>
+    </select>
+
+    <label for="festivalDateMode">Date format</label>
+    <select id="festivalDateMode" name="dateMode">
+      <option value="single">Single date</option>
+      <option value="range">Date range</option>
+    </select>
+
+    <div id="festivalSingleDate">
+      <label for="festivalDate">Date</label>
+      <input id="festivalDate" name="date" type="text" required>
+    </div>
+    <div id="festivalDateRange" hidden>
+      <label for="festivalStart">Start date</label>
+      <input id="festivalStart" name="start" type="text">
+      <label for="festivalEnd">End date</label>
+      <input id="festivalEnd" name="end" type="text">
+    </div>
+
+    <label for="festivalTitle">Title</label>
+    <input id="festivalTitle" name="title" type="text" maxlength="240" required>
+    <label for="festivalEyebrow">Eyebrow</label>
+    <input id="festivalEyebrow" name="eyebrow" type="text" maxlength="240" required>
+    <label for="festivalSubtitle">Description</label>
+    <textarea id="festivalSubtitle" name="subtitle" rows="3" maxlength="240" required></textarea>
+    <label for="festivalTheme">Theme (optional)</label>
+    <input id="festivalTheme" name="theme" type="text" maxlength="60">
+    <label for="festivalDecoration">Decoration</label>
+    <select id="festivalDecoration" name="decoration">
+      <option value="">None</option>
+      <option value="sky">Sky</option>
+    </select>
+
+    <div class="admin-dialog__actions">
+      <button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button>
+      <button class="btn btn--primary" type="submit">Save to main</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="{{ '/assets/js/pages/admin-dashboard.js' | relative_url }}"></script>

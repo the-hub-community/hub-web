@@ -68,6 +68,8 @@ UI text should use:
 
 The dashboard uses local browser dates for global cultural festivals, international observances, and skywatching events. The Festivals page lists the full configured schedule, including greeting details, recurring dates, and year-specific dates. Edit `_data/festivals.yml` to add recurring month/day events under `fixed` or year-specific/movable dates under `annual`; optional `theme` values select matching hero and decoration colors. Lunar-calendar dates can vary by region or moon sighting; meteor-shower peaks and equinox/solstice windows are approximate. Astronomy greetings note that visibility depends on location and conditions. Decorations are hidden from assistive technology and respect reduced-motion settings.
 
+The key-protected admin dashboard is available at `/admin.html`. It manages wiki pages, broadcasts, notices, and festival dates by committing changes directly to GitHub `main`; configure the `ADMIN_KEY` secret on the `hub-community-apis` Worker.
+
 ## Resource Mode (Dev vs Prod)
 
 Config flags are defined in:
