@@ -18,16 +18,12 @@ submission_id: "update-mxgespcq-a6va94rk"
 last_checked: "2026-12-09"
 
 date: 2026-12-09T17:35:40.882Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "Ontario Christmas Markets 2026"
 ---
 
-# Ontario Christmas Markets 2026
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 9, 2026. Christmas markets across Ontario for the 2026 holiday season. Check each official link before you go.
 
 - **Distillery Winter Village** — **Toronto** — **Nov** **12**, 2026–**Jan**3, 2027, 55 Mill St — daily from 10 AM (retail 10 AM–9 PM, cabins 11 AM–9 PM, Fri/Sat to 10 PM) — free before 4 PM daily and all day Mon–Wed through Dec 13; tickets from 4 PM Fri/Sat/Sun, Thu in Dec, and daily Dec 14–31, from $16 + HST + service charge; kids 9 and under always free; online only.
@@ -74,10 +70,3 @@ Video
 Video
 
 Video
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
