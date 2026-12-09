@@ -18,16 +18,12 @@ submission_id: "update-mxg9z5br-3i8l1eau"
 last_checked: "2026-11-28"
 
 date: 2026-12-09T15:20:43.252Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "Ontario Christmas Lights Displays 2026"
 ---
 
-# Ontario Christmas Lights Displays 2026
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 **Ontario Christmas Lights Displays** 2026
 Last checked: Dec 9, 2026. Thirteen free Christmas lights displays across Ontario for the 2026 holiday season — from Oakville to Niagara Falls.
 
@@ -110,10 +106,3 @@ Last checked: Dec 9, 2026. Thirteen free Christmas lights displays across Ontari
 - 75+ displays along an 8 km route — full details on its own page
 - **Christkindl Market — Kitchener — Dec 3–13, 2026 — Free entry**
 - Market stalls Dec 3–6 and 10–13, free live entertainment, some special events ticketed — full details on the Ontario Christmas Markets page
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
