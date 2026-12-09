@@ -1,5 +1,5 @@
 ---
-layout: wiki
+layout: hub
 title: "GTA Events - Winter 2026-27"
 condo: "GTA Events"
 community_key: "comm-gta-events"
@@ -18,16 +18,12 @@ submission_id: "update-mxgd529n-1xej1tjb"
 last_checked: "2026-11-20"
 
 date: 2026-12-09T16:49:18.373Z
+content_type: hub
+community: "GTA Events"
+last_verified: 2026-12-05
+summary: "GTA Events - Winter 2026-27"
 ---
 
-# GTA Events - Winter 2026-27
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 9, 2026. Upcoming events in the GTA, winter 2026-27. Check each official link before you go.
 
 ## Explore this community
@@ -85,10 +81,3 @@ Last checked: Dec 9, 2026. Upcoming events in the GTA, winter 2026-27. Check eac
 - **Mississauga Festival of Trees — Mississauga** — Dec 4–13, 2026. Tree-art exhibition daily Dec 4–13; Holiday Market & performances Dec 4–6 & Dec 11–13 (market Fri 5:30–8:30 PM, Sat–Sun 10 AM–5 PM); live music Fri 8–10:30 PM, Sat–Sun 12:30–4:30 PM. Small Arms Inspection Building, 1352 Lakeshore Rd E, Mississauga, ON L5E 1E9. Pay-what-you-can. 80+ vendor market, workshops, live music.
 - **Pickering Winter Wonderland — Pickering** — Sat Dec 12, 2026, 11:30 AM–3 PM. Millennium Square, Pickering waterfront (Nautical Village). Live ice carving, music/buskers, roaming characters, s'mores stations, giveaways, holiday markets, photo stations, arts and crafts.
 - **WinterFest New Year's Eve — Vaughan** — Thu Dec 31, 2026. Early countdown and fireworks at 8:00 PM; park closes after the celebration. Canada's Wonderland, 1 Canada's Wonderland Dr, Vaughan, ON L6A 1S6. Included with park admission — Park Ticket from $39 + processing fee up to $9.99 + taxes; guests 65+ free WinterFest admission with online registration.
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
