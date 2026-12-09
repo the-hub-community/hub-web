@@ -1,17 +1,33 @@
 ---
-layout: hub
+layout: wiki
 title: "Stock Market Investors - Daily Analysis, Portfolios and Learning"
 condo: "Stock Market Investors"
 community_key: "comm-stock-market-investors"
-hub_type: interest
 page_key: "page-mwgxus2m-ngbmflig"
-date: 2026-11-16T13:09:25.206Z
-content_type: hub
-community: "Stock Market Investors"
-last_verified: 2026-12-05
-summary: "Stock Market Investors - Daily Analysis, Portfolios and Learning"
+submission_id: "update-mxgfti13-o87fh4jk"
+
+
+
+
+
+
+
+
+
+
+
+
+date: 2026-12-09T18:04:18.310Z
 ---
 
+# Stock Market Investors - Daily Analysis, Portfolios and Learning
+
+<div class="lh-content-body">
+
+<div class="lh-section">
+
+
+<div class="lh-text">
 *Last checked: Nov 16, 2026. A community for people who follow the stock market worldwide.*
 
 ## Explore This Community
@@ -58,6 +74,13 @@ Whether you follow markets closely or check in once a week, this page is a start
 ### Sources to Check
 
 - [Worst-performing mega-cap stocks](https://www.financecharts.com/screener/worst-performing-mega-cap)
-- [Dogs of the Dow 2026](https://marketshq.net/en/analysis/stock-markets/dogs-of-the-dow-2026)
+- [Dogs of the Dow 2026](https://marketshq.net/en/analysis/stock-markets/dogs-of-the-dow-2026) .
 
 *Prices change daily. Check the live price before you act.*
+</div>
+<div class="lh-clear"></div>
+</div>
+
+
+
+</div>
