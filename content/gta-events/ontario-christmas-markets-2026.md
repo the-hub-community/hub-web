@@ -4,7 +4,7 @@ title: "Ontario Christmas Markets 2026"
 condo: "gta-events"
 community_key: "comm-gta-events"
 page_key: "page-mwwi30u4-r4f8j7u7"
-submission_id: "update-mxgx2kmi-kctozdmq"
+submission_id: "update-mxhls3u8-2jrx8re2"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mxgx2kmi-kctozdmq"
 
 last_checked: "2026-12-09"
 
-date: 2026-12-10T02:07:14.717Z
+date: 2026-12-10T13:38:57.539Z
 ---
 
 # Ontario Christmas Markets 2026
@@ -28,6 +28,8 @@ date: 2026-12-10T02:07:14.717Z
 
 
 <div class="lh-text">
+# Ontario Christmas Markets 2026
+
 # Ontario Christmas Markets 2026
 
 Last checked: Dec 9, 2026. Christmas markets across Ontario for the 2026 holiday season. Check each official link before you go.
@@ -57,11 +59,13 @@ Last checked: Dec 9, 2026. Christmas markets across Ontario for the 2026 holiday
 - 📍 Directions ➡️
   - Apple Maps: [https://maps.apple.com/?daddr=92%20Front%20St%20E%2C%20Toronto%2C%20ON](https://maps.apple.com/?daddr=92%20Front%20St%20E%2C%20Toronto%2C%20ON)
 - **Evergreen Winter Market** — Sundays Nov 29, Dec 6, 13, 20, 2026. 11 AM–5 PM each Sunday. Evergreen Brick Works, 550 Bayview Ave, Toronto. Pay-what-you-can entry, suggested $5/person or $20/family (workshops extra).
-- [https://www.evergreen.ca/evergreen-brick-work/events/winter-market/](https://www.evergreen.ca/evergreen-brick-work/events/winter-market/)
+  - [https://www.evergreen.ca/evergreen-brick-work/events/winter-market/](https://www.evergreen.ca/evergreen-brick-work/events/winter-market/)
 - Google Maps directions
-- > [https://www.google.com/maps/dir/?api=1&destination=Evergreen%20Brick%20Works%2C%20550%20Bayview%20Ave%2C%20Toronto%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Evergreen%20Brick%20Works%2C%20550%20Bayview%20Ave%2C%20Toronto%2C%20ON)
+  - [https://www.google.com/maps/dir/?api=1&destination=Evergreen%20Brick%20Works%2C%20550%20Bayview%20Ave%2C%20Toronto%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Evergreen%20Brick%20Works%2C%20550%20Bayview%20Ave%2C%20Toronto%2C%20ON)
 - Apple Maps directions
-- [https://maps.apple.com/?daddr=Evergreen%20Brick%20Works%2C%20550%20Bayview%20Ave%2C%20Toronto%2C%20ON](https://maps.apple.com/?daddr=Evergreen%20Brick%20Works%2C%20550%20Bayview%20Ave%2C%20Toronto%2C%20ON)
+  - [https://maps.apple.com/?daddr=Evergreen%20Brick%20Works%2C%20550%20Bayview%20Ave%2C%20Toronto%2C%20ON](https://maps.apple.com/?daddr=Evergreen%20Brick%20Works%2C%20550%20Bayview%20Ave%2C%20Toronto%2C%20ON) <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796909935825-sec0-img0-evergreen_winter_market.jpg" alt="evergreen winter market" title="evergreen winter market" class="lh-fluid-img">
+</figure></div>
 - **Christkindl Market — Kitchener** — Dec 3–13, 2026 (30th anniversary), Kitchener City Hall, 200 King St W — shopping Dec 3–6 & Dec 10–13; entertainment evenings Dec 7–9, 6–11 PM — Thu 4–9 PM, Fri 10 AM–9 PM, Sat 10 AM–11 PM, Sun 10 AM–4 PM, Mon–Wed 6–11 PM — free admission.
   - [https://www.kitchener.ca/arts-culture-and-events/events/christkindl-market/visit-christkindl-market/](https://www.kitchener.ca/arts-culture-and-events/events/christkindl-market/visit-christkindl-market/)
 - 📍 Directions ➡️
@@ -69,11 +73,13 @@ Last checked: Dec 9, 2026. Christmas markets across Ontario for the 2026 holiday
 - 📍 Directions ➡️
   - Apple Maps: [https://maps.apple.com/?daddr=200%20King%20St%20W%2C%20Kitchener%2C%20ON](https://maps.apple.com/?daddr=200%20King%20St%20W%2C%20Kitchener%2C%20ON)
 - **Holiday Fair in the Square** — Dec 10–20, 2026, closed Mon Dec 14. Tue–Fri 4–10 PM; Sat–Sun noon–10 PM. Sankofa Square (formerly Yonge-Dundas Square), 1 Dundas St E, Toronto. Free admission; carousel $6/ride; food, drinks and shopping extra.
-- [https://fairinthesquare.ca/faq](https://fairinthesquare.ca/faq)
+  - [https://fairinthesquare.ca/faq](https://fairinthesquare.ca/faq)
 - Google Maps directions
-- [https://www.google.com/maps/dir/?api=1&destination=Sankofa%20Square%2C%201%20Dundas%20St%20E%2C%20Toronto%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Sankofa%20Square%2C%201%20Dundas%20St%20E%2C%20Toronto%2C%20ON)
+  - [https://www.google.com/maps/dir/?api=1&destination=Sankofa%20Square%2C%201%20Dundas%20St%20E%2C%20Toronto%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Sankofa%20Square%2C%201%20Dundas%20St%20E%2C%20Toronto%2C%20ON)
 - Apple Maps directions
-- [https://maps.apple.com/?daddr=Sankofa%20Square%2C%201%20Dundas%20St%20E%2C%20Toronto%2C%20ON](https://maps.apple.com/?daddr=Sankofa%20Square%2C%201%20Dundas%20St%20E%2C%20Toronto%2C%20ON)
+  - [https://maps.apple.com/?daddr=Sankofa%20Square%2C%201%20Dundas%20St%20E%2C%20Toronto%2C%20ON](https://maps.apple.com/?daddr=Sankofa%20Square%2C%201%20Dundas%20St%20E%2C%20Toronto%2C%20ON) <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796909935825-sec0-img1-holiday_fair_in_the_square.jpg" alt="holiday fair in the square" title="holiday fair in the square" class="lh-fluid-img">
+</figure></div>
 - Video
 
 ### Video
