@@ -4,7 +4,7 @@ title: "Best Deals in Pune This Week - Save More, Shop Smart"
 condo: "pune-living"
 community_key: "comm-pune-living"
 page_key: "page-mxebj7jm-vjx3ej6h"
-submission_id: "update-mxg4xt93-2xmuy9lu"
+submission_id: "update-mxj7mcl4-587xvtmz"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-mxg4xt93-2xmuy9lu"
 
 
 
-last_checked: "2026-12-08"
+last_checked: "2026-12-11"
 
-date: 2026-12-09T12:59:44.912Z
+date: 2026-12-11T16:38:06.239Z
 ---
 
 # Best Deals in Pune This Week - Save More, Shop Smart
@@ -28,42 +28,59 @@ date: 2026-12-09T12:59:44.912Z
 
 
 <div class="lh-text">
-# Best Deals in Pune This Week - Save More, Shop Smart
+Last checked: Dec 11, 2026
 
-Information only. Updated Tue Dec 8, 2026. Check the store link before you shop.
+TOP PICKS: Myntra End of Reason Sale — 50% to 90% off, till Dec 17 — Flipkart Buy Buy Sale — live now, up to 80% off — Croma Saving Days — up to 60% off, QLED TVs from Rs 10,990
 
-Last checked: Dec 8, 2026
-
-| TOP PICKS: Myntra End of Reason Sale — 50% to 90% off | Flipkart Buy Buy Sale — live now | Croma Saving Days — up to 60% off, QLED TVs from ₹10,990 |
-| --- | --- | --- |
+Information only. Updated Fri Dec 11, 2026. Check the store link before you shop.
 
 **GROCERIES**
 
-- **Amazon Fresh** — Groceries up to **75** % off, starting at **₹** 10, valid till Dec 31, 2026
+-**Amazon Fresh** — Groceries up to**75% of**f, starting at**Rs**10 (Mega Saving Days), valid till Dec 31, 2026
 
-- **BigBasket** — Up to **55** % off groceries; **40** % off fruits & vegetables, valid till Dec 31, 2026
+- [https://www.grabon.in/**amazonpantry**-coupons/](https://www.grabon.in/amazonpantry-coupons/)
 
-- **DMart Ready** — Up to **50** % off selected **** groceries; **** minimum **7** % off MRP on all orders (no coupon code — discount is in the shelf price)
+-**BigBasket** — Up to**70% of**f**sitewide**; 40% off fruits & vegetables, valid till Dec 31, 2026
+
+- [https://www.grabon.in/bigbasket-coupons/](https://www.grabon.in/bigbasket-coupons/)
+
+-**DMart Ready** — Up to**50% of**f selected groceries**; mini**mum 7% off MRP on all orders (no coupon code — discount is in the shelf price)
+
+- [https://www.grabon.in/dmart-coupons/](https://www.grabon.in/dmart-coupons/)
 
 **ELECTRONICS**
 
-- **Flipkart** Buy Buy Sale — live from Dec 5; deals across mobiles, electronics, fashion**;** 10% instant discount on HDFC Bank credit cards
+**- Flipkart** Buy Buy Sale — live now, up**to 80%** off mobiles, electronics, fashion; no end date announced
+
 - [https://www.flipkart.com/buy-buy-sale-at-store](https://www.flipkart.com/buy-buy-sale-at-store)
-- Croma Saving Days — Up to 60% off laptops, appliances & electronics; QLED TVs from ₹10,990; extra 10% instant discount on SBI/HDFC cards, **valid** till Dec 31, 2026
-- [https://www.gadgets360.com/deals/croma-offers-coupons](https://www.gadgets360.com/deals/croma-offers-coupons)
+
+-**Croma** Saving Days — Up to**60% of**f laptops, appliances & electronics; QLED TVs from Rs 10,990; extra 10% instant discount on SBI/HDFC cards, valid till Dec 31, 2026
+
+- [https://www.gadgets360.com/deals](https://www.gadgets360.com/deals)**/croma-of**fers-coupons
+
+- 📍 Directions: [https://www.google.com/maps/dir/?api=1&destination=Croma%2C%20Pune](https://www.google.com/maps/dir/?api=1&destination=Croma%2C%20Pune)
+
+- 📍 Directions: [https://maps.apple.com/?daddr=Croma%2C%20Pune](https://maps.apple.com/?daddr=Croma%2C%20Pune)
 
 **FASHION**
 
-- **Myntra** End of Reason Sale — 50% to 90% off
+-**Myntra** End of Reason Sale —**50% to 90% of**f, live till Dec 17, 2026; 10% instant discount on ICICI / Kotak / Yes Bank credit cards
+
 - [https://www.myntra.com/shop/prebuzz](https://www.myntra.com/shop/prebuzz)
-- **AJIO** Winter Carnival — up to 60% off
+
+-**AJIO** Big Bold Sale —**50% to 90% of**f fashion, footwear & accessories, live from Dec 4 (reported to end Dec 13, 2026)
+
 - [https://www.ajio.com/](https://www.ajio.com/)
 
 **FOOD**
 
-- **Swiggy** — FLAT175: ₹175 off on orders ₹399+ (codes re-checked Dec 4, 2026 — verify the discount in your cart before paying)
+-**Swiggy** — FLAT175**: Rs 175 o**ff on**orders** Rs 399+ (verify the discount in your cart before paying)
 
-- **Zomato** — TASTY: flat 60% off at select restaurants (codes re-checked Dec 4, 2026 — verify the discount in your cart before paying)
+- [https://www.couponpe.com/in/swiggy-coupons](https://www.couponpe.com/in/swiggy-coupons)
+
+-**Zomato** — TASTY:**flat 6**0% off (up to Rs 120) on orders Rs 159+ at select restaurants (verify the discount in your app before paying)
+
+- [https://www.couponpe.com/in/zomato-coupons](https://www.couponpe.com/in/zomato-coupons)
 </div>
 <div class="lh-clear"></div>
 </div>
