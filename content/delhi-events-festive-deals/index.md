@@ -1,57 +1,87 @@
 ---
-layout: hub
+layout: wiki
 title: "Upcoming Delhi Events & Kids’ Activities (Nov–Dec 2026)"
 condo: "Delhi Events & Festive Deals"
 community_key: "comm-delhi-events-festive-deals"
 page_key: "page-mwod8uw4-c7zblttu"
-content_kind: event-roundup
-stream_category: events
-expires_at: 2026-12-31T23:59:59Z
-submission_id: "update-mwpg4842-rz11lkvi"
-last_checked: "2026-11-20"
+submission_id: "update-mxnbadev-i3lzl701"
 
-date: 2026-11-20T20:42:51.252Z
-content_type: hub
-community: "Delhi Events & Festive Deals"
-last_verified: 2026-12-05
-summary: "Upcoming Delhi Events & Kids’ Activities (Nov–Dec 2026)"
+
+
+
+
+
+
+
+
+
+last_checked: "2026-12-14"
+
+date: 2026-12-14T13:31:50.895Z
 ---
 
-{% include video-embed.html provider="youtube" id="Jlxhk9GIMcQ" title="Video" %}
+# Upcoming Delhi Events & Kids’ Activities (Nov–Dec 2026)
 
-Last checked: Nov 20, 2026. Events and kids' activities in Delhi, Nov–Dec 2026. Check each link before you go.
+<div class="lh-content-body">
+
+<div class="lh-section">
+
+
+<div class="lh-text">
+Last checked: Dec 14, 2026. Christmas markets, a street food festival and family outings across Delhi this week — dates, timings, entry and directions for each.
 
 ## Explore this community
 
 - [Delhi Black Friday, Christmas & New Year Deals](/content/delhi-events-festive-deals/delhi-black-friday-christmas--new-year-deals.html)
-- [The Most Beautiful Christmas Places in Delhi 2026](/content/delhi-events-festive-deals/the-most-beautiful-christmas-places-in-delhi-2026.html)
+- [The Most Beautiful Christmas Places in Delhi 202](/content/delhi-events-festive-deals/the-most-beautiful-christmas-places-in-delhi-2026.html) 6
 
-## THIS WEEKEND IN DELHI (NOV 20–22, 2026)
+Video
 
-- 45th India International Trade Fair (IITF 2026) — Bharat Mandapam, Pragati Maidan — open to the general public Nov 19–27, 10:00 AM–7:30 PM, last entry 5:30 PM. Nearest Metro: Supreme Court (Blue Line).
-- [Official Details](https://www.youtube.com/watch?v=Jlxhk9GIMcQ)
-- Saras Food Festival — Sunder Nursery, Nizamuddin — Nov 21–Dec 8, 11:30 AM–8:00 PM. Regional food stalls from across India. Nearest Metro: Jangpura or JLN Stadium.
-- TCS Ruhaniyat, Sufi & Mystic Music Festival — Amphitheatre, Bharat Mandapam — Sun Nov 22, 6:00–10:00 PM. Tickets Rs 885–2,360.
-- [Official Details](https://in.bookmyshow.com/events/tcs-ruhaniyat-delhi/ET00516686)
-- 22nd SaMaPa Sangeet Sammelan — Kamani Auditorium, Mandi House — Nov 21–22, 5:45 PM. Nearest Metro: Mandi House.
+##
+</div>
+<div class="lh-clear"></div>
+</div>
 
-{% include video-embed.html provider="youtube" id="Q-bkm16gdyU" title="Video" %}
+<div class="lh-section">
 
-## UPCOMING MARKETS
 
-- Select Citywalk, Saket & DLF Promenade, Vasant Kunj — Winter / Christmas markets coming up in December, free entry, holiday decor and family dining. Nearest Metro: Malviya Nagar (Saket) or Vasant Vihar (Vasant Kunj).
-- [Official Details](https://www.youtube.com/watch?v=Q-bkm16gdyU)
+<div class="lh-text">
+**THIS WEEK IN DELHI (DEC 16–20, 2026)**
 
-## KIDS & FAMILY OUTINGS
+- **Christmas Express — Worldmark 1, 2 & 3, Aerocity, New Delhi — Wed Dec 16 to Sun Dec 20, 2026, 12 PM–10:30 PM — Free e** ntry (optional Rs 100 shopping pass) — homegrown brands, festive bakes, Santa on the closing weekend. Nearest Metro: Delhi Aerocity.
+- **Dastkar Winter Mela — Nature Bazaar, Andheria Modh, Chhatarpur, New Delhi — Dec 17–28, 2026, 11 AM–7 PM — Tickets at the ven** ue — woollens, silks, hand-knitted crafts and seasonal food from artisans across India. Nearest Metro: Chhatarpur (Yellow Line). Note: organizer's poster says from Dec 19 — check before you go.
+- **16th National Street Food Festival — Major Dhyan Chand Stadium, New Delhi — Fri Dec 18 to Sun Dec 20, 2026, 12 PM–10 PM — Rs 200 per person per day — 1** 00 stalls, 200+ street food vendors from 28 states and UTs, kids zone and cultural performances. Nearest Metro: Supreme Court (Blue Line).
+- **Merry Makers Market — Sanskriti Kendra, Anandgram, Aya Nagar, New Delhi — Sat Dec 19, 2026, 10 AM–5 PM — Rs 19** 9 — independent makers, ceramics, crafts, food and live music in the museum gardens.
+- **German Christmas Market (27th edition) — PSOI Lawns, Vinay Marg, Chanakyapuri, New Delhi — Sat Dec 19 & Sun Dec 20, 2026, 11 AM–8 PM — Rs 700 onwards (tickets for ages 12 and above** ) — German food, handcrafted gifts, live music, Santa visits at 12 PM, 3 PM and 6 PM.
+- **Boho Bazaar Christmas Market — Jawaharlal Nehru Stadium, Gate 14, Lodhi Road, New Delhi — Sat Dec 19 & Sun Dec 20, 2026, 12 PM onwards — Rs 399 onwards** (children under 8 free) — 300+ pop-ups, food stalls, live music, Santa and snowfall. Nearest Metro: JLN Stadium (Violet Line).
+- **The Sorbet Soirée Christmas Market — Jawaharlal Nehru Stadium, Gate 1 Lawn, Lodhi Road, New Delhi — Sat Dec 19 & Sun Dec 20, 2026, 11 AM–9 PM — Rs 199 onwards** (tickets for ages 12 and above) — 70+ stalls, kidzone, Santa, rides and music. Note: separate market from Boho Bazaar at Gate 14 — separate tickets. Nearest Metro: JLN Stadium (Violet Line).
+</div>
+<div class="lh-clear"></div>
+</div>
 
-- National Science Centre — near Pragati Maidan Gate No. 1 — open daily 9:30 AM–6:00 PM. Interactive galleries and 3D shows.
-- India Gate, Kartavya Path & Children's Park — evening family walks, open lawns and play areas. Nearest Metro: Central Secretariat / Khan Market.
-- Surajkund weekend outings — relaxed half-day trip from Delhi. The annual Surajkund Crafts Mela is coming up in early February.
+<div class="lh-section">
 
-## PRACTICAL LOCAL TIPS
 
-- Use the Delhi Metro whenever possible to skip event parking queues — Blue Line to Supreme Court for Pragati Maidan and the National Science Centre, Yellow Line for Saket and Central Secretariat.
-- Visit Sunder Nursery and IITF on weekday mornings for lighter crowds and easier entry.
-- Pack an extra layer for evening strolls at Kartavya Path or outdoor mall plazas once the sun sets.
+<div class="lh-text">
+**CHRISTMAS MARKETS AT THE MALLS**
 
-- Mushaira / Kavi Sammelan poetry event
+- **Santa's Atelier — Nexus Select Citywal** k, **Saket, New Delhi — Dec 15, 2026 to Jan 3, 20** 27 — Santa meet & greet (till Dec 25), kids workshops, Christmas choir Dec 19–20 and 23–24. Nearest Metro: Malviya Nagar.
+- **Christmas Village — DLF Promenade, Vasant Kunj, New Delhi — Dec 18–27, 202** 6 — Christmas market stalls, carols Dec 19, 20, 24 & 25, Santa visits Dec 21 & 25. Nearest Metro: Vasant Vihar.
+**KIDS & FAMILY OUTINGS**
+
+- **National Science Centre — Bhairon Road, Pragati Maidan, New Delhi — Open daily 9:30 AM–6 PM (clo** sed Holi and Diwali; ticket counter closes 5:15 PM) — hands-on science galleries, 3D shows and activities for kids. Nearest Metro: Supreme Court (Blue Line).
+- **India Gate & Kartavya Path lawns — New Delhi — Free, open-air** — evening walk, lawns for kids, and the war memorial lit up after sunset. Nearest Metro: Central Secretariat / Khan Market.
+- **Surajkund — Faridabad, near Delhi border** — lake complex and open-air outing, home of the famous Surajkund Crafts Mela each February. Nearest Metro: Badarpur Border, then a short cab ride.
+**PRACTICAL LOCAL TIPS**
+
+- December evenings get cold (8–10°C) — carry warm layers for outdoor markets, especially after sunset.
+- Weekend markets get crowded by afternoon; go early in the day for easier parking and shorter entry lines.
+- Metro is usually faster than driving for central venues — JLN Stadium, Supreme Court and Delhi Aerocity stations cover most events above.
+- Book ticketed markets online in advance where offered; gate prices can be higher and popular days sell out.
+</div>
+<div class="lh-clear"></div>
+</div>
+
+
+
+</div>
