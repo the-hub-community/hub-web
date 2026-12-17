@@ -4,7 +4,7 @@ title: "Ontario Christmas Lights Displays 2026"
 condo: "gta-events"
 community_key: "comm-gta-events"
 page_key: "page-mx16qiod-v16pha4k"
-submission_id: "update-mxhln83k-shqwf494"
+submission_id: "update-mxruvfam-3w9f787f"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-mxhln83k-shqwf494"
 
 
 
-last_checked: "2026-11-28"
+last_checked: "2026-12-17"
 
-date: 2026-12-10T13:35:11.050Z
+date: 2026-12-17T17:51:10.671Z
 ---
 
 # Ontario Christmas Lights Displays 2026
@@ -28,8 +28,10 @@ date: 2026-12-10T13:35:11.050Z
 
 
 <div class="lh-text">
+# Ontario Christmas Lights Displays 2026
+
 **Ontario Christmas Lights Displays** 2026
-Last checked: Dec 9, 2026. Thirteen free Christmas lights displays across Ontario for the 2026 holiday season — from Oakville to Niagara Falls.
+Last checked: Dec 17, 2026. Thirteen free Christmas lights displays across Ontario for the 2026 holiday season — from Oakville to Niagara Falls.
 
 ## LIGHTS DISPLAYS
 
@@ -91,33 +93,46 @@ Last checked: Dec 9, 2026. Thirteen free Christmas lights displays across Ontari
 - Lights on nightly dusk–10 p.m. (opening festival Nov 27, 5–9 p.m., tree lighting 5:30 p.m. — already happened; the display runs to Jan 4)
   - [https://www.whitby.ca/explore-and-enjoy/events-and-festivals/attend-an-event/whitby-lights-the-night/](https://www.whitby.ca/explore-and-enjoy/events-and-festivals/attend-an-event/whitby-lights-the-night/)
 - Google Maps directions
-- Apple Maps directions<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+- Apple Maps directions <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796909708493-sec0-img0-whitby_lights_the_night.jpg" alt="whitby lights the night" title="whitby lights the night" class="lh-fluid-img">
 </figure></div>
+
 - **Bloor-Yorkville Holiday Magic — Toronto** — Nov 21–Dec 31, 2026 — Free
 - **Village of Yorkville Park, 115 Cumberland Street, Toronto** — light tunnel, oversize snowflakes, Christmas tree; lights also along Bloor Street (Avenue Rd–Church St)
 - Neighbourhood lights on Nov 21–Dec 31; opening ceremony Nov 21, 5–7 p.m. already happened. Candy Cane Carolers Dec 4–6, 11–13, 18–20, 22–23
   - [https://www.todocanada.ca/city/toronto/event/bloor-yorkville-holiday-magic/](https://www.todocanada.ca/city/toronto/event/bloor-yorkville-holiday-magic/)
 - Google Maps directions
-- Apple Maps directions<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+- Apple Maps directions <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796909708493-sec0-img1-yorkville_holiday_magic.jpg" alt="yorkville holiday magic" title="yorkville holiday magic" class="lh-fluid-img">
 </figure></div>
+
 - **Holiday Hills at STACKT Market — Toronto** — Nov 13, 2026–Jan 3, 2027 — Free entry
 - **STACKT Market, 28 Bathurst Street, Toronto** — 120-foot Tunnel of Lights, towering Holiday Tree, oversize inflatables, Santa’s Landing
 - Tue–Fri 4–11 p.m., Sat–Sun noon–11 p.m., CLOSED Mondays, also closed Dec 25 and Jan 1. Free entry; food, drinks and midway games cost extra
   - [https://stacktmarket.com/holiday-hills/](https://stacktmarket.com/holiday-hills/)
 - Google Maps directions
-- Apple Maps directions<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+- Apple Maps directions <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796909708493-sec0-img2-stackt_holiday_hills.jpg" alt="stackt holiday hills" title="stackt holiday hills" class="lh-fluid-img">
 </figure></div>
+
 - **Uxbridge Optimist Fantasy of Lights — Uxbridge** — Dec 5, 2026–Jan 2, 2027 — Free
 - **Elgin Park, Uxbridge (enter via Elgin Park Dr)** — 100+ community-built displays; drive-through and walkable trail
 - Nightly 6–9:30 p.m., including Christmas Eve and Christmas Day. Free; donations welcome at the exit
   - [https://www.Uxbridge.ca/town-hall/news-and-notices/post/285465](https://www.Uxbridge.ca/town-hall/news-and-notices/post/285465)
 - Google Maps directions
-- Apple Maps directions<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+- Apple Maps directions <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796909708493-sec0-img3-uxbridge_fantasy_of_lights.jpg" alt="uxbridge fantasy of lights" title="uxbridge fantasy of lights" class="lh-fluid-img">
 </figure></div>
+
+- **<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797529869277-sec0-img0-lights_on_stratford.jpg" alt="lights on stratford" title="lights on stratford" class="lh-fluid-img">
+</figure></div>Lights On Stratford — Stratford**
+- 7th annual winter festival of lights, theme Canada: Northern Lights — interactive light art across downtown Stratford, Market Square and Tom Patterson Island
+- Fri Dec 18, 2026 to Sun Jan 10, 2027, Thursdays to Sundays, 5–10 PM; free
+- Opening night Fri Dec 18, 6 PM, Market Square, with free hot chocolate
+- Free hop-on hop-off shuttle every 15 minutes (not running Dec 24, 25, 26, 31 or Jan 1); food trucks Friday and Saturday evenings
+- 🧭 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Market%20Square%2C%20Stratford%2C%20Ontario](https://www.google.com/maps/dir/?api=1&destination=Market%20Square%2C%20Stratford%2C%20Ontario)
+- 🧭 Apple Maps: [https://maps.apple.com/?daddr=Market%20Square%2C%20Stratford%2C%20Ontario](https://maps.apple.com/?daddr=Market%20Square%2C%20Stratford%2C%20Ontario)
 - **ALSO ON THE HUB**
 - **Winter Festival of Lights — Niagara Falls — Nov 14, 2026–Jan 10, 2027 — Free**
 - 75+ displays along an 8 km route — full details on its own page
