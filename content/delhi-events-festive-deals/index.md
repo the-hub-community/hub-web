@@ -1,5 +1,5 @@
 ---
-layout: wiki
+layout: hub
 title: "https://nasvinet.org/16th-national-street-food-festival/"
 condo: "Delhi Events & Festive Deals"
 community_key: "comm-delhi-events-festive-deals"
@@ -18,16 +18,12 @@ submission_id: "update-mxqa76eu-4znstbqi"
 last_checked: "2026-12-16"
 
 date: 2026-12-16T15:24:40.052Z
+content_type: hub
+community: "Delhi Events & Festive Deals"
+last_verified: 2026-12-05
+summary: "https://nasvinet.org/16th-national-street-food-festival/"
 ---
 
-# https://nasvinet.org/16th-national-street-food-festival/
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 16, 2026. Christmas markets, a street food festival and family outings across Delhi this week — dates, timings, entry and directions for each.
 
 ## Explore this community
@@ -95,10 +91,3 @@ India Gate & Kartavya Path lawns — New Delhi — Free, open-air — evening wa
 - Weekend markets get crowded by afternoon; go early in the day for easier parking and shorter entry lines.
 - Metro is usually faster than driving for central venues — JLN Stadium, Supreme Court and Delhi Aerocity stations cover most events above.
 - Book ticketed markets online in advance where offered; gate prices can be higher and popular days sell out. [https://in.bookmyshow.com/events/christmas-express/et34b26l](https://in.bookmyshow.com/events/christmas-express/et34b26l)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
