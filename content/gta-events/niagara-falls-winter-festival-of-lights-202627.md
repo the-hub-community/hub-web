@@ -18,17 +18,13 @@ submission_id: "update-mxruysn9-84c5g6y8"
 last_checked: "2026-12-17"
 
 date: 2026-12-17T17:53:47.309Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "Niagara Falls Winter Festival of Lights 2026–27"
 ---
 
-# Niagara Falls Winter Festival of Lights 2026–27
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-### Last checked: Dec 17, 2026
+## Last checked: Dec 17, 2026
 
 Canada’s largest free outdoor **light festival** is back — more than **3 million lights**, 75+ displays and **fireworks** over the Falls, every night from **November 14, 2026** to **January 10, 2027**.
 
@@ -47,7 +43,7 @@ Canada’s largest free outdoor **light festival** is back — more than **3 mil
 - [https://www.niagaraparks.com/events/winter-festival-of-lights/](https://www.niagaraparks.com/events/winter-festival-of-lights/)
 - Dufferin Islands — light displays on the islands along the route
 
-**1 of 2**
+## 1 of 2
 
 - [https://www.cliftonhill.com/falls_blog/winter-festival-of-lights-in-niagara-falls/](https://www.cliftonhill.com/falls_blog/winter-festival-of-lights-in-niagara-falls/)
 - Falls Illumination : a five-minute choreographed light show on the Canadian Horseshoe Falls nightly at 6:00 PM, 7:00 PM and 8:00 PM
@@ -75,10 +71,3 @@ Video
   - Dufferin Islands **light display** walk-through, 2026 season:
 - **Facebook** reel — Winter Festival of Lights:
   - [https://www.facebook.com/reel/1183165877703061/](https://www.facebook.com/reel/1183165877703061/)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
