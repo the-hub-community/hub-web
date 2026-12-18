@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2026-12-18T16:32:17.313Z
 expires_at: 2026-12-23T16:32:17.313Z
+community: "Bangalore Living"
 ---
 
 This Week in Bangalore — checked Dec 18, 2026
@@ -24,4 +25,5 @@ This Week in Bangalore — checked Dec 18, 2026
 - Sunday Soul Sante X'Mas Edition — Sun Dec 20, 11 AM-10 PM, Embassy Manyata Business Park, tickets from Rs 399, free for under-5s and 60+
   - https://bangalore.explocity.com/events-in-bangalore/sunday-soul-sante-brings-christmas-cheer-with-its-xmas-edition-in-bengaluru-on-december-20/
   - 📍 Google Maps: https://www.google.com/maps/dir/?api=1&destination=Embassy%20Manyata%20Business%20Park%2C%20Nagavara%2C%20Bengaluru
-  - 📍 Apple Maps: https://maps.apple.com/?daddr=Embassy%20Manyata%20Business%20Park%2C%20Nagavara%2C%20Bengaluru
+  - 📍
+    - Apple Maps: https://maps.apple.com/?daddr=Embassy%20Manyata%20Business%20Park%2C%20Nagavara%2C%20Bengaluru
