@@ -4,7 +4,7 @@ title: "Best Deals in Mississauga This Week - Save More, Shop Smart"
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-mwefwfvj-0c6qbf7z"
-submission_id: "update-mxj6zo86-me1jb94q"
+submission_id: "update-mxt75voh-46xh186x"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-mxj6zo86-me1jb94q"
 
 
 
-last_checked: "2026-12-11"
+last_checked: "2026-12-18"
 
-date: 2026-12-11T16:20:28.037Z
+date: 2026-12-18T16:23:00.415Z
 ---
 
 # Best Deals in Mississauga This Week - Save More, Shop Smart
@@ -28,86 +28,143 @@ date: 2026-12-11T16:20:28.037Z
 
 
 <div class="lh-text">
-Last checked: Dec 11, 2026. Black Friday and Cyber Monday are over — these are the live post-Black Friday and day-to-day deals this week.
-TOP PICKS THIS WEEK
+# Best Deals in Mississauga This Week - Save More, Shop Smart
 
-- Samsung 65" M82H Mini-LED **TV — Save $300 at Best Buy**
-- TCL 55" M8LF 4K **TV — Save $250 at Best Buy (Best Gifts Sale, to Dec 21)**
-- HP OmniBook 5 OLED 14 **" — Save $250 at Costco (to Dec 20)**
+Last checked: Dec 18, 2026. Christmas and Boxing Day build-up deals this week. Boxing Day sales start Dec 24 at Best Buy.
+
+TOP PICKS: HP OmniBook 3 16-inch Save $400 at Costco ends Dec 20 — Beats Studio Pro $199.99 Save $270 at Best Buy ends Dec 21 — **Loblaws fresh turkey $2.49/lb Dec 17-24**
+
+****
+
+Information only. Updated Fri Dec 18, 2026. Check the store link before you shop. Prices in CAD before tax.
+
+<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img0-mississauga_sale.gif" alt="mississauga sale" title="mississauga sale" class="lh-fluid-img">
+</figure></div>
+
+**GROCERIES**
+
+<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img1-groceries.jpg" alt="groceries" title="groceries" class="lh-fluid-img">
+</figure></div>
+• Loblaws — Fresh Grade A turkey $2.49/lb, pork tenderloin $4/lb save 46%, Cook's ham $2.99/lb, Dec 17-24
+
+◦ [https://www.caflyers.ca/loblaws-flyer-christmas-dinner-planning-18-december-2026/](https://www.caflyers.ca/loblaws-flyer-christmas-dinner-planning-18-december-2026/)
+
+◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Loblaws%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Loblaws%2C%20Mississauga)
+
+◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Loblaws%2C%20Mississauga](https://maps.apple.com/?daddr=Loblaws%2C%20Mississauga)
+
+• No Frills — Sirloin tip roast $6.88/lb save 44%, Atlantic salmon $8.88/lb, potatoes 10 lb $3.99, Dec 17-24
+
+◦ [https://www.caflyers.ca/no-frills-flyer-weekly-deals-15-december-2026/amp/](https://www.caflyers.ca/no-frills-flyer-weekly-deals-15-december-2026/amp/)
+
+◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No%20Frills%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=No%20Frills%2C%20Mississauga)
+
+◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=No%20Frills%2C%20Mississauga](https://maps.apple.com/?daddr=No%20Frills%2C%20Mississauga)
+
+• Food Basics — Striploin $8.98/lb, Atlantic salmon $8.98/lb, shrimp ring $4.98 save $4, eggs 12 $2.98, Dec 17-24
+
+◦ [https://www.caflyers.ca/food-basics-flyer](https://www.caflyers.ca/food-basics-flyer)
+
+◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Food%20Basics%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Food%20Basics%2C%20Mississauga)
+
+◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Food%20Basics%2C%20Mississauga](https://maps.apple.com/?daddr=Food%20Basics%2C%20Mississauga)
+
 **ELECTRONICS**
 
-- TCL 55" M8LF 4K **TV — $549.99, save $250, Best Buy, Best Gifts Sale to Dec 21**
-- Samsung 65" M82H 4K Mini-**LED Smart TV — $899.99, save $300, Best Buy, checked Dec 11**
-- Samsung 65" S85H OLED 4K Smart **TV — $1,699.99, save $300, Best Buy, sale ends Dec 17**
-- Sony WH-1000XM6 **noise-cancelling headphones — $479.99, save $120, Best Buy, checked Dec 11**
-- Beats Studio Pro noise- **cancelling headphones — $229.99, save $240, Best Buy, checked Dec 11**
-- Samsung Galaxy S26 FE 128GB — $ **899.99, save $150, Best Buy, sale ends Dec 29**
-- HP OmniBook 3 laptop 14 **-inch — $429.99, was $899.99, save $470, HP Store Canada, checked Dec 11**
-- Nespresso Vertuo Next coffee and espresso maker **— $114.99, was $249.99, 54% off, Canadian Tire, Dec 10-17**
-- Dyson V9 Motorbar cordless stick vacuum **— $399.99, was $599.99, Dyson Canada, checked Dec 11**
-- Apple AirPods 5 wireless earbuds **— $169.99, Canadian Tire, Dec 11-17**
-**HOME DEPOT (free-tool offers)**
+<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img2-electronics.jpg" alt="electronics" title="electronics" class="lh-fluid-img">
+</figure></div>
+• Best Buy Boxing Day Sale — Starts Dec 24, doorcrashers Dec 24-27, savings to Jan 7
 
-- DEWALT FLEXVOLT 9.0Ah battery and charger kit — $398, free FLEXVOLT tool, Home Depot, checked Dec 11
-- Buy a DEWALT 20V MAX XR brushless power tool, get **a FREE 20V MAX XR POWERPACK 8.0Ah battery, Home Depot, checked Dec 11**
-- Buy an eligible Milwaukee M18 or RYOBI ONE+ battery or combo kit, get a qualifying tool **free, Home Depot, checked Dec 11**
-**GROCERIES (Dec 10-16)**
+◦ [https://www.bestbuy.ca/en-ca/collection/boxing-day-sale/blt05b57a86cb1fe4ba](https://www.bestbuy.ca/en-ca/collection/boxing-day-sale/blt05b57a86cb1fe4ba)
 
-- **No Frills — boneless skinless chicken breast — $4.44/lb, save 36%, Dec 10-16**
-- **Loblaws — PC or Butterball turkey — $1.99/lb, Dec 10-13 only**
-- **Real Canadian Superstore — sirloin tip roast or steak — $6.44/lb, save 35%, Dec 10-16**
-- **Food Basics — chicken breast family pack — $4.98/lb, Dec 10-16**
+◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best%20Buy%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best%20Buy%2C%20Mississauga)
+
+◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Best%20Buy%2C%20Mississauga](https://maps.apple.com/?daddr=Best%20Buy%2C%20Mississauga)
+
+• Beats Studio Pro headphones $199.99 save $270 at Best Buy (Khaki), ends Dec 21
+
+◦ [https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327?cmp=knc-s-310255568](https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327?cmp=knc-s-310255568)
+
+• TCL 75-inch M8LF Mini-LED TV $999.99 save $300 at Best Buy, ends Dec 31
+
+◦ [https://www.bestbuy.ca/en-ca/product/tcl-75-m8lf-series-4k-uhd-hdr-144-hz-dolby-atmos-mini-led-fire-tv-smart-tv-75m8lf-2026-only-at-best-buy/19971271?cmp=knc-s-symbiosys](https://www.bestbuy.ca/en-ca/product/tcl-75-m8lf-series-4k-uhd-hdr-144-hz-dolby-atmos-mini-led-fire-tv-smart-tv-75m8lf-2026-only-at-best-buy/19971271?cmp=knc-s-symbiosys)
+
+**LAPTOPS AND TABLETS**
+
+****
+
+**• HP OmniBook 3 16-inch $1,049.99 save $400 at Costco, ends Dec 20**
+
+**◦ [https://www.costco.ca/o/-/coupons?langId=-24](https://www.costco.ca/o/-/coupons?langId=-24)**
+
+**◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Costco%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Costco%2C%20Mississauga)**
+
+**◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Costco%2C%20Mississauga](https://maps.apple.com/?daddr=Costco%2C%20Mississauga)**
+
+**• Apple iPad Air 11-inch 256GB $998.99 save $150 at Costco, ends Dec 20; 13-inch $1,298.99 save $150**
+
+**◦ [https://www.costco.ca/o/-/coupons?langId=-24](https://www.costco.ca/o/-/coupons?langId=-24)**
+
 **FASHION**
 
-- **Old Navy — 50% off almost everything (50-60% off), checked Dec 11**
-- **Mark's — “This Is Big Holiday Event” — BOGO free sweaters, BOGO 50% off jeans and clothing, up to 60% off T-MAX puffer jackets, Dec 9-23**
+<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img3-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
+</figure></div>
+• Mark's This Is Big Holiday Event — BOGO free sweaters, BOGO 50% off jeans and clothing, up to 60% off, ends Dec 23
+
+◦ [https://discountsdigest.com/ca/mark-s/mark-s-this-is-big-holiday-event-save-up-to-60-4601540/](https://discountsdigest.com/ca/mark-s/mark-s-this-is-big-holiday-event-save-up-to-60-4601540/)
+
+◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Mark%27s%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Mark%27s%2C%20Mississauga)
+
+◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Mark%27s%2C%20Mississauga](https://maps.apple.com/?daddr=Mark%27s%2C%20Mississauga)
+
+• Old Navy — Up to 75% off storewide, last-minute gifts from $3, Dec 16-25, check the store link
+
+◦ [https://www.iGive.com/index.cfm/merchantLP/index/vendorid/13768](https://www.iGive.com/index.cfm/merchantLP/index/vendorid/13768)
+
+◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Old%20Navy%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Old%20Navy%2C%20Mississauga)
+
+◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Old%20Navy%2C%20Mississauga](https://maps.apple.com/?daddr=Old%20Navy%2C%20Mississauga)
+
 **FOOD**
 
-- **McDonald's — buy a $25 gift card, get a free Big Mac / McChicken / McVeggie / Filet-O-Fish coupon, buy until Dec 31, 2026 (coupon** redeemable Jan 1–Feb 28, 2027)
-- **McDonald's — $5 McValue meals, ongoing**
-- **McDonald's — Home Alone Meal, 3,000 bonus points, order 3 times in the app, Nov 24–Dec 28**
-**LAPTOPS AND TABLETS - UNDER $2000 AFTER DEAL**
-**All prices in CAD, after deal, before tax.**
+<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img4-food.jpg" alt="food" title="food" class="lh-fluid-img">
+</figure></div>
+• McDonald's — Buy a $25 gift card, get a free sandwich coupon, buy until Dec 31, 2026, coupon redeemable Jan 1-Feb 28, 2027
 
-- HP OmniBook 5 OLED 14-inch Copilot+ PC, Core Ultra 5 322, 16GB, 512GB — $ **1,249.99, was $1,499.99, save $250, Costco, to Dec 20**
-- HP OmniBook 3 16-inch touchscreen **, 16GB, 512GB — $1,049.99, save $400, Costco, to Dec 20**
-- Apple iPad Air 11-inch **, 256GB, M4 — $998.99, save $150, Costco, to Dec 20**
-- Apple iPad Air 13-inch **, 256GB, M4 — $1,298.99, save $150, Costco, to Dec 20**
-**DIXIE OUTLET MALL**
+◦ [https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
 
-- Call It Spring **— 20% off all boots, Dixie Outlet Mall**
-- LIDS **— BOGO 50% off hats, beanies, jerseys and tees, Dixie Outlet Mall**
-- La Vie En Rose **— PJ sets $22.95 each when you buy 3, Dixie Outlet Mall**
-- No end date shown on the mall site — these offers can end without notice.
-- 📍 Dixie Outlet Mall, 1250 South Service Rd, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall%2C+1250+South+Service+Rd%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall%2C+1250+South+Service+Rd%2C+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Dixie+Outlet+Mall%2C+1250+South+Service+Rd%2C+Mississauga](https://maps.apple.com/?daddr=Dixie+Outlet+Mall%2C+1250+South+Service+Rd%2C+Mississauga)
-**LIQUIDATION DEALS - GTA**
+◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonald%27s%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=McDonald%27s%2C%20Mississauga)
 
-- Pop- **Up Giant $10 Shoe and Clothing Warehouse Sale — Dec 8-13, International Centre Hall 6, 6900 Airport Rd, Mississauga — adult clothing and** footwear $10 or less, 10 AM–9 PM daily, free entry and parking
-- 📍 International Centre Hall 6, 6900 Airport Rd, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=International+Centre%2C+6900+Airport+Rd%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=International+Centre%2C+6900+Airport+Rd%2C+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=International+Centre%2C+6900+Airport+Rd%2C+Mississauga](https://maps.apple.com/?daddr=International+Centre%2C+6900+Airport+Rd%2C+Mississauga)
-**FLIPP OFFERS - MISSISSAUGA FLYERS THIS WEEK**
+◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=McDonald%27s%2C%20Mississauga](https://maps.apple.com/?daddr=McDonald%27s%2C%20Mississauga)
 
-- **No Frills — flyer Dec 10-16 — [https://flyerseek.com/no-frills-weekly-flyer-on/](https://flyerseek.com/no-frills-weekly-flyer-on/)**
-- **Food Basics — flyer Dec 10-16 — [https://flyerseek.com/food-basics-flyer/](https://flyerseek.com/food-basics-flyer/)**
-- **Loblaws — flyer Dec 10-16 — [https://flyerseek.com/loblaws-flyer/](https://flyerseek.com/loblaws-flyer/)**
-- **Real Canadian Superstore — flyer Dec 10-16 — [https://flyerseek.com/real-canadian-superstore-weekly-flyer-on/](https://flyerseek.com/real-canadian-superstore-weekly-flyer-on/)**
-- **Walmart — flyer Dec 10-16 — [https://flyerseek.com/walmart-flyer/](https://flyerseek.com/walmart-flyer/)**
-- **Canadian Tire — flyer Dec 10-17 — [https://flyerseek.com/canadian-tire-flyer-weekly-flyer/](https://flyerseek.com/canadian-tire-flyer-weekly-flyer/)**
-- **Home Depot — flyer Dec 10-26 — [https://flyerseek.com/home-depot-circular/](https://flyerseek.com/home-depot-circular/)**
-- **Mark's — flyer Dec 10-23 — [https://www.canadiansavers.ca/flyers/mark-s-flyer-next-week/](https://www.canadiansavers.ca/flyers/mark-s-flyer-next-week/)**
-**STORE DIRECTIONS**
+• McDonald's Home Alone Meal — 3,000 bonus points for 3 app orders, until Dec 28
 
-- 📍 Best Buy, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Mississauga)
-- 📍 Walmart, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Walmart+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Walmart+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Walmart+Mississauga](https://maps.apple.com/?daddr=Walmart+Mississauga)
-- 📍 Canadian Tire, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Canadian+Tire+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Canadian+Tire+Mississauga](https://maps.apple.com/?daddr=Canadian+Tire+Mississauga)
-- 📍 Home Depot, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Home+Depot+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Home+Depot+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Home+Depot+Mississauga](https://maps.apple.com/?daddr=Home+Depot+Mississauga)
-- 📍 Costco, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Costco+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Costco+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Costco+Mississauga](https://maps.apple.com/?daddr=Costco+Mississauga)
-- 📍 No Frills, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga](https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga](https://maps.apple.com/?daddr=No+Frills+Mississauga)
-- 📍 Food Basics, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Food+Basics+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Food+Basics+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Food+Basics+Mississauga](https://maps.apple.com/?daddr=Food+Basics+Mississauga)
-- 📍 Loblaws, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Loblaws+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Loblaws+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Loblaws+Mississauga](https://maps.apple.com/?daddr=Loblaws+Mississauga)
-- 📍 Real Canadian Superstore, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Real+Canadian+Superstore+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Real+Canadian+Superstore+Mississauga](https://maps.apple.com/?daddr=Real+Canadian+Superstore+Mississauga)
-- 📍 Mark's, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Marks+Mississauga](https://maps.apple.com/?daddr=Marks+Mississauga)
-- 📍 McDonald's, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga](https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=McDonalds+Mississauga](https://maps.apple.com/?daddr=McDonalds+Mississauga)
-- 📍 Dixie Outlet Mall, 1250 South Service Rd, Mississauga — Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall%2C+1250+South+Service+Rd%2C+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall%2C+1250+South+Service+Rd%2C+Mississauga) — Apple Maps: [https://maps.apple.com/?daddr=Dixie+Outlet+Mall%2C+1250+South+Service+Rd%2C+Mississauga](https://maps.apple.com/?daddr=Dixie+Outlet+Mall%2C+1250+South+Service+Rd%2C+Mississauga)
+◦ [https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
+
+**MALL HOURS - CHRISTMAS AND BOXING DAY**
+
+****
+
+**• Square One, 100 City Centre Drive, Mississauga — Dec 24 9:30 AM-5 PM, Dec 25 closed, Boxing Day Dec 26 8 AM-9 PM, Dec 31 10 AM-6 PM, Jan 1 11 AM-6 PM, confirm before you go**
+
+**◦ [https://sq1district.com/](https://sq1district.com/)**
+
+**◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Square%20One%2C%20100%20City%20Centre%20Drive%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Square%20One%2C%20100%20City%20Centre%20Drive%2C%20Mississauga)**
+
+**◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Square%20One%2C%20100%20City%20Centre%20Drive%2C%20Mississauga](https://maps.apple.com/?daddr=Square%20One%2C%20100%20City%20Centre%20Drive%2C%20Mississauga)**
+
+**• Erin Mills Town Centre, 5100 Erin Mills Parkway, Mississauga — Dec 24 9 AM-6 PM, Dec 25 closed, Boxing Day Dec 26 8 AM-8 PM, Dec 31 9:30 AM-6 PM, Jan 1 closed, confirm before you go**
+
+**◦ [https://www.tiptop.ca/pages/tip-top-erin-mills-town-centre-mississauga-on](https://www.tiptop.ca/pages/tip-top-erin-mills-town-centre-mississauga-on)**
+
+**◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Erin%20Mills%20Town%20Centre%2C%205100%20Erin%20Mills%20Parkway%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Erin%20Mills%20Town%20Centre%2C%205100%20Erin%20Mills%20Parkway%2C%20Mississauga)**
+
+**◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Erin%20Mills%20Town%20Centre%2C%205100%20Erin%20Mills%20Parkway%2C%20Mississauga](https://maps.apple.com/?daddr=Erin%20Mills%20Town%20Centre%2C%205100%20Erin%20Mills%20Parkway%2C%20Mississauga)**
 </div>
 <div class="lh-clear"></div>
 </div>
