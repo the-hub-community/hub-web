@@ -11,9 +11,10 @@ notice_category: "other"
 
 date: 2026-12-18T19:54:58.596Z
 expires_at: 2026-12-23T19:54:58.596Z
+community: "Bangalore Living"
 ---
 
-**Ending Sun Dec 20, 2026**
+## Ending Sun Dec 20, 2026
 - **Myntra End of Reason Sale — 50-90% off** fashion, footwear, beauty and accessories, ends Dec 20, 2026
   - https://blog.myntra.com/end-of-reason-sale-2026/
 - **AJIO Holiday Edit — Up to 80% off** fashion, footwear and accessories, till Dec 20, 2026, check the banner before you shop
