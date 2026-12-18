@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2026-12-18T16:30:42.236Z
 expires_at: 2026-12-23T16:30:42.236Z
+community: "Pune Living"
 ---
 
 This Week in Pune — checked Dec 18, 2026
@@ -24,4 +25,5 @@ This Week in Pune — checked Dec 18, 2026
 - Pune Book Festival — till Sun Dec 20, 11 AM-8 PM, Fergusson College Ground, FC Road
   - https://www.punebookfestival.org/
   - 📍 Google Maps: https://www.google.com/maps/dir/?api=1&destination=Fergusson%20College%20Ground%2C%20FC%20Road%2C%20Pune
-  - 📍 Apple Maps: https://maps.apple.com/?daddr=Fergusson%20College%20Ground%2C%20FC%20Road%2C%20Pune
+  - 📍
+    - Apple Maps: https://maps.apple.com/?daddr=Fergusson%20College%20Ground%2C%20FC%20Road%2C%20Pune
