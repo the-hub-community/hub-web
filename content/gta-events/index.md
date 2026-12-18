@@ -4,7 +4,7 @@ title: "GTA Events - Winter 2026-27"
 condo: "GTA Events"
 community_key: "comm-gta-events"
 page_key: "page-mwdzydth-vu7xtahc"
-submission_id: "update-mxgxtz0o-xxoo9nyo"
+submission_id: "update-mxtenfbh-j9mcr4ty"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-mxgxtz0o-xxoo9nyo"
 
 
 
-last_checked: "2026-11-20"
+last_checked: "2026-12-18"
 
-date: 2026-12-10T02:28:33.190Z
+date: 2026-12-18T19:52:34.377Z
 ---
 
 # GTA Events - Winter 2026-27
@@ -28,7 +28,9 @@ date: 2026-12-10T02:28:33.190Z
 
 
 <div class="lh-text">
-Last checked: Dec 9, 2026. Upcoming events in the GTA, winter 2026-27. Check each official link before you go.
+# GTA Events - Winter 2026-27
+
+Last checked: Dec 18, 2026. Upcoming events in the GTA, winter 2026-27. Check each official link before you go.
 
 ## Explore this community
 
@@ -76,9 +78,23 @@ Last checked: Dec 9, 2026. Upcoming events in the GTA, winter 2026-27. Check eac
 - Casa Loma Christmas at the Castle — Dec 4-Jan 2, 9:30am-5pm, 1 Austin Terrace — $45, children 3 and under free.
 - [Official Details](https://www.todocanada.ca/city/toronto/event/wish-upon-star/)
 - **The Nutcracker (National Ballet of Canada) — Toronto** — Dec 5–31, 2026 (33 performances). Weekday evenings 7 PM; Sat 2 PM & 7 PM; Sun 1 PM & 5:30 PM; Dec 24 & 31 at 11 AM & 3:30 PM; no performances Dec 7, 14, 21, 25, 26, 28. Four Seasons Centre for the Performing Arts, 145 Queen St W, Toronto. Tickets from $72; standing-room $12 (day-of sale).
+- Source: [https://national.ballet.ca/productions/the-nutcracker](https://national.ballet.ca/productions/the-nutcracker)
+- 🧭 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Four%20Seasons%20Centre%2C%20145%20Queen%20St%20W%2C%20Toronto%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Four%20Seasons%20Centre%2C%20145%20Queen%20St%20W%2C%20Toronto%2C%20ON)
+- 🧭 Apple Maps: [https://maps.apple.com/?daddr=Four%20Seasons%20Centre%2C%20145%20Queen%20St%20W%2C%20Toronto%2C%20ON](https://maps.apple.com/?daddr=Four%20Seasons%20Centre%2C%20145%20Queen%20St%20W%2C%20Toronto%2C%20ON)
 - **Mississauga Festival of Trees — Mississauga** — Dec 4–13, 2026. Tree-art exhibition daily Dec 4–13; Holiday Market & performances Dec 4–6 & Dec 11–13 (market Fri 5:30–8:30 PM, Sat–Sun 10 AM–5 PM); live music Fri 8–10:30 PM, Sat–Sun 12:30–4:30 PM. Small Arms Inspection Building, 1352 Lakeshore Rd E, Mississauga, ON L5E 1E9. Pay-what-you-can. 80+ vendor market, workshops, live music.
+- Source: [https://www.creativehub1352.ca/festival-of-trees](https://www.creativehub1352.ca/festival-of-trees)
+- 🧭 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Small%20Arms%20Inspection%20Building%2C%201352%20Lakeshore%20Rd%20E%2C%20Mississauga%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Small%20Arms%20Inspection%20Building%2C%201352%20Lakeshore%20Rd%20E%2C%20Mississauga%2C%20ON)
+- 🧭 Apple Maps: [https://maps.apple.com/?daddr=Small%20Arms%20Inspection%20Building%2C%201352%20Lakeshore%20Rd%20E%2C%20Mississauga%2C%20ON](https://maps.apple.com/?daddr=Small%20Arms%20Inspection%20Building%2C%201352%20Lakeshore%20Rd%20E%2C%20Mississauga%2C%20ON)
 - **Pickering Winter Wonderland — Pickering** — Sat Dec 12, 2026, 11:30 AM–3 PM. Millennium Square, Pickering waterfront (Nautical Village). Live ice carving, music/buskers, roaming characters, s’mores stations, giveaways, holiday markets, photo stations, arts and crafts.
+- Past event.
+- Source: [https://www.pickering.ca/parks-recreation-culture/festivals-and-events/winter-wonderland/](https://www.pickering.ca/parks-recreation-culture/festivals-and-events/winter-wonderland/)
+- 🧭 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Millennium%20Square%2C%20505%20Liverpool%20Road%2C%20Pickering%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Millennium%20Square%2C%20505%20Liverpool%20Road%2C%20Pickering%2C%20ON)
+- 🧭 Apple Maps: [https://maps.apple.com/?daddr=Millennium%20Square%2C%20505%20Liverpool%20Road%2C%20Pickering%2C%20ON](https://maps.apple.com/?daddr=Millennium%20Square%2C%20505%20Liverpool%20Road%2C%20Pickering%2C%20ON)
 - **Winter Fest New Year’s Eve — Vaughan** — Thu Dec 31, 2026. Early countdown and fireworks at 8:00 PM; park closes after the celebration. Canada’s Wonderland, 1 Canada’s Wonderland Dr, Vaughan, ON L6A 1S6. Included with park admission — Park Ticket from $39 + processing fee up to $9.99 + taxes; guests 65+ free Winter Fest admission with online registration.
+- First-ever family New Year's Eve celebration at Canada's Wonderland — early countdown at 8 PM on Thu Dec 31, 2026, with fireworks over Wonder Mountain; park closes after the celebration.
+- Source: [https://www.sixflags.com/canadaswonderland/events/new-years-eve-at-winterfest](https://www.sixflags.com/canadaswonderland/events/new-years-eve-at-winterfest)
+- 🧭 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Canada%27s%20Wonderland%2C%201%20Canada%27s%20Wonderland%20Drive%2C%20Vaughan%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Canada%27s%20Wonderland%2C%201%20Canada%27s%20Wonderland%20Drive%2C%20Vaughan%2C%20ON)
+- 🧭 Apple Maps: [https://maps.apple.com/?daddr=Canada%27s%20Wonderland%2C%201%20Canada%27s%20Wonderland%20Drive%2C%20Vaughan%2C%20ON](https://maps.apple.com/?daddr=Canada%27s%20Wonderland%2C%201%20Canada%27s%20Wonderland%20Drive%2C%20Vaughan%2C%20ON)
 </div>
 <div class="lh-clear"></div>
 </div>
