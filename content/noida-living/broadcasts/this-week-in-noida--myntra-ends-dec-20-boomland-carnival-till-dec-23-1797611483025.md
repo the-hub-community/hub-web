@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2026-12-18T16:31:23.788Z
 expires_at: 2026-12-23T16:31:23.788Z
+community: "Noida Living"
 ---
 
 This Week in Noida — checked Dec 18, 2026
