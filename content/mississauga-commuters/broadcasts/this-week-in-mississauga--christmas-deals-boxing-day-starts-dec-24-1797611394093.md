@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2026-12-18T16:29:54.884Z
 expires_at: 2026-12-23T16:29:54.884Z
+community: "Mississauga Commuters"
 ---
 
 This Week in Mississauga — checked Dec 18, 2026
