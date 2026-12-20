@@ -18,17 +18,11 @@ submission_id: "update-mxvzahdv-q8f4nt97"
 last_checked: "2026-12-20"
 
 date: 2026-12-20T15:05:56.249Z
+content_type: wiki
+community: "north-york-living"
+last_verified: 2026-12-05
+summary: "Best Deals in North York This Week - Christmas"
 ---
-
-# Best Deals in North York This Week - Christmas
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-# Best Deals in North York This Week - Christmas
 
 Last checked: Dec 20, 2026. Christmas and Boxing Day build-up deals this week. Boxing Day sales start Dec 24 at Best Buy, Dec 20-21 at Walmart.
 
@@ -36,11 +30,9 @@ TOP PICKS: HP Omni Book 3 16-inch Save $400 (28% off) at Costco ends Dec 20 — 
 
 Information only. Updated Fri Dec 18, 2026. Check the store link before you shop. Prices in CAD before tax.
 
-- <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797690332409-sec1-img0-groceries.jpg" alt="groceries" title="groceries" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797690332409-sec1-img0-groceries.jpg" alt="groceries" %}
 
-GROCERIES (Dec 17-24 flyers)
+- GROCERIES (Dec 17-24 flyers)
 
 - Loblaws — Fresh Grade A turkey $2.49/lb, pork tenderloin $4/lb save 46%, Cook’s ham $2.99/lb, Dec 17-24
   -
@@ -56,11 +48,9 @@ GROCERIES (Dec 17-24 flyers)
   -
     - [https://www.caflyers.ca/food-basics-flyer](https://www.caflyers.ca/food-basics-flyer)
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797690332409-sec2-img0-electronics.jpg" alt="electronics" title="electronics" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797690332409-sec2-img0-electronics.jpg" alt="electronics" %}
 
-**ELECTRONICS**
+## ELECTRONICS
 
 - Best Buy Boxing Day Sale — Starts Dec 24, doorcrashers Dec 24-27, savings to Jan 7, Boxing Day Price Now items will not drop lower
   - [https://www.bestbuy.ca/en-ca/collection/boxing-day-sale/blt05b57a86cb1fe4ba](https://www.bestbuy.ca/en-ca/collection/boxing-day-sale/blt05b57a86cb1fe4ba)
@@ -75,7 +65,7 @@ GROCERIES (Dec 17-24 flyers)
 - Nespresso Vertuo Next $114.99 was $249.99 save $135 at Canadian Tire, Dec 17-24
   - [https://mydealr.ca/flyers/canadian-tire](https://mydealr.ca/flyers/canadian-tire)
 
-**LAPTOPS AND TABLETS**
+## LAPTOPS AND TABLETS
 
 - HP Omni Book 3 16-inch $1,049.99 save $400 at Costco, ends Dec 20
   - [https://www.costco.ca/o/-/coupons?langId=-24](https://www.costco.ca/o/-/coupons?langId=-24)
@@ -86,41 +76,43 @@ GROCERIES (Dec 17-24 flyers)
 - HP Omni Book 3 14-inch $429.99 was $899.99 save $470 at HP Store Canada, checked Dec 18
   - [https://www.hp.com/ca-en/shop/products/laptops/hp-omnibook-3-laptop-14-hy0000ca-d4bw3ua-abl](https://www.hp.com/ca-en/shop/products/laptops/hp-omnibook-3-laptop-14-hy0000ca-d4bw3ua-abl)
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797690332409-sec4-img0-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797690332409-sec4-img0-fashion.jpg" alt="fashion" %}
 
-**FASHION**
+## FASHION
 
 - Mark’s This Is Big Holiday Event — BOGO free sweaters, BOGO 50% off jeans and clothing, up to 60% off, until Dec 24
   - [https://discountsdigest.com/ca/mark-s/mark-s-this-is-big-holiday-event-save-up-to-60-4601540/](https://discountsdigest.com/ca/mark-s/mark-s-this-is-big-holiday-event-save-up-to-60-4601540/)
 - Old Navy — Up to 75% off storewide, last-minute gifts from $3, Dec 16-25, check the store link
   - [https://www.iGive.com/index.cfm/merchantLP/index/vendorid/13768](https://www.iGive.com/index.cfm/merchantLP/index/vendorid/13768)
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797690332409-sec5-img0-food.jpg" alt="food" title="food" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797690332409-sec5-img0-food.jpg" alt="food" %}
 
-******FOOD**
+## ****FOOD
 
 - McDonald’s — Buy a $25 gift card, get a free sandwich coupon, buy until Dec 31, 2026, coupon redeemable Jan 1-Feb 28, 2027
   - [https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
 - McDonald’s Home Alone Meal — 3,000 bonus points for 3 app orders, until Dec 28
   - [https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
 
-**MALL HOURS - CHRISTMAS AND BOXING DAY**
+## MALL HOURS - CHRISTMAS AND BOXING DAY
 
 - Yorkdale, 3401 Dufferin St, Toronto — Dec 24 9:30 AM-5 PM, Dec 25 closed, Boxing Day Dec 26 8 AM-9 PM
-- 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Yorkdale%20Shopping%20Centre%2C%203401%20Dufferin%20St%2C%20Toronto](https://www.google.com/maps/dir/?api=1&destination=Yorkdale%20Shopping%20Centre%2C%203401%20Dufferin%20St%2C%20Toronto)
-- 📍 Apple Maps: [https://maps.apple.com/?daddr=Yorkdale%20Shopping%20Centre%2C%203401%20Dufferin%20St%2C%20Toronto](https://maps.apple.com/?daddr=Yorkdale%20Shopping%20Centre%2C%203401%20Dufferin%20St%2C%20Toronto)
+- 📍
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Yorkdale%20Shopping%20Centre%2C%203401%20Dufferin%20St%2C%20Toronto](https://www.google.com/maps/dir/?api=1&destination=Yorkdale%20Shopping%20Centre%2C%203401%20Dufferin%20St%2C%20Toronto)
+- 📍
+  - Apple Maps: [https://maps.apple.com/?daddr=Yorkdale%20Shopping%20Centre%2C%203401%20Dufferin%20St%2C%20Toronto](https://maps.apple.com/?daddr=Yorkdale%20Shopping%20Centre%2C%203401%20Dufferin%20St%2C%20Toronto)
 - CF Fairview Mall, 1800 Sheppard Ave E, Toronto — Dec 24 9 AM-6 PM, Dec 25 closed, Boxing Day Dec 26 8 AM-9 PM
-- 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=CF%20Fairview%20Mall%2C%201800%20Sheppard%20Ave%20E%2C%20Toronto](https://www.google.com/maps/dir/?api=1&destination=CF%20Fairview%20Mall%2C%201800%20Sheppard%20Ave%20E%2C%20Toronto)
-- 📍 Apple Maps: [https://maps.apple.com/?daddr=CF%20Fairview%20Mall%2C%201800%20Sheppard%20Ave%20E%2C%20Toronto](https://maps.apple.com/?daddr=CF%20Fairview%20Mall%2C%201800%20Sheppard%20Ave%20E%2C%20Toronto)
+- 📍
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=CF%20Fairview%20Mall%2C%201800%20Sheppard%20Ave%20E%2C%20Toronto](https://www.google.com/maps/dir/?api=1&destination=CF%20Fairview%20Mall%2C%201800%20Sheppard%20Ave%20E%2C%20Toronto)
+- 📍
+  - Apple Maps: [https://maps.apple.com/?daddr=CF%20Fairview%20Mall%2C%201800%20Sheppard%20Ave%20E%2C%20Toronto](https://maps.apple.com/?daddr=CF%20Fairview%20Mall%2C%201800%20Sheppard%20Ave%20E%2C%20Toronto)
 - CF Shops at Don Mills, 1090 Don Mills Rd, Toronto — Dec 24 9 AM-5 PM, Dec 25 closed, Boxing Day Dec 26 9 AM-6 PM
-- 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=CF%20Shops%20at%20Don%20Mills%2C%201090%20Don%20Mills%20Rd%2C%20Toronto](https://www.google.com/maps/dir/?api=1&destination=CF%20Shops%20at%20Don%20Mills%2C%201090%20Don%20Mills%20Rd%2C%20Toronto)
-- 📍 Apple Maps: [https://maps.apple.com/?daddr=CF%20Shops%20at%20Don%20Mills%2C%201090%20Don%20Mills%20Rd%2C%20Toronto](https://maps.apple.com/?daddr=CF%20Shops%20at%20Don%20Mills%2C%201090%20Don%20Mills%20Rd%2C%20Toronto)
+- 📍
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=CF%20Shops%20at%20Don%20Mills%2C%201090%20Don%20Mills%20Rd%2C%20Toronto](https://www.google.com/maps/dir/?api=1&destination=CF%20Shops%20at%20Don%20Mills%2C%201090%20Don%20Mills%20Rd%2C%20Toronto)
+- 📍
+  - Apple Maps: [https://maps.apple.com/?daddr=CF%20Shops%20at%20Don%20Mills%2C%201090%20Don%20Mills%20Rd%2C%20Toronto](https://maps.apple.com/?daddr=CF%20Shops%20at%20Don%20Mills%2C%201090%20Don%20Mills%20Rd%2C%20Toronto)
 
-**STORE DIRECTIONS**
+## STORE DIRECTIONS
 
 - 📍 Best Buy, North York
 - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+North+York](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+North+York)
@@ -146,10 +138,3 @@ GROCERIES (Dec 17-24 flyers)
 - 📍 McDonald’s, North York
 - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+North+York](https://www.google.com/maps/dir/?api=1&destination=McDonalds+North+York)
 - Apple Maps: [https://maps.apple.com/?daddr=McDonalds+North+York](https://maps.apple.com/?daddr=McDonalds+North+York)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
