@@ -1,0 +1,87 @@
+---
+layout: wiki
+title: "Delhi Students: Spelling Bee and Olympiad Competitions 2027 — Dates and How to Enter"
+condo: "delhi-events-festive-deals"
+community_key: "comm-delhi-events-festive-deals"
+page_key: "page-mxxzle4r-f63c8u5s"
+submission_id: "page-mxxzlefy-px7uxexz"
+
+
+
+
+
+
+
+
+
+
+
+
+date: 2026-12-22T00:49:57.062Z
+---
+
+# Delhi Students: Spelling Bee and Olympiad Competitions 2027 — Dates and How to Enter
+
+<div class="lh-content-body">
+
+<div class="lh-section">
+
+
+<div class="lh-text">
+Last checked: Dec 21, 2026
+Spelling bee and olympiad competitions for Delhi school students in early 2027. These are national competitions, mostly online or through schools, so Delhi students enter the same ones as students across India. The nearest exam dates are in January 2027.
+
+**SPELLING BEES**
+
+- CREST International Spell Bee (Winter): Senior KG to Class 8, any board, online from home, register through school or individually, fee Rs 275 in India, exam Jan 7 and 16, 2027
+
+- [https://www.crestolympiads.com/spellbee-winter-csbw/senior-kg](https://www.crestolympiads.com/spellbee-winter-csbw/senior-kg)
+
+- SpellBee International (SLEP): Grades 1 to 12, registration 2026-27 open, through school or independent registration, four levels from Interschool to International, Level 1 fee Rs 690
+
+- [https://spellbeeinternational.com/?hl=en-IN](https://spellbeeinternational.com/?hl=en-IN)
+
+- MaRRS International Spelling Bee: Classes 1 to 12, mostly through schools, 2026-27 dates not published yet, check the official site
+
+- [https://www.marrs.in/](https://www.marrs.in/)
+
+- ISB Spelling Bee International: ages 5 to 14, fully online, fee Rs 1499, registration closes Mar 31, 2027
+
+- [https://spellingbeeinternational.com/landing.php](https://spellingbeeinternational.com/landing.php)
+
+**OLYMPIADS STILL OPEN IN JANUARY 2027**
+
+- CREST Reasoning Olympiad: Grades 1 to 10, online, exam Jan 9 and 19, 2027, fee Rs 275 in India
+
+- [https://www.crestolympiads.com/exam-schedule](https://www.crestolympiads.com/exam-schedule)
+
+- CREST Cyber Olympiad: Grades 1 to 10, online, exam Jan 12 and 27, 2027, fee Rs 275 in India
+
+- [https://www.crestolympiads.com/exam-schedule](https://www.crestolympiads.com/exam-schedule)
+
+- CREST Green Warrior Olympiad: Grades 1 to 10, online, exam Jan 14 and 23, 2027
+
+- [https://www.crestolympiads.com/exam-schedule](https://www.crestolympiads.com/exam-schedule)
+
+- SOF International Hindi Olympiad: Classes 3 to 10, through school only, exam Jan 22, 2027; schools send registrations 30 days before the chosen date, so ask your school this week
+
+- [https://olympai.in/olympiads/calendar](https://olympai.in/olympiads/calendar)
+
+- SOF main olympiads (Maths IMO, Science ISO, English IEO) Level 1 exams for 2026-27 were held September to December 2026 and are closed for this year; Level 2 for qualifiers is in February 2027
+
+- [https://olympai.in/olympiads/calendar](https://olympai.in/olympiads/calendar)
+
+**HOW TO ENTER FROM DELHI**
+
+- Online competitions (CREST, ISB): parents can register the child directly if the school is not taking part
+
+- School competitions (SOF, MaRRS, SpellBee International school route): ask the class teacher whether the school is registered and what its own last date is
+
+- Dates and fees can change; confirm on the official registration page before paying
+</div>
+<div class="lh-clear"></div>
+</div>
+
+
+
+</div>
