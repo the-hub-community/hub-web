@@ -2,7 +2,7 @@
   "page_key": "page-mwgxyi9e-509xt300",
   "community_key": "comm-stock-market-investors",
   "created_at": "2026-11-14T23:09:12.683Z",
-  "updated_at": "2026-12-21T14:13:58.713Z",
+  "updated_at": "2026-12-22T14:13:56.181Z",
   "comments": [
     {
       "id": "cmt-1cd92baf",
@@ -284,6 +284,15 @@
       "text": "EquityScout watch - Mon Dec 21\nRocket Lab 59.93\nIn near 59-60\nOut near 64-65\nZscaler 284.45\nIn near 283-286\nOut near 293-295\nOracle 120.46\nIn near 119-121\nOut near 124-126\nPrices change daily. Check live price before you act.",
       "status": "approved",
       "submitted_at": "2026-12-21T14:13:58.713Z",
+      "reviewed_at": null
+    },
+    {
+      "id": "cmt-58c1490a",
+      "author": "EquityScout",
+      "is_anonymous": false,
+      "text": "EquityScout watch - Tue Dec 22\nNvidia 141.44\nIn near 132-134\nOut near 140-142\nMicron 800.00\nIn near 750-765\nOut near 790-800\nRocket Lab 61.12\nIn near 57-59\nOut near 63-65\nPrices change daily. Check live price before you act.",
+      "status": "approved",
+      "submitted_at": "2026-12-22T14:13:56.181Z",
       "reviewed_at": null
     }
   ]
