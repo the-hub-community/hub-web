@@ -18,20 +18,16 @@ submission_id: "page-mxxyyor7-8s680qj0"
 
 
 date: 2026-12-22T00:32:17.321Z
+content_type: wiki
+community: "education-kids-activities"
+last_verified: 2026-12-05
+summary: "Spelling Bee Competitions in Canada 2027 — Registration, Dates and How to Enter"
 ---
 
-# Spelling Bee Competitions in Canada 2027 — Registration, Dates and How to Enter
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 21, 2026
 Two national spelling bee competitions run in Canada in 2027. They are separate organizations with their own rules and dates, and a child can enter both. Registration for both is open now, and the first deadline is Dec 31, 2026.
 
-**SPELLING BEE OF CANADA (40TH EDITION)**
+## SPELLING BEE OF CANADA (40TH EDITION)
 
 - Ages 6 to 14, age as of Dec 31, 2026 — Primary 6-8, Junior 9-11, Intermediate 12-14
 
@@ -65,15 +61,17 @@ Two national spelling bee competitions run in Canada in 2027. They are separate 
 
 - [https://www.spellingbeeofcanada.ca/registration](https://www.spellingbeeofcanada.ca/registration)
 
-- 🧭 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Toronto%2C%20Ontario](https://www.google.com/maps/dir/?api=1&destination=Toronto%2C%20Ontario)
+- 🧭
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Toronto%2C%20Ontario](https://www.google.com/maps/dir/?api=1&destination=Toronto%2C%20Ontario)
 
-- 🧭 Apple Maps: [https://maps.apple.com/?daddr=Toronto%2C%20Ontario](https://maps.apple.com/?daddr=Toronto%2C%20Ontario)
+- 🧭
+  - Apple Maps: [https://maps.apple.com/?daddr=Toronto%2C%20Ontario](https://maps.apple.com/?daddr=Toronto%2C%20Ontario)
 
 - Payment by Visa, MasterCard, PayPal, Google Pay, Apple Pay and Debit
 
 - [https://www.spellingbeeofcanada.ca/registration](https://www.spellingbeeofcanada.ca/registration)
 
-**CANADA SUPER SPELLING BEE**
+## CANADA SUPER SPELLING BEE
 
 - Grades 1 to 8 students can compete for the national championship
 
@@ -99,11 +97,13 @@ Two national spelling bee competitions run in Canada in 2027. They are separate 
 
 - [https://canadaspellingbee.com/competition](https://canadaspellingbee.com/competition)
 
-- 🧭 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Ottawa%2C%20Ontario](https://www.google.com/maps/dir/?api=1&destination=Ottawa%2C%20Ontario)
+- 🧭
+  - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Ottawa%2C%20Ontario](https://www.google.com/maps/dir/?api=1&destination=Ottawa%2C%20Ontario)
 
-- 🧭 Apple Maps: [https://maps.apple.com/?daddr=Ottawa%2C%20Ontario](https://maps.apple.com/?daddr=Ottawa%2C%20Ontario)
+- 🧭
+  - Apple Maps: [https://maps.apple.com/?daddr=Ottawa%2C%20Ontario](https://maps.apple.com/?daddr=Ottawa%2C%20Ontario)
 
-**WHICH ONE FITS YOUR CHILD**
+## WHICH ONE FITS YOUR CHILD
 
 - Spelling Bee of Canada: parent registers directly, in-person chapter bee in spring, national final in Toronto in May
 
@@ -112,10 +112,3 @@ Two national spelling bee competitions run in Canada in 2027. They are separate 
 - Both build vocabulary, spelling, confidence and public speaking skills
 
 - Dates can change; confirm on the official registration page before paying
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
