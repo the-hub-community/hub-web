@@ -18,20 +18,16 @@ submission_id: "page-mxxzvwbi-8uww1a30"
 
 
 date: 2026-12-22T00:58:06.639Z
+content_type: wiki
+community: "bangalore-living"
+last_verified: 2026-12-05
+summary: "Bangalore Students: Spelling Bee and Olympiad Competitions 2027 — Dates and How to Enter"
 ---
 
-# Bangalore Students: Spelling Bee and Olympiad Competitions 2027 — Dates and How to Enter
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 21, 2026
 Spelling bee and olympiad competitions for Bangalore school students in early 2027. These are national competitions, mostly online or through schools, so Bangalore students enter the same ones as students across India. The nearest exam dates are in January 2027.
 
-**SPELLING BEES**
+## SPELLING BEES
 
 - CREST International Spell Bee (Winter): Senior KG to Class 8, any board, online from home, register through school or individually, fee Rs 275 in India, exam Jan 7 and 16, 2027
 
@@ -49,7 +45,7 @@ Spelling bee and olympiad competitions for Bangalore school students in early 20
 
 - [https://spellingbeeinternational.com/landing.php](https://spellingbeeinternational.com/landing.php)
 
-**OLYMPIADS STILL OPEN IN JANUARY 2027**
+## OLYMPIADS STILL OPEN IN JANUARY 2027
 
 - CREST Reasoning Olympiad: Grades 1 to 10, online, exam Jan 9 and 19, 2027, fee Rs 275 in India
 
@@ -71,17 +67,10 @@ Spelling bee and olympiad competitions for Bangalore school students in early 20
 
 - [https://olympai.in/olympiads/calendar](https://olympai.in/olympiads/calendar)
 
-**HOW TO ENTER FROM BANGALORE**
+## HOW TO ENTER FROM BANGALORE
 
 - Online competitions (CREST, ISB): parents can register the child directly if the school is not taking part
 
 - School competitions (SOF, MaRRS, SpellBee International school route): ask the class teacher whether the school is registered and what its own last date is
 
 - Dates and fees can change; confirm on the official registration page before paying
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
