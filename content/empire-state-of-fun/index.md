@@ -4,7 +4,7 @@ title: "NYC Is Glowing ✨ Christmas & New Year 2026 — Trees, Markets, Lights 
 condo: "Empire State of Fun"
 community_key: "comm-empire-state-of-fun"
 page_key: "page-my1vexf7-krjkzegn"
-submission_id: "update-my1xnsjx-486of9e5"
+submission_id: "update-my1zahzc-fioc5jld"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-my1xnsjx-486of9e5"
 
 last_checked: "2026-12-24"
 
-date: 2026-12-24T19:06:56.963Z
+date: 2026-12-24T19:52:32.789Z
 ---
 
 # NYC Is Glowing ✨ Christmas & New Year 2026 — Trees, Markets, Lights & Times Square + Nearby Gems
@@ -28,7 +28,7 @@ date: 2026-12-24T19:06:56.963Z
 
 
 <div class="lh-text">
-# NYC Is Glowing ✨ Christmas & New Year 2026 — Trees, Markets, Lights & Times Square + Nearby Gems
+#
 
 **NYC IS GLOWING ✨ CHRISTMAS & NEW YEAR 2026**
 
@@ -40,12 +40,14 @@ date: 2026-12-24T19:06:56.963Z
 
 **MANHATTAN**
 
-**1. Rockefeller**
+**1. Rockefeller Center Christmas Tree — Midtown, Manhattan**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img0-rockefeller.jpg" alt="rockefeller" title="rockefeller" class="lh-fluid-img">
-</figure></div><div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/BZqCyBjQZuo" title="YouTube video" allowfullscreen></iframe></div></div>
-**Center Christmas Tree — Midtown, Manhattan**
+</figure></div>
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/BZqCyBjQZuo" title="YouTube video" allowfullscreen></iframe></div></div>
+
+****
 
 • Lit daily 5 a.m.–1 a.m. through mid-January 2027; 24 hours on Christmas Day; 5 a.m.–9 p.m. on New Year’s Eve.
 
@@ -59,12 +61,14 @@ date: 2026-12-24T19:06:56.963Z
 
 🧭 Apple Maps: [https://maps.apple.com/?daddr=45+Rockefeller+Plaza+New+York+NY+10111](https://maps.apple.com/?daddr=45+Rockefeller+Plaza+New+York+NY+10111)
 
-**2. Bank**
+**2. Bank of America Winter Village at Bryant Park — Midtown, Manhattan**
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/NzJRBF3IKmQ" title="YouTube video" allowfullscreen></iframe></div></div><div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/NzJRBF3IKmQ" title="YouTube video" allowfullscreen></iframe></div></div>
+<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img1-bryant_park.jpg" alt="bryant park" title="bryant park" class="lh-fluid-img">
 </figure></div>
-**of America Winter Village at Bryant Park — Midtown, Manhattan**
+
+****
 
 • Holiday Shops Oct. 28, 2026–Jan. 3, 2027; Mon.–Fri. 11 a.m.–8 p.m., Sat.–Sun. 10 a.m.–8 p.m.
 
@@ -78,12 +82,13 @@ date: 2026-12-24T19:06:56.963Z
 
 🧭 Apple Maps: [https://maps.apple.com/?daddr=Bryant+Park+New+York+NY](https://maps.apple.com/?daddr=Bryant+Park+New+York+NY)
 
-**3. Christmas Spectacular Starring the Radio City**
+**3. Christmas Spectacular Starring the Radio City Rockettes — Midtown, Manhattan**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img2-radio_city.jpg" alt="radio city" title="radio city" class="lh-fluid-img">
 </figure></div>
-**Rockettes — Midtown, Manhattan**
+
+****
 
 • Performances run through Jan. 4, 2027; ticketed, with dates and times on the official calendar.
 
@@ -107,19 +112,19 @@ date: 2026-12-24T19:06:56.963Z
 
 🧭 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Wollman+Rink+830+Fifth+Avenue+New+York+NY](https://www.google.com/maps/dir/?api=1&destination=Wollman+Rink+830+Fifth+Avenue+New+York+NY)
 
-🧭 Apple Maps: [https://maps.apple.com/?daddr=+WollmanRink](https://maps.apple.com/?daddr=Wollman+Rink+830+Fifth+Avenue+New+York+NY)
+🧭 Apple Maps: [https://maps.apple.com/?daddr=+Wollman+Rink](https://maps.apple.com/?daddr=Wollman+Rink+830+Fifth+Avenue+New+York+NY)+830+Fifth+Avenue+New+York+NY
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img3-wollman.jpg" alt="wollman" title="wollman" class="lh-fluid-img">
 </figure></div>
-[+830+Fifth+Avenue+New+York+NY](https://maps.apple.com/?daddr=Wollman+Rink+830+Fifth+Avenue+New+York+NY)
 
-**5. Columbus**
+**5. Columbus Circle Holiday Market — Upper West Side, Manhattan**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img4-columbus_circle.jpg" alt="columbus circle" title="columbus circle" class="lh-fluid-img">
 </figure></div>
-**Circle Holiday Market — Upper West Side, Manhattan**
+
+****
 
 • Dec. 1–31, 2026; Mon.–Sat. 11 a.m.–8 p.m., Sun. 11 a.m.–7 p.m.; Christmas Eve 11 a.m.–4 p.m.; closed Christmas Day.
 
@@ -135,12 +140,13 @@ date: 2026-12-24T19:06:56.963Z
 
 **BROOKLYN & BRONX**
 
-**6. Lightscape**
+**6. Lightscape at Brooklyn Botanic Garden — Brooklyn**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img5-lightscape.jpg" alt="lightscape" title="lightscape" class="lh-fluid-img">
 </figure></div>
-**at Brooklyn Botanic Garden — Brooklyn**
+
+****
 
 • Nov. 20, 2026–Jan. 3, 2027, select evenings; timed entry from about 4:15 p.m.
 
@@ -154,12 +160,13 @@ date: 2026-12-24T19:06:56.963Z
 
 🧭 Apple Maps: [https://maps.apple.com/?daddr=Brooklyn+Botanic+Garden+990+Washington+Avenue+Brooklyn+NY](https://maps.apple.com/?daddr=Brooklyn+Botanic+Garden+990+Washington+Avenue+Brooklyn+NY)
 
-**7. Holiday**
+**7. Holiday Train Show at the New York Botanical Garden — Bronx**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img6-nybg_train.jpg" alt="nybg train" title="nybg train" class="lh-fluid-img">
 </figure></div>
-**Train Show at the New York Botanical Garden — Bronx**
+
+****
 
 • Nov. 14, 2026–Jan. 10, 2027; timed All-Garden Pass ticket required.
 
@@ -175,15 +182,17 @@ date: 2026-12-24T19:06:56.963Z
 
 **NEW YEAR’S EVE**
 
-**8. Times**
+**8. Times Square New Year’s Eve Ball Drop — Midtown, Manhattan**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img7-times_square.jpg" alt="times square" title="times square" class="lh-fluid-img">
 </figure></div>
-**Square**
+
+****
 
 <div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/aIsDH0iJunY" title="YouTube video" allowfullscreen></iframe></div></div>
-**New Year’s Eve Ball Drop — Midtown, Manhattan**
+
+****
 
 • Dec. 31, 2026, with the ball drop at midnight; public viewing areas are free, first come.
 
@@ -213,12 +222,13 @@ date: 2026-12-24T19:06:56.963Z
 
 🧭 Apple Maps: [https://maps.apple.com/?daddr=Turtle+Back+Zoo+560+Northfield+Avenue+West+Orange+NJ](https://maps.apple.com/?daddr=Turtle+Back+Zoo+560+Northfield+Avenue+West+Orange+NJ)
 
-**10. Magic**
+**10. Magic of Lights at Jones Beach — Wantagh, Long Island**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img8-magic_of_lights.jpg" alt="magic of lights" title="magic of lights" class="lh-fluid-img">
 </figure></div>
-**of Lights at Jones Beach — Wantagh, Long Island**
+
+****
 
 • Drive-through show Nov. 20, 2026–Jan. 3, 2027; Sun.–Thu. 5–10 p.m., Fri.–Sat. 5–11 p.m.
 
@@ -232,12 +242,13 @@ date: 2026-12-24T19:06:56.963Z
 
 🧭 Apple Maps: [https://maps.apple.com/?daddr=Magic+of+Lights+Jones+Beach+350+Bay+Parkway+Wantagh+NY](https://maps.apple.com/?daddr=Magic+of+Lights+Jones+Beach+350+Bay+Parkway+Wantagh+NY)
 
-**11. Grand**
+**11. Grand Holiday Illumination at Untermyer Gardens — Yonkers, Westchester**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798139214080-sec0-img9-untermyer.jpg" alt="untermyer" title="untermyer" class="lh-fluid-img">
 </figure></div>
-**Holiday Illumination at Untermyer Gardens — Yonkers, Westchester**
+
+****
 
 • Dec. 11, 2026–Jan. 3, 2027, daily 4:30–8 p.m.; free, no tickets needed.
 
@@ -257,11 +268,11 @@ date: 2026-12-24T19:06:56.963Z
 
 • Dress warmly for outdoor lights, markets and skating.
 
-• Last checked: Dec. 24, 2026
+### • Last checked: Dec. 24, 2026
 
-X QUICK
+### QUICK PICKS
 
-• Best classic tree: Rockefeller Center
+### • Best classic tree: Rockefeller Center
 
 • Best market and rink together: Bryant Park Winter Village
 
