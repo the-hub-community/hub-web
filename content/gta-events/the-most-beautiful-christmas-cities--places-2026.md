@@ -18,16 +18,12 @@ submission_id: "update-my1xrdl0-1l425nxi"
 last_checked: "2026-12-24"
 
 date: 2026-12-24T19:09:41.299Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "The Most Beautiful Christmas Cities & Places 2026"
 ---
 
-# The Most Beautiful Christmas Cities & Places 2026
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Last checked: Dec 24, 2026. The most beautiful Christmas cities and lights places in Canada and the USA for the 2026 holiday season. Check each official link before you go.
 
 ## CANADA
@@ -65,10 +61,3 @@ Last checked: Dec 24, 2026. The most beautiful Christmas cities and lights place
 
 - Niagara Falls Winter Festival of Lights — Nov 14, 2026–Jan 10, 2027 — already on HubCollective: [https://hubcollective.ca/content/gta-events/niagara-falls-winter-festival-of-lights-202627](https://hubcollective.ca/content/gta-events/niagara-falls-winter-festival-of-lights-202627)
 - Distillery Winter Village, Toronto — Nov 12, 2026–Jan 3, 2027 — already on the GTA Events page: [https://hubcollective.ca/content/gta-events/](https://hubcollective.ca/content/gta-events/) Ended as of Dec 24, 2026: Quebec City German Christmas Market (ended Dec 23), Ottawa Christmas Market (ended Dec 20), and Banff Christmas Market (ended Dec 13) — these are now past, not current.
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
