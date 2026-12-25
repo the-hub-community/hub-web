@@ -96,6 +96,12 @@
 .content-card > .wiki-render { padding-inline: clamp(16px, 4vw, 36px) !important; }
 .wiki-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .wiki-header__copy { min-width: 0; }
+.wiki-header__copy h1 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
 .wiki-header__actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 8px; }
 .wiki-header__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .wiki-header__actions > .btn-edit-action { flex: 0 0 auto; }
@@ -167,6 +173,11 @@
   .composer-intent i { width: 30px; height: 30px; }
   .community-retention-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .community-retention-footer button { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1100px) {
+  .wiki-header { flex-direction: column; }
+  .wiki-header__actions { align-self: flex-start; }
 }
 
 @media (max-width: 480px) {
