@@ -33,9 +33,11 @@
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
     {% include sidebar.html %}
     <main class="main-content">
+      {% unless page.layout == 'wiki' or page.layout == 'hub' %}
       <div class="community-hub-header" aria-hidden="true">
         <div class="community-hub-header__cover"></div>
       </div>
+      {% endunless %}
       {{ content }}
     </main>
   </div>
