@@ -1411,3 +1411,73 @@ body {
     flex-direction: column;
   }
 }
+
+.wiki-render img,
+.lh-content-body img,
+.thc-preview-card img,
+.wiki-render video,
+.lh-content-body video,
+.thc-preview-card video,
+.wiki-render .lh-video-container,
+.lh-content-body .lh-video-container,
+.thc-preview-card .lh-video-container,
+.wiki-render .wiki-video__frame,
+.lh-content-body .wiki-video__frame,
+.thc-preview-card .wiki-video__frame {
+  border-radius: 14px;
+  transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+}
+
+.wiki-render .wiki-video__frame,
+.lh-content-body .wiki-video__frame,
+.thc-preview-card .wiki-video__frame {
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .wiki-render img:hover,
+  .lh-content-body img:hover,
+  .thc-preview-card img:hover,
+  .wiki-render video:hover,
+  .lh-content-body video:hover,
+  .thc-preview-card video:hover {
+    filter: drop-shadow(0 0 10px rgba(53, 86, 142, 0.42));
+  }
+
+  .wiki-render .lh-video-container:hover,
+  .lh-content-body .lh-video-container:hover,
+  .thc-preview-card .lh-video-container:hover,
+  .wiki-render .wiki-video__frame:hover,
+  .lh-content-body .wiki-video__frame:hover,
+  .thc-preview-card .wiki-video__frame:hover {
+    box-shadow: 0 0 0 1px rgba(53, 86, 142, 0.28), 0 0 20px rgba(53, 86, 142, 0.32);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wiki-render img:hover,
+  .lh-content-body img:hover,
+  .thc-preview-card img:hover,
+  .wiki-render video:hover,
+  .lh-content-body video:hover,
+  .thc-preview-card video:hover {
+    transform: translateY(-2px) scale(1.01);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiki-render img,
+  .lh-content-body img,
+  .thc-preview-card img,
+  .wiki-render video,
+  .lh-content-body video,
+  .thc-preview-card video,
+  .wiki-render .lh-video-container,
+  .lh-content-body .lh-video-container,
+  .thc-preview-card .lh-video-container,
+  .wiki-render .wiki-video__frame,
+  .lh-content-body .wiki-video__frame,
+  .thc-preview-card .wiki-video__frame {
+    transition: none;
+  }
+}

@@ -20,8 +20,6 @@ last_checked: "2026-12-22"
 date: 2026-12-22T20:16:49.687Z
 ---
 
-# Faridabad Students: Spelling Bee and Olympiad Competitions 2027 — Dates and How to Enter
-
 <div class="lh-content-body">
 
 <div class="lh-section">

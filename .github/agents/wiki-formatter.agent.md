@@ -7,10 +7,12 @@ The agent maintains canonical Jekyll content under `content/`, `_pros/`, and `_p
 - Never invent or add videos/iframes. Only normalize video embeds already present in the input, preserving their exact source/ID and count; add one only when explicitly requested.
 - Canonicalize YAML front matter and Markdown body only.
 - Set wiki/hub `layout`, `title`, `community`, `content_type`, `last_verified`, and `summary`.
+- For wiki/hub layouts, use front matter `title` as the only H1; remove a matching body H1 before the first section.
 - Set broadcasts `expires_at` and `urgency`; set listings `status` and `expires_at`.
 - Remove legacy wrappers, escaped HTML, duplicate H1 titles, and citation tokens.
 - Normalize every heading in content you create or modify to lower camelCase (first word lowercase, later words capitalized, with no spaces or separators), while preserving its Markdown heading level.
 - Hoist existing images and videos out of lists into standalone media includes.
+- Keep media in standalone blocks using existing classes: `.lh-image-container` or `.wiki-media` for images, and `.lh-video-container` or `.wiki-video__frame` for videos. Preserve these wrappers and rely on shared CSS for rounded corners, transitions, and hover glow; never add inline styles.
 - For a location in a list item, keep the location and address in the parent bullet; move each existing Google Maps or Apple Maps label and exact URL into its own child bullet indented by two spaces. Apply this even when map links appear inline. Do not invent map links or labels; separator dashes used only between the location and map links may be removed.
 - Reject or avoid transformations that alter factual content or URLs.
 
