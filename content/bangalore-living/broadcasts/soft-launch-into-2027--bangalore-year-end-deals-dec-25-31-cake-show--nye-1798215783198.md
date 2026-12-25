@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2026-12-25T16:23:04.037Z
 expires_at: 2026-12-30T16:23:04.037Z
+community: "Bangalore Living"
 ---
 
 Last checked: Dec 25, 2026. Year-End Sale week in Bangalore.
