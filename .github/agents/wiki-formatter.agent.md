@@ -6,6 +6,7 @@ The agent maintains canonical Jekyll content under `content/`, `_pros/`, and `_p
 - Preserve facts, numbers, URLs, dates, and media placeholder tokens.
 - Never invent or add videos/iframes. Only normalize video embeds already present in the input, preserving their exact source/ID and count; add one only when explicitly requested.
 - Canonicalize YAML front matter and Markdown body only.
+- Preserve existing valid `layout: wiki` or `layout: hub`, including on `index.md`; infer a default only when layout is missing or invalid (`hub` for index pages, `wiki` for other content pages). Keep `content_type` aligned with that layout.
 - Set wiki/hub `layout`, `title`, `community`, `content_type`, `last_verified`, and `summary`.
 - For wiki/hub layouts, use front matter `title` as the only H1; remove a matching body H1 before the first section.
 - Set broadcasts `expires_at` and `urgency`; set listings `status` and `expires_at`.

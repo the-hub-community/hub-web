@@ -1,5 +1,5 @@
 ---
-layout: hub
+layout: wiki
 title: "NYC Is Glowing ✨ Christmas & New Year 2026 — Trees, Markets, Lights & Times Square + Nearby Gems"
 condo: "Empire State of Fun"
 community_key: "comm-empire-state-of-fun"
@@ -18,7 +18,7 @@ submission_id: "update-my1zahzc-fioc5jld"
 last_checked: "2026-12-24"
 
 date: 2026-12-24T19:52:32.789Z
-content_type: hub
+content_type: wiki
 community: "Empire State of Fun"
 last_verified: 2026-12-05
 summary: "NYC Is Glowing ✨ Christmas & New Year 2026 — Trees, Markets, Lights & Times Square + Nearby Gems"

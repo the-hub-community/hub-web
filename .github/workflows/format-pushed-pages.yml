@@ -42,6 +42,8 @@ jobs:
         with:
           node-version: "24"
       - run: npm ci
+      - name: Test formatter layout preservation
+        run: node --test scripts/format-wiki-pages.test.mjs
       - name: Detect changed content files
         id: changed
         shell: bash

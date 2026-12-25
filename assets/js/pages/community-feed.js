@@ -185,7 +185,8 @@
 
   function normalizeSeedPost(post) {
     const source = decodeText(post.source);
-    const imageFromSource = source.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1];
+    const imageFromSource = source.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1] ||
+      source.match(/{%\s*include\s+media-figure\.html\b[^%]*?\bsrc=["']([^"']+)["'][^%]*%}/i)?.[1];
     const rawStatus = String(post.status || "").toLowerCase();
     const title = decodeText(post.title);
     const topic = `${title} ${readableText(post.summary)}`.toLowerCase();

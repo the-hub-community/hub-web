@@ -238,8 +238,11 @@ for (const file of files) {
         fm = unquotedYamlSet(fm, "layout", "broadcast");
         fm = yamlSet(fm, "community", fm.match(/^condo:\s*(.+)$/m)?.[1]?.replace(/["']/g, "") || "General");
       } else if (rel.endsWith(".md") && !fm.includes("layout: listing")) {
-        fm = unquotedYamlSet(fm, "layout", isIndex ? "hub" : "wiki");
-        fm = unquotedYamlSet(fm, "content_type", isIndex ? "hub" : "wiki");
+        const contentLayout = ["hub", "wiki"].includes(currentLayout)
+          ? currentLayout
+          : isIndex ? "hub" : "wiki";
+        fm = unquotedYamlSet(fm, "layout", contentLayout);
+        fm = unquotedYamlSet(fm, "content_type", contentLayout);
         fm = yamlSet(fm, "community", fm.match(/^condo:\s*(.+)$/m)?.[1]?.replace(/["']/g, "") || "General");
         fm = unquotedYamlSet(fm, "last_verified", "2026-12-05");
         if (!/^summary:/m.test(fm)) {
