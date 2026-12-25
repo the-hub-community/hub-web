@@ -4,7 +4,7 @@ title: "GTA Cheap Eats Near Winter Events"
 condo: "gta-events"
 community_key: "comm-gta-events"
 page_key: "page-mwe1wdeq-d7gn1idx"
-submission_id: "update-mxhlvp7t-bfbw3k38"
+submission_id: "update-my36pp2p-tx6m6a1e"
 
 
 
@@ -15,16 +15,16 @@ submission_id: "update-mxhlvp7t-bfbw3k38"
 
 
 
+last_checked: "2026-12-25"
 
-
-date: 2026-12-10T13:41:45.401Z
+date: 2026-12-25T16:08:06.128Z
 content_type: wiki
 community: "gta-events"
 last_verified: 2026-12-05
 summary: "GTA Cheap Eats Near Winter Events"
 ---
 
-This page shares options to eat near winter events in the GTA. Last checked: Dec 9, 2026.
+This page shares options to eat near winter events in the GTA. Last checked: Dec 25, 2026.
 
 ## Machida Shoten Japanese ramen on College Street.
 
@@ -64,6 +64,14 @@ Source: [https://www.instagram.com/reel/DgcrKUZRgbu/](https://www.instagram.com/
 
 Source: [https://www.instagram.com/reel/DgsEBn5muFx/](https://www.instagram.com/reel/DgsEBn5muFx/)
 
+Latest:  The Gala Affair Menu runs Dec 24-25 and Dec 30-31, 2026 only; Dec 30-31 is upcoming. Items: Truffle Malai Chicken Tikka $21.99, Bang Bang Rock Shrimp $23.99, Peri Peri Lamb Chop $35.00, OG Butter Chicken $22.99.
+
+Source: [https://www.mobarestaurant.com/](https://www.mobarestaurant.com/)
+
+Latest: Weekend lunch Saturday and Sunday, 12:00-3:00 PM, at 869 Dundas St W, Toronto.
+
+Source: [https://www.instagram.com/mobarestaurant_toronto/p/DhF_nzoSdnj/](https://www.instagram.com/mobarestaurant_toronto/p/DhF_nzoSdnj/)
+
 Five-course tasting menu available with a 48-hour advance reservation.
 
 Source: [https://www.opentable.com/r/moba-toronto](https://www.opentable.com/r/moba-toronto)
@@ -76,8 +84,6 @@ Source: [https://www.opentable.com/r/moba-toronto](https://www.opentable.com/r/m
 
 **Map:** Apple Maps directions: [https://maps.apple.com/?daddr=MOBA%20Restaurant%2C%20869%20Dundas%20St%20W%2C%20Toronto%2C%20ON%20M6J%201V6](https://maps.apple.com/?daddr=MOBA%20Restaurant%2C%20869%20Dundas%20St%20W%2C%20Toronto%2C%20ON%20M6J%201V6)
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796910103839-sec0-img0-moba_gucchi.jpg" alt="moba gucchi" %}
-
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796910103839-sec0-img1-moba_interior.jpg" alt="moba interior" %}
-
 ## 1 of 2
+
+## 1 of  2

@@ -14,6 +14,10 @@ layout: default
 {% endif %}
 {% assign wiki_page_id = page.page_key | default: page.submission_id | default: fallback_page_id %}
 
+<section class="community-hub-header" aria-label="Community banner">
+  <div class="community-hub-header__cover" aria-hidden="true"></div>
+</section>
+
 <article class="wiki-page wiki-render" data-content-type="wiki">
   <header class="wiki-header">
     <div class="wiki-header__copy">

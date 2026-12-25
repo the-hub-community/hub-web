@@ -31,7 +31,7 @@ sitemap: false
       </div>
       <h1 class="page-hero__title">Share with your Community</h1>
       <p class="page-hero__subtitle">
-        Post a helpful update, lasting resource, broadcast, or listing. Your submission will be <span data-i18n="trust_safety.reviewed_by_volunteers">reviewed by community moderators before it goes live</span>
+        Start a discussion, share a helpful resource, send a civic broadcast, or post a listing. Your submission will be <span data-i18n="trust_safety.reviewed_by_volunteers">reviewed by community moderators before it goes live</span>
         <a href="{{ site.baseurl }}/privacy.html" data-i18n="trust_safety.how_review_works">How review works</a>.
       </p>
     </div>
@@ -55,11 +55,34 @@ sitemap: false
       <section class="submit-panel active" data-panel="1">
         <h2 class="submit-panel__title">What do you want to share?</h2>
         <div class="composer-intent-grid" role="radiogroup" aria-label="Post type">
-          <label class="composer-intent"><input type="radio" name="intent" value="broadcast"><i class="fa-solid fa-bullhorn"></i><strong>Broadcast / Alert</strong><span>Urgent or scheduled notice</span></label>
+          <label class="composer-intent"><input type="radio" name="intent" value="discussion"><i class="fa-solid fa-comments"></i><strong>Discussion</strong><span>Start a neighbor conversation</span></label>
+          <label class="composer-intent"><input type="radio" name="intent" value="broadcast"><i class="fa-solid fa-bullhorn"></i><strong>Civic Broadcast</strong><span>Community notice or urgent civic alert</span></label>
           <label class="composer-intent"><input type="radio" name="intent" value="community" checked><i class="fa-solid fa-book-open"></i><strong>Community Info</strong><span>Helpful long-term resource</span></label>
           <label class="composer-intent"><input type="radio" name="intent" value="review"><i class="fa-solid fa-star"></i><strong>Review</strong><span>Review a place, service, product, or experience</span></label>
           <label class="composer-intent"><input type="radio" name="intent" value="notification"><i class="fa-solid fa-bell"></i><strong>Notification / Update</strong><span>Routine community change</span></label>
           <label class="composer-intent"><input type="radio" name="intent" value="listing"><i class="fa-solid fa-tag"></i><strong>Marketplace Listing</strong><span>Sell, give away, rent, or request</span></label>
+        </div>
+        <div id="broadcastSettings" class="form-group" hidden>
+          <label for="thcBroadcastCategory">Civic category</label>
+          <select id="thcBroadcastCategory" class="modern-input" name="notice_category">
+            <option value="other">Community</option>
+            <option value="transit">Transit</option>
+            <option value="utilities">Utilities</option>
+            <option value="weather">Weather</option>
+            <option value="safety">Safety</option>
+            <option value="event">Event</option>
+          </select>
+          <label for="thcBroadcastUrgency">Urgency level</label>
+          <select id="thcBroadcastUrgency" class="modern-input" name="alert_type">
+            <option value="medium" selected>Community Notice</option>
+            <option value="urgent">Urgent Civic Alert</option>
+          </select>
+          <div id="thcBroadcastExpiryGroup" hidden>
+            <label for="thcBroadcastExpiry">Urgent alert expiry (your local time)</label>
+            <input id="thcBroadcastExpiry" class="modern-input" type="datetime-local" name="pinned_until_utc" aria-describedby="thcBroadcastExpiryHint">
+            <small id="thcBroadcastExpiryHint" class="form-hint">Urgent alerts require Transit, Utilities, Weather, or Safety and a future expiry. Expiry is stored in UTC.</small>
+          </div>
+          <p id="thcBroadcastError" class="submission-error-inline" role="alert" hidden></p>
         </div>
         <div id="reviewScopeGroup" class="form-group" hidden>
           <label for="thcReviewScope">Review scope</label>
@@ -313,15 +336,29 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('reviewCategoryGroup')?.toggleAttribute('hidden', !isReview);
     syncReviewCommunityAssociation();
   }
+  function syncBroadcastFields() {
+    const selectedIntent = document.querySelector('input[name="intent"]:checked')?.value || 'community';
+    const settings = document.getElementById('broadcastSettings');
+    const isBroadcast = selectedIntent === 'broadcast';
+    settings?.toggleAttribute('hidden', !isBroadcast);
+    const expiryGroup = document.getElementById('thcBroadcastExpiryGroup');
+    const expiryInput = document.getElementById('thcBroadcastExpiry');
+    const requiresExpiry = isBroadcast && document.getElementById('thcBroadcastUrgency')?.value === 'urgent';
+    expiryGroup?.toggleAttribute('hidden', !requiresExpiry);
+    if (expiryInput) expiryInput.required = requiresExpiry;
+  }
   document.querySelectorAll('.composer-intent input').forEach((radio) => {
     radio.addEventListener('change', () => {
       const hiddenType = document.querySelector('input[name="type"]');
-      if (hiddenType) hiddenType.value = radio.value;
+      if (hiddenType) hiddenType.value = radio.value === 'discussion' ? 'update' : radio.value;
       syncReviewBuilder();
+      syncBroadcastFields();
     });
   });
+  document.getElementById('thcBroadcastUrgency')?.addEventListener('change', syncBroadcastFields);
   document.getElementById('thcReviewScope')?.addEventListener('change', syncReviewCommunityAssociation);
   syncReviewBuilder();
+  syncBroadcastFields();
   const select = document.getElementById('thcCommunitySelect');
   const newGroup = document.getElementById('newCommunityGroup');
   const newCommunityInput = document.getElementById('thcNewCommunity');
@@ -733,6 +770,35 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       const selectedIntent = form.querySelector('input[name="intent"]:checked')?.value || 'community';
       const isReview = selectedIntent === 'review';
+      const broadcastError = document.getElementById('thcBroadcastError');
+      if (broadcastError) {
+        broadcastError.hidden = true;
+        broadcastError.textContent = '';
+      }
+      if (selectedIntent === 'broadcast') {
+        const category = document.getElementById('thcBroadcastCategory')?.value || 'other';
+        const urgency = document.getElementById('thcBroadcastUrgency')?.value || 'medium';
+        const expiryValue = document.getElementById('thcBroadcastExpiry')?.value || '';
+        const expiry = expiryValue ? new Date(expiryValue) : null;
+        if (urgency === 'urgent' && !['transit', 'utilities', 'weather', 'safety'].includes(category)) {
+          if (broadcastError) {
+            broadcastError.textContent = 'Urgent Civic Alerts require a Transit, Utilities, Weather, or Safety category.';
+            broadcastError.hidden = false;
+          }
+          showStep('1');
+          document.getElementById('thcBroadcastCategory')?.focus();
+          return;
+        }
+        if (urgency === 'urgent' && (!expiry || !Number.isFinite(expiry.getTime()) || expiry.getTime() <= Date.now())) {
+          if (broadcastError) {
+            broadcastError.textContent = 'Choose a future expiry time for this urgent alert.';
+            broadcastError.hidden = false;
+          }
+          showStep('1');
+          document.getElementById('thcBroadcastExpiry')?.focus();
+          return;
+        }
+      }
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalBtnHtml = submitBtn.innerHTML;
       const editorArea = document.querySelector('.editor-area');
@@ -777,6 +843,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         const submissionTypes = {
           community: 'wiki',
+          discussion: 'update',
           review: 'wiki',
           broadcast: 'broadcast',
           notification: 'notification',
@@ -785,6 +852,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!submissionType) throw new Error('Choose a valid post type.');
         const successPageTypes = {
           wiki: 'community',
+          update: 'community',
           broadcast: 'broadcast',
           notification: 'notification',
         };
@@ -797,6 +865,12 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('tags', document.getElementById('thcTags').value.trim());
         formData.append('last_checked', document.getElementById('thcLastChecked').value);
         formData.append('valid_until', document.getElementById('thcValidUntil').value);
+        if (selectedIntent === 'broadcast') {
+          const expiryValue = document.getElementById('thcBroadcastExpiry')?.value || '';
+          formData.append('notice_category', document.getElementById('thcBroadcastCategory')?.value || 'other');
+          formData.append('alert_type', document.getElementById('thcBroadcastUrgency')?.value || 'medium');
+          if (expiryValue) formData.append('pinned_until_utc', new Date(expiryValue).toISOString());
+        }
         
         const reviewScope = document.getElementById('thcReviewScope')?.value || 'standalone';
         let condo = selectedIntent === 'review' && reviewScope === 'standalone'
@@ -882,6 +956,7 @@ document.addEventListener('DOMContentLoaded', function () {
           })) : [],
         }];
         formData.append('sections_json', JSON.stringify(sectionsPayload));
+        if (selectedIntent === 'broadcast') formData.append('content', markdownContent);
         formData.append('section_count', '1');
 
         const imageMeta = [];
