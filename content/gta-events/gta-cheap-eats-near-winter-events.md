@@ -18,16 +18,12 @@ submission_id: "update-my36pp2p-tx6m6a1e"
 last_checked: "2026-12-25"
 
 date: 2026-12-25T16:08:06.128Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "GTA Cheap Eats Near Winter Events"
 ---
 
-# GTA Cheap Eats Near Winter Events
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 This page shares options to eat near winter events in the GTA. Last checked: Dec 25, 2026.
 
 ## Machida Shoten Japanese ramen on College Street.
@@ -88,13 +84,6 @@ Source: [https://www.opentable.com/r/moba-toronto](https://www.opentable.com/r/m
 
 **Map:** Apple Maps directions: [https://maps.apple.com/?daddr=MOBA%20Restaurant%2C%20869%20Dundas%20St%20W%2C%20Toronto%2C%20ON%20M6J%201V6](https://maps.apple.com/?daddr=MOBA%20Restaurant%2C%20869%20Dundas%20St%20W%2C%20Toronto%2C%20ON%20M6J%201V6)
 
-**1 of 2**
+## 1 of 2
 
 ## 1 of  2
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
