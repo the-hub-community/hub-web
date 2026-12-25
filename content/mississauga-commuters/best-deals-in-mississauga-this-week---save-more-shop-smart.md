@@ -1,10 +1,10 @@
 ---
 layout: wiki
-title: "Best Deals in Mississauga This Week - Save More, Shop Smart"
+title: "Steals Before the Snow Melts ❄️ Mississauga Boxing Day Dec 26, 2026 Deals & Mall Hours"
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-mwefwfvj-0c6qbf7z"
-submission_id: "update-mxt75voh-46xh186x"
+submission_id: "update-my371jqr-0pjhgfuz"
 
 
 
@@ -15,12 +15,12 @@ submission_id: "update-mxt75voh-46xh186x"
 
 
 
-last_checked: "2026-12-18"
+last_checked: "2026-12-25"
 
-date: 2026-12-18T16:23:00.415Z
+date: 2026-12-25T16:17:20.009Z
 ---
 
-# Best Deals in Mississauga This Week - Save More, Shop Smart
+# Steals Before the Snow Melts ❄️ Mississauga Boxing Day Dec 26, 2026 Deals & Mall Hours
 
 <div class="lh-content-body">
 
@@ -28,143 +28,177 @@ date: 2026-12-18T16:23:00.415Z
 
 
 <div class="lh-text">
-# Best Deals in Mississauga This Week - Save More, Shop Smart
+# Last checked: Dec 25, 2026. Boxing Day is Sat Dec 26, 2026. Most malls are closed Dec 25.
 
-Last checked: Dec 18, 2026. Christmas and Boxing Day build-up deals this week. Boxing Day sales start Dec 24 at Best Buy.
+TOP PICKS: Samsung The Frame 65-inch TV Save $700 (41% off) at Best Buy ends Dec 28 — Beats Studio Pro Save $270 (57% off) ends Dec 31 — Mark's extra 25% off Dec 26-28
 
-TOP PICKS: HP OmniBook 3 16-inch Save $400 at Costco ends Dec 20 — Beats Studio Pro $199.99 Save $270 at Best Buy ends Dec 21 — **Loblaws fresh turkey $2.49/lb Dec 17-24**
-
-****
-
-Information only. Updated Fri Dec 18, 2026. Check the store link before you shop. Prices in CAD before tax.
-
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img0-mississauga_sale.gif" alt="mississauga sale" title="mississauga sale" class="lh-fluid-img">
-</figure></div>
+Information only. Check the store link before you shop. Prices in CAD before tax.
 
 **GROCERIES**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img1-groceries.jpg" alt="groceries" title="groceries" class="lh-fluid-img">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img0-groceries.jpg" alt="groceries" title="groceries" class="lh-fluid-img">
 </figure></div>
-• Loblaws — Fresh Grade A turkey $2.49/lb, pork tenderloin $4/lb save 46%, Cook's ham $2.99/lb, Dec 17-24
 
-◦ [https://www.caflyers.ca/loblaws-flyer-christmas-dinner-planning-18-december-2026/](https://www.caflyers.ca/loblaws-flyer-christmas-dinner-planning-18-december-2026/)
+No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Loblaws%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Loblaws%2C%20Mississauga)
+- Coca-Cola or Pepsi 2L $1.69 at No Frills, ends Dec 31, 2026
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Loblaws%2C%20Mississauga](https://maps.apple.com/?daddr=Loblaws%2C%20Mississauga)
+[https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2](https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2)
 
-• No Frills — Sirloin tip roast $6.88/lb save 44%, Atlantic salmon $8.88/lb, potatoes 10 lb $3.99, Dec 17-24
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga+Ontario](https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga+Ontario)
 
-◦ [https://www.caflyers.ca/no-frills-flyer-weekly-deals-15-december-2026/amp/](https://www.caflyers.ca/no-frills-flyer-weekly-deals-15-december-2026/amp/)
+📍 Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario](https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario)
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No%20Frills%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=No%20Frills%2C%20Mississauga)
+- Lay's Potato Chips 177-235g $2.75 at No Frills, ends Dec 31, 2026
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=No%20Frills%2C%20Mississauga](https://maps.apple.com/?daddr=No%20Frills%2C%20Mississauga)
+[https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2](https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2)
 
-• Food Basics — Striploin $8.98/lb, Atlantic salmon $8.98/lb, shrimp ring $4.98 save $4, eggs 12 $2.98, Dec 17-24
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga+Ontario](https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga+Ontario)
 
-◦ [https://www.caflyers.ca/food-basics-flyer](https://www.caflyers.ca/food-basics-flyer)
+📍 Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario](https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario)
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Food%20Basics%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Food%20Basics%2C%20Mississauga)
+- Chapman's Premium Ice Cream 2L $4.99 at No Frills, ends Dec 31, 2026
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Food%20Basics%2C%20Mississauga](https://maps.apple.com/?daddr=Food%20Basics%2C%20Mississauga)
+[https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2](https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga+Ontario](https://www.google.com/maps/dir/?api=1&destination=No+Frills+Mississauga+Ontario)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario](https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario)
 
 **ELECTRONICS**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img2-electronics.jpg" alt="electronics" title="electronics" class="lh-fluid-img">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img1-electronics.jpg" alt="electronics" title="electronics" class="lh-fluid-img">
 </figure></div>
-• Best Buy Boxing Day Sale — Starts Dec 24, doorcrashers Dec 24-27, savings to Jan 7
 
-◦ [https://www.bestbuy.ca/en-ca/collection/boxing-day-sale/blt05b57a86cb1fe4ba](https://www.bestbuy.ca/en-ca/collection/boxing-day-sale/blt05b57a86cb1fe4ba)
+- Samsung The Frame 65-inch QLED TV $999.99, Save $700 (41% off) at Best Buy, ends Dec 28, 2026
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best%20Buy%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best%20Buy%2C%20Mississauga)
+[https://www.bestbuy.ca/en-ca/product/samsung-the-frame-65-ls03he-series-4k-uhd-hdr-qled-144hz-glare-free-art-mode-tizen-smart-tv-qn65ls03hefxzc-2026/19789853](https://www.bestbuy.ca/en-ca/product/samsung-the-frame-65-ls03he-series-4k-uhd-hdr-qled-144hz-glare-free-art-mode-tizen-smart-tv-qn65ls03hefxzc-2026/19789853)
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Best%20Buy%2C%20Mississauga](https://maps.apple.com/?daddr=Best%20Buy%2C%20Mississauga)
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
 
-• Beats Studio Pro headphones $199.99 save $270 at Best Buy (Khaki), ends Dec 21
+📍 Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
 
-◦ [https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327?cmp=knc-s-310255568](https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327?cmp=knc-s-310255568)
+- Beats Studio Pro Headphones $199.99, Save $270 (57% off) at Best Buy, new sale ends Dec 31, 2026
 
-• TCL 75-inch M8LF Mini-LED TV $999.99 save $300 at Best Buy, ends Dec 31
+[https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327](https://www.bestbuy.ca/en-ca/product/beats-by-dr-dre-studio-pro-over-ear-noise-cancelling-bluetooth-headphones-khaki-only-at-best-buy/19979327)
 
-◦ [https://www.bestbuy.ca/en-ca/product/tcl-75-m8lf-series-4k-uhd-hdr-144-hz-dolby-atmos-mini-led-fire-tv-smart-tv-75m8lf-2026-only-at-best-buy/19971271?cmp=knc-s-symbiosys](https://www.bestbuy.ca/en-ca/product/tcl-75-m8lf-series-4k-uhd-hdr-144-hz-dolby-atmos-mini-led-fire-tv-smart-tv-75m8lf-2026-only-at-best-buy/19971271?cmp=knc-s-symbiosys)
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
 
-**LAPTOPS AND TABLETS**
+📍 Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
 
-****
+- Apple iPhone 17 Pro 512GB Unlocked $1,799.99, Save $100 (5% off) at Best Buy, ends Jan 7, 2027
 
-**• HP OmniBook 3 16-inch $1,049.99 save $400 at Costco, ends Dec 20**
+[https://www.bestbuy.ca/en-ca/product/apple-iphone-17-pro-512gb-silver-unlocked/19417085](https://www.bestbuy.ca/en-ca/product/apple-iphone-17-pro-512gb-silver-unlocked/19417085)
 
-**◦ [https://www.costco.ca/o/-/coupons?langId=-24](https://www.costco.ca/o/-/coupons?langId=-24)**
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
 
-**◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Costco%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Costco%2C%20Mississauga)**
+📍 Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
 
-**◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Costco%2C%20Mississauga](https://maps.apple.com/?daddr=Costco%2C%20Mississauga)**
+- Acer Swift Air 14 laptop $699.99, Save $300 (30% off) at Best Buy, ends Dec 31, 2026
 
-**• Apple iPad Air 11-inch 256GB $998.99 save $150 at Costco, ends Dec 20; 13-inch $1,298.99 save $150**
+[https://www.bestbuy.ca/en-ca/product/acer-swift-air-14-14-120hz-laptop-intel-core-5-320-8gb-ram-512gb-ssd-windows-11-sage-green/20122563](https://www.bestbuy.ca/en-ca/product/acer-swift-air-14-14-120hz-laptop-intel-core-5-320-8gb-ram-512gb-ssd-windows-11-sage-green/20122563)
 
-**◦ [https://www.costco.ca/o/-/coupons?langId=-24](https://www.costco.ca/o/-/coupons?langId=-24)**
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
 
 **FASHION**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img3-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img2-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
 </figure></div>
-• Mark's This Is Big Holiday Event — BOGO free sweaters, BOGO 50% off jeans and clothing, up to 60% off, ends Dec 23
 
-◦ [https://discountsdigest.com/ca/mark-s/mark-s-this-is-big-holiday-event-save-up-to-60-4601540/](https://discountsdigest.com/ca/mark-s/mark-s-this-is-big-holiday-event-save-up-to-60-4601540/)
+- Mark's Boxing Week up to 60% off Dec 24-30, extra 25% off Dec 26-28, 2026, conditions on the link
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Mark%27s%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Mark%27s%2C%20Mississauga)
+[https://www.marks.com/en.html](https://www.marks.com/en.html)
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Mark%27s%2C%20Mississauga](https://maps.apple.com/?daddr=Mark%27s%2C%20Mississauga)
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga+Ontario](https://www.google.com/maps/dir/?api=1&destination=Marks+Mississauga+Ontario)
 
-• Old Navy — Up to 75% off storewide, last-minute gifts from $3, Dec 16-25, check the store link
+📍 Apple Maps: [https://maps.apple.com/?daddr=Marks+Mississauga+Ontario](https://maps.apple.com/?daddr=Marks+Mississauga+Ontario)
 
-◦ [https://www.iGive.com/index.cfm/merchantLP/index/vendorid/13768](https://www.iGive.com/index.cfm/merchantLP/index/vendorid/13768)
+- Call It Spring 20% off all boots at Dixie Outlet Mall, 1250 South Service Rd, no end date listed, check in store
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Old%20Navy%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Old%20Navy%2C%20Mississauga)
+[https://dixieoutletmall.com/promotions/call-it-spring-20-off-all-boots](https://dixieoutletmall.com/promotions/call-it-spring-20-off-all-boots)
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Old%20Navy%2C%20Mississauga](https://maps.apple.com/?daddr=Old%20Navy%2C%20Mississauga)
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
+
+- LIDS buy one get one 50% off at Dixie Outlet Mall, no end date listed, check in store
+
+[https://dixieoutletmall.com/promotions/lids-bogo-50-off-6e95f535-1d71-4faf-8eea-f78464c3ca1c](https://dixieoutletmall.com/promotions/lids-bogo-50-off-6e95f535-1d71-4faf-8eea-f78464c3ca1c)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
+
+- La Vie En Rose PJ sets $22.95 each when you buy 3 at Dixie Outlet Mall, no end date listed, check in store
+
+[https://dixieoutletmall.com/promotions/la-vie-en-rose-pj-sets-22-95-each-when-you-buy-3](https://dixieoutletmall.com/promotions/la-vie-en-rose-pj-sets-22-95-each-when-you-buy-3)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
 
 **FOOD**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797610978183-sec0-img4-food.jpg" alt="food" title="food" class="lh-fluid-img">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img3-food.jpg" alt="food" title="food" class="lh-fluid-img">
 </figure></div>
-• McDonald's — Buy a $25 gift card, get a free sandwich coupon, buy until Dec 31, 2026, coupon redeemable Jan 1-Feb 28, 2027
 
-◦ [https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
+- McDonald's buy $25 in gift cards by Dec 31, 2026 and get a free sandwich coupon, redeemable Jan 1-Feb 28, 2027, check details on the link
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonald%27s%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=McDonald%27s%2C%20Mississauga)
+[https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=McDonald%27s%2C%20Mississauga](https://maps.apple.com/?daddr=McDonald%27s%2C%20Mississauga)
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga+Ontario](https://www.google.com/maps/dir/?api=1&destination=McDonalds+Mississauga+Ontario)
 
-• McDonald's Home Alone Meal — 3,000 bonus points for 3 app orders, until Dec 28
+📍 Apple Maps: [https://maps.apple.com/?daddr=McDonalds+Mississauga+Ontario](https://maps.apple.com/?daddr=McDonalds+Mississauga+Ontario)
 
-◦ [https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
+**MALL HOURS - BOXING DAY DEC 26**
 
-**MALL HOURS - CHRISTMAS AND BOXING DAY**
+- Square One, 100 City Centre Dr, Mississauga, Dec 26 8 AM-9 PM, Dec 25 closed
 
-****
+[https://sq1district.com/plan-your-visit](https://sq1district.com/plan-your-visit)
 
-**• Square One, 100 City Centre Drive, Mississauga — Dec 24 9:30 AM-5 PM, Dec 25 closed, Boxing Day Dec 26 8 AM-9 PM, Dec 31 10 AM-6 PM, Jan 1 11 AM-6 PM, confirm before you go**
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Square+One+100+City+Centre+Dr+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Square+One+100+City+Centre+Dr+Mississauga)
 
-**◦ [https://sq1district.com/](https://sq1district.com/)**
+📍 Apple Maps: [https://maps.apple.com/?daddr=Square+One+100+City+Centre+Dr+Mississauga](https://maps.apple.com/?daddr=Square+One+100+City+Centre+Dr+Mississauga)
 
-**◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Square%20One%2C%20100%20City%20Centre%20Drive%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Square%20One%2C%20100%20City%20Centre%20Drive%2C%20Mississauga)**
+- Erin Mills Town Centre, 5100 Erin Mills Pkwy, Mississauga, Dec 26 8 AM-8 PM per in-mall stores, individual stores may vary
 
-**◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Square%20One%2C%20100%20City%20Centre%20Drive%2C%20Mississauga](https://maps.apple.com/?daddr=Square%20One%2C%20100%20City%20Centre%20Drive%2C%20Mississauga)**
+[https://stores.bestbuy.ca/en-ca/on/mississauga/5100-erin-mills-pkwy-unit-e200](https://stores.bestbuy.ca/en-ca/on/mississauga/5100-erin-mills-pkwy-unit-e200)
 
-**• Erin Mills Town Centre, 5100 Erin Mills Parkway, Mississauga — Dec 24 9 AM-6 PM, Dec 25 closed, Boxing Day Dec 26 8 AM-8 PM, Dec 31 9:30 AM-6 PM, Jan 1 closed, confirm before you go**
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Erin+Mills+Town+Centre+5100+Erin+Mills+Pkwy+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Erin+Mills+Town+Centre+5100+Erin+Mills+Pkwy+Mississauga)
 
-**◦ [https://www.tiptop.ca/pages/tip-top-erin-mills-town-centre-mississauga-on](https://www.tiptop.ca/pages/tip-top-erin-mills-town-centre-mississauga-on)**
+📍 Apple Maps: [https://maps.apple.com/?daddr=Erin+Mills+Town+Centre+5100+Erin+Mills+Pkwy+Mississauga](https://maps.apple.com/?daddr=Erin+Mills+Town+Centre+5100+Erin+Mills+Pkwy+Mississauga)
 
-**◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Erin%20Mills%20Town%20Centre%2C%205100%20Erin%20Mills%20Parkway%2C%20Mississauga](https://www.google.com/maps/dir/?api=1&destination=Erin%20Mills%20Town%20Centre%2C%205100%20Erin%20Mills%20Parkway%2C%20Mississauga)**
+- Dixie Outlet Mall, 1250 South Service Rd, Mississauga, Dec 26 9 AM-9 PM per in-mall stores, individual stores may vary
 
-**◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Erin%20Mills%20Town%20Centre%2C%205100%20Erin%20Mills%20Parkway%2C%20Mississauga](https://maps.apple.com/?daddr=Erin%20Mills%20Town%20Centre%2C%205100%20Erin%20Mills%20Parkway%2C%20Mississauga)**
+[https://www.tiptop.ca/pages/tip-top-dixie-outlet-mall-mississauga-on](https://www.tiptop.ca/pages/tip-top-dixie-outlet-mall-mississauga-on)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
+
+**EVENTS**
+
+- New Year's Eve at Celebration Square, 300 City Centre Dr, Thu Dec 31, 8 PM-midnight, free, fireworks, free MiWay 7 PM-4 AM
+
+[https://www.mississauga.ca/city-of-mississauga-news/news/music-fireworks-and-fun-await-at-mississaugas-new-years-eve-celebration/](https://www.mississauga.ca/city-of-mississauga-news/news/music-fireworks-and-fun-await-at-mississaugas-new-years-eve-celebration/)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Celebration+Square+300+City+Centre+Dr+Mississauga](https://www.google.com/maps/dir/?api=1&destination=Celebration+Square+300+City+Centre+Dr+Mississauga)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=Celebration+Square+300+City+Centre+Dr+Mississauga](https://maps.apple.com/?daddr=Celebration+Square+300+City+Centre+Dr+Mississauga)
+
+- Raptors 905 home games, 5500 Rose Cherry Place, Mississauga, Dec 27 7:30 PM, Dec 31 2 PM, Jan 2-3 2 PM, tickets on the link
+
+[https://www.ticketmaster.ca/Raptors-905-tickets/artist/2163974](https://www.ticketmaster.ca/Raptors-905-tickets/artist/2163974)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=5500+Rose+Cherry+Place+Mississauga](https://www.google.com/maps/dir/?api=1&destination=5500+Rose+Cherry+Place+Mississauga)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=5500+Rose+Cherry+Place+Mississauga](https://maps.apple.com/?daddr=5500+Rose+Cherry+Place+Mississauga)
 </div>
 <div class="lh-clear"></div>
 </div>
