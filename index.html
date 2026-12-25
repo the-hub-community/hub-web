@@ -15,6 +15,16 @@ saved_view: false
         <h1 id="workspaceGreetingTitle">One community, worldwide</h1>
         <p id="workspaceGreetingSubtitle">Local civic information, conversations, and upcoming events.</p>
       </div>
+      <svg class="civic-festival-fireworks" viewBox="0 0 160 100" aria-hidden="true" focusable="false">
+        <g class="civic-firework civic-firework--one" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+          <path d="M34 7v8m0 38v8M7 34h8m38 0h8M15 15l6 6m27 27 6 6m0-39-6 6M21 47l-6 6" />
+          <circle cx="34" cy="34" r="12" />
+        </g>
+        <g class="civic-firework civic-firework--two" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+          <path d="M112 29v7m0 32v7M80 61h7m50 0h7M89 38l5 5m36 36 5 5m0-46-5 5M94 79l-5 5" />
+          <circle cx="112" cy="61" r="10" />
+        </g>
+      </svg>
       <label class="civic-scope-switcher">
         <span>Hub scope</span>
         <select id="homeScopeSwitcher" aria-label="Choose community scope">
@@ -31,6 +41,7 @@ saved_view: false
         <label class="civic-city-preference"><span>Filter by city</span>
           <select id="homeCitySelect" aria-label="Filter by city"><option value="">All cities</option></select>
         </label>
+        <a class="civic-feed-jump" href="#feedToolbar">Jump to community feed <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
         <button type="button" class="civic-all-categories" data-clear-category aria-label="Back to all categories" hidden>← Back to categories</button>
       </header>
       <div class="civic-category-grid" id="categoryTiles" aria-live="polite"></div>

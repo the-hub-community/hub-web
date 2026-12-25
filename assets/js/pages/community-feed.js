@@ -831,7 +831,8 @@
   }
 
   function postIsUrgent(post) {
-    if (post.type !== "broadcast" || post.priority !== "Urgent") return false;
+    if (!["broadcast", "notification"].includes(post.type) ||
+      !["urgent", "high", "critical"].includes(String(post.priority || "").toLowerCase())) return false;
     const expiry = new Date(post.pinnedUntilUtc || post.expiresAt || "").getTime();
     return Number.isFinite(expiry) && expiry > Date.now();
   }
@@ -869,7 +870,8 @@
   function matchesTypeFilter(post) {
     if (activeType === "all") return true;
     if (activeType === "broadcast") {
-      return post.type === "broadcast" && post.category !== "events" && post.category !== "deals";
+      return post.type === "notification" ||
+        (post.type === "broadcast" && post.category !== "events" && post.category !== "deals");
     }
     if (activeType === "discussion") return ["update", "guide-update"].includes(post.type);
     if (activeType === "event") return post.category === "events";
@@ -1207,7 +1209,13 @@
       ].join(" ").toLowerCase().includes(query));
     }
     list.sort((a, b) => {
-      if (activeSort === "latest") return lastUpdatedAt(b) - lastUpdatedAt(a);
+      if (activeSort === "latest") {
+        const createdAtDifference = new Date(b.createdAt || b.date).getTime() -
+          new Date(a.createdAt || a.date).getTime();
+        return Number.isFinite(createdAtDifference) && createdAtDifference !== 0
+          ? createdAtDifference
+          : lastUpdatedAt(b) - lastUpdatedAt(a);
+      }
       if (activeSort === "urgent") {
         return Number(isPostInUserCity(b)) - Number(isPostInUserCity(a)) ||
           Number(postIsUrgent(b)) - Number(postIsUrgent(a)) ||
@@ -1373,7 +1381,8 @@
 
   function metadataText(post) {
     const typeLabel = {
-      broadcast: post.priority === "Urgent" ? "Urgent Civic Alert" : "Community Notice",
+      broadcast: postIsUrgent(post) ? "Urgent Civic Alert" : "Community Notice",
+      notification: postIsUrgent(post) ? "Urgent Community Notice" : "Community Notice",
       listing: "Listing",
       evergreen: "Wiki Guide",
       wiki: "Wiki Guide",
@@ -1416,7 +1425,7 @@
     return `<article class="civic-card civic-card--${escapeHtml(post.type)}">
       ${listingMedia}
       <div class="civic-card__body">
-        <div class="civic-card__meta">        ${post.type === "broadcast" && post.priority === "Urgent" ? '<span class="civic-urgent"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Urgent</span></span>' : ""}
+        <div class="civic-card__meta">        ${postIsUrgent(post) ? '<span class="civic-urgent"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Urgent</span></span>' : ""}
           ${metadata(post)}
         </div>
         <h2><button type="button" data-open-post="${escapeHtml(post.id)}">${escapeHtml(post.title)}</button></h2>
@@ -1636,9 +1645,12 @@
     el.hidden = !pinned;
     if (!pinned) return;
     const expiresAt = exactTime(pinned.pinnedUntilUtc || pinned.expiresAt);
+    const pinnedLabel = pinned.type === "notification"
+      ? "Urgent Community Notice"
+      : "Urgent Civic Alert";
     el.innerHTML = `
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-      <div><strong>Urgent Civic Alert</strong>
+      <div><strong>${pinnedLabel}</strong>
       <span>${escapeHtml(pinned.title)} · ${escapeHtml(pinned.hub)} · Expires ${escapeHtml(expiresAt)}</span></div>
       <button type="button" data-open-post="${escapeHtml(pinned.id)}">Read alert</button>`;
   }
@@ -1707,7 +1719,8 @@
       const pageDocument = new DOMParser().parseFromString(await response.text(), "text/html");
       const pageContent =
         pageDocument.querySelector("main.main-content .wiki-page.wiki-render") ||
-        pageDocument.querySelector("main.main-content .broadcast-page__body");
+        pageDocument.querySelector("main.main-content .broadcast-page__body") ||
+        pageDocument.querySelector(".notification-card");
       if (!pageContent) throw new Error("Community page content was not found.");
       if (page.dataset.postId !== post.id || page.hidden) return;
 
@@ -1720,6 +1733,7 @@
 
       const preparePageElement = (element) => {
         element.querySelectorAll("script, style, object, embed").forEach((child) => child.remove());
+        element.querySelectorAll(".page-share-bottom").forEach((share) => share.remove());
         element.querySelectorAll("iframe").forEach((frame) => {
           try {
             const url = new URL(frame.getAttribute("src") || "", pageUrl);
@@ -2244,14 +2258,14 @@
     });
     document.getElementById("homeScopeSwitcher").addEventListener("change", (event) => {
       activeHub = event.target.value;
-      activeSort = activeHub === "all" ? "latest" : "forYou";
+      activeSort = "latest";
       updateHubBanner();
       render();
     });
     document.getElementById("mobileHubSwitcher").addEventListener("change", (event) => {
       if (!event.target.matches("#mobileHubSelect")) return;
       activeHub = event.target.value;
-      activeSort = activeHub === "all" ? "latest" : "forYou";
+      activeSort = "latest";
       updateHubBanner();
       render();
     });
@@ -2657,7 +2671,7 @@
       event.preventDefault();
       activeHub = hubSelect.value;
       activeType = interestSelect.value;
-      activeSort = activeHub === "all" ? "latest" : "forYou";
+      activeSort = "latest";
       markOnboardingSeen();
       updateHubBanner();
       render();
