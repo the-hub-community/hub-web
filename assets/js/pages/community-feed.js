@@ -177,7 +177,12 @@
     const endMonth = match[3] || match[1];
     const endDay = Number(match[4] || match[2]);
     const createdYear = new Date(post.createdAt).getFullYear();
-    const year = Number(match[5]) || (Number.isFinite(createdYear) ? createdYear : new Date().getFullYear());
+    let year = Number(match[5]) || (Number.isFinite(createdYear) ? createdYear : new Date().getFullYear());
+    if (!match[5]) {
+      const startMonthIndex = new Date(`${match[1]} 1, ${year}`).getMonth();
+      const endMonthIndex = new Date(`${endMonth} 1, ${year}`).getMonth();
+      if (endMonthIndex < startMonthIndex) year += 1;
+    }
     const date = new Date(`${endMonth} ${endDay}, ${year} 23:59:59`);
     const timestamp = date.getTime();
     return Number.isFinite(timestamp) ? timestamp : null;
