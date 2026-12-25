@@ -50,7 +50,7 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 
 **Venue:** **Phoenix Mall of Asia** — Oct–Dec 2026
 
-**December highlights:**
+## December highlights:
 
 - Vijay Prakash Live Sat Dec 5, 7 PM (₹884+)
 - Altaf Raja Sun Dec 6
@@ -75,7 +75,7 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 
 **When:** Sun Dec 20, 11:00 AM–10:00 PM
 
-**Where:** **Embassy Manyata Business Park, Nagavara**
+## Where:** **Embassy Manyata Business Park, Nagavara
 
 - Solo ₹399, Family (4) ₹1,399
 - Party (8) ₹2,699
