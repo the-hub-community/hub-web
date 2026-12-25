@@ -54,7 +54,8 @@
 .admin-content-controls select,
 .admin-page-data-search input,
 .admin-page-data-search select,
-.admin-community-post-search input {
+.admin-community-post-search input,
+.admin-community-post-search select {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--civic-border);
@@ -182,13 +183,31 @@
 
 .admin-community-post-search {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, .4fr) auto;
   align-items: end;
   gap: 8px 12px;
 }
 
-.admin-community-post-search label {
+.admin-community-post-search label,
+.admin-community-post-field {
   font-weight: 700;
+}
+
+.admin-community-post-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-community-post-field {
+  display: grid;
+  gap: 3px;
+}
+
+.admin-community-post-field > span {
+  color: var(--civic-muted);
+  font-size: .75rem;
+  text-transform: uppercase;
 }
 
 .admin-community-post-message {
@@ -353,6 +372,10 @@
   .admin-page-data-search,
   .admin-page-data-results,
   .admin-community-post-search {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-community-post-fields {
     grid-template-columns: 1fr;
   }
 

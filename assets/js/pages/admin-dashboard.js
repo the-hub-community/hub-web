@@ -188,14 +188,29 @@ function renderCommunityPosts(posts, truncated) {
     row.className = "admin-content-row";
     const details = document.createElement("div");
     details.className = "admin-content-row__details";
+    const fields = document.createElement("div");
+    fields.className = "admin-community-post-fields";
+    const titleField = document.createElement("div");
+    titleField.className = "admin-community-post-field";
+    const titleLabel = document.createElement("span");
+    titleLabel.textContent = "Title";
     const title = document.createElement("strong");
     title.textContent = post.title || "(untitled)";
+    titleField.append(titleLabel, title);
+    const pageKeyField = document.createElement("div");
+    pageKeyField.className = "admin-community-post-field";
+    const pageKeyLabel = document.createElement("span");
+    pageKeyLabel.textContent = "Page key";
+    const pageKey = document.createElement("code");
+    pageKey.textContent = post.pageKey || "(not set)";
+    pageKeyField.append(pageKeyLabel, pageKey);
+    fields.append(titleField, pageKeyField);
     const meta = document.createElement("span");
     meta.className = "admin-content-row__type";
     meta.textContent = `${post.type || "post"} · ${post.hub || "Community"}`;
     const id = document.createElement("code");
     id.textContent = `id: ${post.id}`;
-    details.append(title, meta, id);
+    details.append(fields, meta, id);
 
     const actions = document.createElement("div");
     actions.className = "admin-actions";
@@ -227,7 +242,8 @@ async function searchCommunityPosts(query = document.getElementById("communityPo
   }
   setCommunityPostMessage("Searching Cloudflare community posts...");
   try {
-    const params = new URLSearchParams({ q: query });
+    const field = document.getElementById("communityPostSearchField").value;
+    const params = new URLSearchParams({ q: query, field });
     const result = await adminFetch(`${COMMUNITY_POSTS_ENDPOINT}?${params}`);
     renderCommunityPosts(result.posts, result.truncated);
     setCommunityPostMessage(
@@ -288,6 +304,7 @@ communityPostForm.addEventListener("submit", async (event) => {
     communityPostDialog.close();
     editingCommunityPost = null;
     document.getElementById("communityPostSearch").value = post.id;
+    document.getElementById("communityPostSearchField").value = "id";
     if (await searchCommunityPosts(post.id)) {
       setCommunityPostMessage(`Saved community post ${post.id}.`);
     }

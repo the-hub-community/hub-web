@@ -133,8 +133,17 @@ custom_stylesheets:
         </div>
       </header>
       <form class="admin-community-post-search" id="communityPostSearchForm">
-        <label for="communityPostSearch">Post ID or title
+        <label for="communityPostSearch">Search community posts
           <input id="communityPostSearch" name="query" type="search" minlength="2" required>
+        </label>
+        <label for="communityPostSearchField">Search in
+          <select id="communityPostSearchField" name="field">
+            <option value="all">All fields</option>
+            <option value="title">Title</option>
+            <option value="page_key">Page key</option>
+            <option value="id">Post ID</option>
+            <option value="community">Community</option>
+          </select>
         </label>
         <button class="btn btn--primary" type="submit">Search community posts</button>
       </form>
