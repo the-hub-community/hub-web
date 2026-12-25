@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2026-12-25T16:22:21.771Z
 expires_at: 2026-12-30T16:22:21.771Z
+community: "Noida Living"
 ---
 
 Last checked: Dec 25, 2026. Year-End Sale week in Noida.
