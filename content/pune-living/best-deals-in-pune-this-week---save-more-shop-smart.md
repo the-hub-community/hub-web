@@ -1,10 +1,10 @@
 ---
 layout: wiki
-title: "Best Deals in Pune This Week - Save More, Shop Smart"
+title: "Year-End Glow-Up Sale ✨ Pune Deals Dec 25, 2026 — Phones, Fashion, Food & NYE"
 condo: "pune-living"
 community_key: "comm-pune-living"
 page_key: "page-mxebj7jm-vjx3ej6h"
-submission_id: "update-mxt7coqz-oc4izgy9"
+submission_id: "update-my376ayx-apon6ewn"
 
 
 
@@ -15,12 +15,12 @@ submission_id: "update-mxt7coqz-oc4izgy9"
 
 
 
-last_checked: "2026-12-18"
+last_checked: "2026-12-25"
 
-date: 2026-12-18T16:28:17.711Z
+date: 2026-12-25T16:21:01.666Z
 ---
 
-# Best Deals in Pune This Week - Save More, Shop Smart
+# Year-End Glow-Up Sale ✨ Pune Deals Dec 25, 2026 — Phones, Fashion, Food & NYE
 
 <div class="lh-content-body">
 
@@ -28,89 +28,113 @@ date: 2026-12-18T16:28:17.711Z
 
 
 <div class="lh-text">
-# Best Deals in Pune This Week - Save More, Shop Smart
+# Last checked: Dec 25, 2026. Year-End Sale week in Pune.
 
-Last checked: Dec 18, 2026
+TOP PICKS: Reliance Digital up to 50% off till Jan 3 — AJIO Christmas Sale 50-90% off — Croma 32-inch TV ₹9,490 (27% off)
 
-TOP PICKS: Myntra End of Reason Sale 50-90% off ends Dec 20 — Flipkart GRWM Sale 60-90% off ends Dec 21 — Croma Saving Days up to 60% off, QLED TVs from Rs 10,990 till Dec 31
-
-Information only. Updated Fri Dec 18, 2026. Check the store link before you shop.
+Information only. Check the store link before you shop. Prices in INR, conditions apply where shown.
 
 **GROCERIES**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797611295959-sec0-img0-groceries.jpg" alt="groceries" title="groceries" class="lh-fluid-img">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215659883-sec0-img0-groceries.jpg" alt="groceries" title="groceries" class="lh-fluid-img">
 </figure></div>
 
-• BigBasket — Up to 55% off groceries, 40% off fruit and vegetables, till Dec 31, 2026
+- BigBasket 10% off, up to ₹125 off on debit cards or up to ₹150 off on credit cards with Federal Bank cards, minimums on the link, online, ends Dec 28, 2026
 
-◦ [https://cashkaro.com/stores/bigbasket](https://cashkaro.com/stores/bigbasket)
+[https://www.federal.bank.in/bigbasket-christmas-cards-offer](https://www.federal.bank.in/bigbasket-christmas-cards-offer)
 
-• DMart Ready (Pune and Pimpri Chinchwad) — Up to 50% off selected groceries, minimum 7% off MRP on all orders, no coupon code needed
+- Blinkit 10% off, up to ₹100 off or up to ₹150 off with Visa cards, minimums on the link, online, ends Dec 31, 2026
 
-◦ [https://www.grabon.in/dmart-coupons/](https://www.grabon.in/dmart-coupons/)
+[https://www.visa.co.in/en_in/visa-offers-and-perks/blinkit/180468?category=18](https://www.visa.co.in/en_in/visa-offers-and-perks/blinkit/180468?category=18)
+
+- DMart Ready Pune minimum 7% off MRP plus free pickup at Pick Up Points, check the app for your area
+
+[https://play.google.com/store/apps/details?id=in.dmart](https://play.google.com/store/apps/details?id=in.dmart)
 
 **ELECTRONICS**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797611295959-sec0-img1-electronics.jpg" alt="electronics" title="electronics" class="lh-fluid-img">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215659883-sec0-img1-electronics.jpg" alt="electronics" title="electronics" class="lh-fluid-img">
 </figure></div>
 
-• Croma Saving Days — Up to 60% off laptops, appliances and electronics, QLED TVs from Rs 10,990, till Dec 31, 2026
+- Reliance Digital Gift of Joy Sale up to 50% off, bank discount up to ₹15,000, exchange bonus up to ₹20,000, till Jan 3, 2027, iPhone 17 Pro effective ₹49,990 with offers, conditions apply
 
-◦ [https://www.croma.com/lp-saving-days](https://www.croma.com/lp-saving-days)
+[https://www.prnewswire.com/in/news-releases/reliance-digitals-gift-of-joy-christmas-sale-offers-up-to-15-000-in-bank-discounts-and-up-to-20-000-exchange-bonus-across-electronics-302974673.html](https://www.prnewswire.com/in/news-releases/reliance-digitals-gift-of-joy-christmas-sale-offers-up-to-15-000-in-bank-discounts-and-up-to-20-000-exchange-bonus-across-electronics-302974673.html)
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Croma%2C%20Pune](https://www.google.com/maps/dir/?api=1&destination=Croma%2C%20Pune)
+- Croma 32-inch HD Ready TV ₹9,490, Save ₹3,510 (27% off), Deal of the Week, check live price, Croma Westend Mall Aundh Pune
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Croma%2C%20Pune](https://maps.apple.com/?daddr=Croma%2C%20Pune)
+[https://www.croma.com/campaign/deal-of-the-week/c/543](https://www.croma.com/campaign/deal-of-the-week/c/543)
 
-• Vijay Sales — Up to 65% off electronics, TVs up to 70% off, extra Rs 500 off with code GRB500 on select items, till Dec 31, 2026
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Croma+Westend+Mall+Aundh+Pune](https://www.google.com/maps/dir/?api=1&destination=Croma+Westend+Mall+Aundh+Pune)
 
-◦ [https://www.grabon.in/vijaysales-coupons/](https://www.grabon.in/vijaysales-coupons/)
+📍 Apple Maps: [https://maps.apple.com/?daddr=Croma+Westend+Mall+Aundh+Pune](https://maps.apple.com/?daddr=Croma+Westend+Mall+Aundh+Pune)
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Vijay%20Sales%2C%20Pune](https://www.google.com/maps/dir/?api=1&destination=Vijay%20Sales%2C%20Pune)
+- HP laptop 8GB RAM 512GB storage ₹62,490, Save ₹16,500 (21% off) at Croma, Deal of the Week, check live price
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Vijay%20Sales%2C%20Pune](https://maps.apple.com/?daddr=Vijay%20Sales%2C%20Pune)
+[https://www.croma.com/campaign/deal-of-the-week/c/543](https://www.croma.com/campaign/deal-of-the-week/c/543)
 
-• Reliance Digital Gift of Joy — Up to Rs 10,000 instant bank discount or up to 12 months no-cost EMI, live now, check the store link
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Croma+Westend+Mall+Aundh+Pune](https://www.google.com/maps/dir/?api=1&destination=Croma+Westend+Mall+Aundh+Pune)
 
-◦ [https://www.reliancedigital.in/c/resource-center/bg/christmas-sale-smartphone-deals](https://www.reliancedigital.in/c/resource-center/bg/christmas-sale-smartphone-deals)
+📍 Apple Maps: [https://maps.apple.com/?daddr=Croma+Westend+Mall+Aundh+Pune](https://maps.apple.com/?daddr=Croma+Westend+Mall+Aundh+Pune)
 
-◦ 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Reliance%20Digital%2C%20Pune](https://www.google.com/maps/dir/?api=1&destination=Reliance%20Digital%2C%20Pune)
+- ASUS TUF F16 gaming laptop ₹1,35,990, Save ₹78,000 (36% off) at Croma, Deal of the Week, check live price
 
-◦ 📍 Apple Maps: [https://maps.apple.com/?daddr=Reliance%20Digital%2C%20Pune](https://maps.apple.com/?daddr=Reliance%20Digital%2C%20Pune)
+[https://www.croma.com/campaign/deal-of-the-week/c/543](https://www.croma.com/campaign/deal-of-the-week/c/543)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Croma+Westend+Mall+Aundh+Pune](https://www.google.com/maps/dir/?api=1&destination=Croma+Westend+Mall+Aundh+Pune)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=Croma+Westend+Mall+Aundh+Pune](https://maps.apple.com/?daddr=Croma+Westend+Mall+Aundh+Pune)
 
 **FASHION**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797611295959-sec0-img2-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215659883-sec0-img2-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
 </figure></div>
 
-• Myntra End of Reason Sale — 50-90% off fashion, footwear, beauty and accessories, ends Dec 20, 2026
+- AJIO Christmas Sale 50% to 90% off on fashion, online, no end date listed, check sizes and final price on the link
 
-◦ [https://blog.myntra.com/end-of-reason-sale-2026/](https://blog.myntra.com/end-of-reason-sale-2026/)
-
-• AJIO Holiday Edit — Up to 80% off fashion, footwear and accessories, till Dec 20, 2026, check the banner before you shop
-
-◦ [https://www.grabon.in/indulge/shopping-tips/ajio-upcoming-sales/](https://www.grabon.in/indulge/shopping-tips/ajio-upcoming-sales/)
-
-• Flipkart GRWM Sale — 60-90% off fashion, home and phones, extra 10% bank discount on select cards, ends Dec 21, 2026
-
-◦ [https://www.cashify.in/flipkart-upcoming-next-sale-offers-and-date](https://www.cashify.in/flipkart-upcoming-next-sale-offers-and-date)
+[https://www.ajio.com/c/830309](https://www.ajio.com/c/830309)
 
 **FOOD**
 
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797611295959-sec0-img3-food.jpg" alt="food" title="food" class="lh-fluid-img">
+<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215659883-sec0-img3-food.jpg" alt="food" title="food" class="lh-fluid-img">
 </figure></div>
 
-• Swiggy — Rs 175 off orders above Rs 399 with code FLAT175, select restaurants, verify in your cart before paying
+- Domino's 2 Regular pizzas at ₹99 each, eligible pizzas and stores shown by location on the link
 
-◦ [https://www.couponpe.com/in/swiggy-coupons](https://www.couponpe.com/in/swiggy-coupons)
+[https://m.dominos.co.in/searchAddress?&deliveryType=D&isFromHome=true](https://m.dominos.co.in/searchAddress?&deliveryType=D&isFromHome=true)
 
-• Zomato — Flat 60% off up to Rs 120 on orders Rs 159+ with code TASTY, select restaurants, verify in your app before paying
+**EVENTS**
 
-◦ [https://www.couponpe.com/in/zomato-coupons](https://www.couponpe.com/in/zomato-coupons)
+- India vs Sri Lanka 3rd T20I, Sun Dec 27, 2026, 7 PM, MCA Stadium Gahunje Pune, check District for remaining tickets
+
+[https://www.district.in/events/muthoot-fincorp-series-3rd-t20i-india-vs-sri-lanka-pune-buy-tickets](https://www.district.in/events/muthoot-fincorp-series-3rd-t20i-india-vs-sri-lanka-pune-buy-tickets)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=MCA+Stadium+Gahunje+Pune+412101](https://www.google.com/maps/dir/?api=1&destination=MCA+Stadium+Gahunje+Pune+412101)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=MCA+Stadium+Gahunje+Pune+412101](https://maps.apple.com/?daddr=MCA+Stadium+Gahunje+Pune+412101)
+
+- New Year's Eve parties in Pune, Thu Dec 31, 2026, Toyroom Bund Garden 9 PM and more, prices on the link
+
+[https://in.bookmyshow.com/explore/new-year-parties-pune](https://in.bookmyshow.com/explore/new-year-parties-pune)
+
+- Early Countdown New Year's Eve stand-up comedy, Dec 31, 2026, 8:45 PM, Koregaon Park, ₹199 to ₹599
+
+[https://in.bookmyshow.com/events/the-early-countdown-new-years-eve-stand-up-comedy/ET00525836](https://in.bookmyshow.com/events/the-early-countdown-new-years-eve-stand-up-comedy/ET00525836)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Laugh+and+Vibe+Club+Power+Plaza+Lane+7+Koregaon+Park+Pune+411001](https://www.google.com/maps/dir/?api=1&destination=Laugh+and+Vibe+Club+Power+Plaza+Lane+7+Koregaon+Park+Pune+411001)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=Laugh+and+Vibe+Club+Power+Plaza+Lane+7+Koregaon+Park+Pune+411001](https://maps.apple.com/?daddr=Laugh+and+Vibe+Club+Power+Plaza+Lane+7+Koregaon+Park+Pune+411001)
+
+- SwaraZankar Music Festival, Jan 7-10, 2027, 5:30 PM onwards, MIT-WPU Kothrud Pune, from ₹500
+
+[https://classicalevents.in/Details/swarazankar-music-festival-pune](https://classicalevents.in/Details/swarazankar-music-festival-pune)
+
+📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=MIT-WPU+Paud+Road+Kothrud+Pune+411038](https://www.google.com/maps/dir/?api=1&destination=MIT-WPU+Paud+Road+Kothrud+Pune+411038)
+
+📍 Apple Maps: [https://maps.apple.com/?daddr=MIT-WPU+Paud+Road+Kothrud+Pune+411038](https://maps.apple.com/?daddr=MIT-WPU+Paud+Road+Kothrud+Pune+411038)
 </div>
 <div class="lh-clear"></div>
 </div>
