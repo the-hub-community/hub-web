@@ -18,55 +18,45 @@ submission_id: "update-my4otg5j-uohxmukt"
 last_checked: "2026-12-26"
 
 date: 2026-12-26T17:22:39.756Z
+content_type: wiki
+community: "mississauga-commuters"
+last_verified: 2026-12-05
+summary: "Stay Warm, See the Glow 🚗 Top 5 Drive-Through Christmas Lights in the GTA — Free & Ticketed, Approx 1 Hour Drive Dec 2026"
 ---
 
-# Stay Warm, See the Glow 🚗 Top 5 Drive-Through Christmas Lights in the GTA — Free & Ticketed, Approx 1 Hour Drive Dec 2026
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-# Stay Warm, See the Glow 🚗 Top 5 Drive-Through Christmas Lights in the GTA — Free & Ticketed, Approx 1 Hour Drive Dec 2026
-
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img0-1_magic_barrie.jpg" alt="1 magic barrie" title="1 magic barrie" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img0-1_magic_barrie.jpg" alt="1 magic barrie" %}
 
 Stay warm in the car and still see the glow — five drive-through Christmas light shows in the GTA, within about an hour of Mississauga area.
 
 Free and ticketed options for Dec 2026, with drive times, prices and tonight’s last-chance pick.
 
-### Last checked: Dec 26, 2026
+## Last checked: Dec 26, 2026
 
-**QUICK PICKS**
+## QUICK PICKS
 
-• Closest: Sparkles in the Park, Guelph — approx. 45–50 min, FREE
+- Closest: Sparkles in the Park, Guelph — approx. 45–50 min, FREE
 
-• Free: Uxbridge Fantasy of Lights and Guelph Sparkles — donations welcome
+- Free: Uxbridge Fantasy of Lights and Guelph Sparkles — donations welcome
 
-• Last night tonight Dec 26: Journey Into Enchantment, Ajax
+- Last night tonight Dec 26: Journey Into Enchantment, Ajax
 
-• Biggest ticketed routes: Magic of Lights Barrie and Gift of Lights Kitchener
+- Biggest ticketed routes: Magic of Lights Barrie and Gift of Lights Kitchener
 
-**1. MAGIC OF LIGHTS — BARRIE (SPRINGWATER PROVINCIAL PARK)**
+## 1. MAGIC OF LIGHTS — BARRIE (SPRINGWATER PROVINCIAL PARK)
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img1-1_magic_barrie.jpg" alt="1 magic barrie" title="1 magic barrie" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img1-1_magic_barrie.jpg" alt="1 magic barrie" %}
 
-**• 🚗 DRIVE-THROUGH — stay in your car**
+## - 🚗 DRIVE-THROUGH — stay in your car
 
-**• Price: $34.98 weekday / $37.99 any day, online per car**
+## - Price: $34.98 weekday / $37.99 any day, online per car
 
-**• Dates & hours: Nightly to Jan 2, 2027 — Sun–Thu 5:30–9 p.m., Fri–Sat 5:30–10 p.m.**
+## - Dates & hours: Nightly to Jan 2, 2027 — Sun–Thu 5:30–9 p.m., Fri–Sat 5:30–10 p.m.
 
-**• Drive time: Approx. 1 h 15–1 h 25 from Mississauga area; 1.6 km route, 25–30 min**
+## - Drive time: Approx. 1 h 15–1 h 25 from Mississauga area; 1.6 km route, 25–30 min
 
-•**Address:** Springwater Provincial Park, 1331 ON-26, Midhurst
+- **Address:** Springwater Provincial Park, 1331 ON-26, Midhurst
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/TK3TYLJl0I0" title="YouTube video" allowfullscreen></iframe></div></div>
+{% include video-embed.html provider="youtube" id="TK3TYLJl0I0" title="Video" %}
 
 Source: [https://app.hive.co/l/barriectm2026](https://app.hive.co/l/barriectm2026)
 
@@ -76,23 +66,21 @@ Google Maps directions: [https://www.google.com/maps/dir/?api=1&destination=Spri
 
 Apple Maps directions: [https://maps.apple.com/?daddr=Springwater+Provincial+Park+1331+ON-26+Midhurst](https://maps.apple.com/?daddr=Springwater+Provincial+Park+1331+ON-26+Midhurst)
 
-**2. GIFT OF LIGHTS — BINGEMANS, KITCHENER**
+## 2. GIFT OF LIGHTS — BINGEMANS, KITCHENER
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img2-2_gift_bingemans.jpg" alt="2 gift bingemans" title="2 gift bingemans" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img2-2_gift_bingemans.jpg" alt="2 gift bingemans" %}
 
-**• 🚗 DRIVE-THROUGH — stay in your car; 300+ displays and a 40 ft tree**
+## - 🚗 DRIVE-THROUGH — stay in your car; 300+ displays and a 40 ft tree
 
-**• Price: $24.95 Mon–Thu / $29.95 Fri–Sat + HST/fees, timed tickets online only**
+## - Price: $24.95 Mon–Thu / $29.95 Fri–Sat + HST/fees, timed tickets online only
 
-**• Dates & hours: Cars nightly to Jan 1, 2027 (Jan 2 walk-only 5–9 p.m.); hours vary 5–11 p.m. — check calendar**
+## - Dates & hours: Cars nightly to Jan 1, 2027 (Jan 2 walk-only 5–9 p.m.); hours vary 5–11 p.m. — check calendar
 
-**• Drive time: Approx. 1 h–1 h 10 from Mississauga area; route approx. 30 min**
+## - Drive time: Approx. 1 h–1 h 10 from Mississauga area; route approx. 30 min
 
-•**Address:** 425 Bingemans Centre Dr, Kitchener
+- **Address:** 425 Bingemans Centre Dr, Kitchener
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/73l2eR0CmUM" title="YouTube video" allowfullscreen></iframe></div></div>
+{% include video-embed.html provider="youtube" id="73l2eR0CmUM" title="Video" %}
 
 Source: [https://www.bingemans.com/giftoflights/faq](https://www.bingemans.com/giftoflights/faq)
 
@@ -102,21 +90,19 @@ Google Maps directions: [https://www.google.com/maps/dir/?api=1&destination=425+
 
 Apple Maps directions: [https://maps.apple.com/?daddr=425+Bingemans+Centre+Dr+Kitchener](https://maps.apple.com/?daddr=425+Bingemans+Centre+Dr+Kitchener)
 
-**3. JOURNEY INTO ENCHANTMENT — AJAX**
+## 3. JOURNEY INTO ENCHANTMENT — AJAX
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img3-3_journey_ajax.jpg" alt="3 journey ajax" title="3 journey ajax" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img3-3_journey_ajax.jpg" alt="3 journey ajax" %}
 
-**• 🚗 DRIVE-THROUGH — stay in your car, plus walk-thru included**
+## - 🚗 DRIVE-THROUGH — stay in your car, plus walk-thru included
 
-**• Price: From $39.09 per car**
+## - Price: From $39.09 per car
 
-**• Dates & hours: LAST NIGHT tonight Dec 26, 2026, 5:15–10:30 p.m., 15-min slots**
+## - Dates & hours: LAST NIGHT tonight Dec 26, 2026, 5:15–10:30 p.m., 15-min slots
 
-**• Drive time: Approx. 55 min–1 h 10 from Mississauga area; 2 km route, approx. 30 min**
+## - Drive time: Approx. 55 min–1 h 10 from Mississauga area; 2 km route, approx. 30 min
 
-•**Address:** 462 Kingston Rd E, Ajax
+- **Address:** 462 Kingston Rd E, Ajax
 
 Source: [https://journeyintoenchantment.com/](https://journeyintoenchantment.com/)
 
@@ -124,21 +110,19 @@ Google Maps directions: [https://www.google.com/maps/dir/?api=1&destination=462+
 
 Apple Maps directions: [https://maps.apple.com/?daddr=462+Kingston+Rd+E+Ajax](https://maps.apple.com/?daddr=462+Kingston+Rd+E+Ajax)
 
-**4. UXBRIDGE OPTIMIST FANTASY OF LIGHTS — ELGIN PARK, UXBRIDGE**
+## 4. UXBRIDGE OPTIMIST FANTASY OF LIGHTS — ELGIN PARK, UXBRIDGE
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img4-4_uxbridge.jpg" alt="4 uxbridge" title="4 uxbridge" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img4-4_uxbridge.jpg" alt="4 uxbridge" %}
 
-**• 🚗 DRIVE-THROUGH — drive through, plus a walking trail**
+## - 🚗 DRIVE-THROUGH — drive through, plus a walking trail
 
-**• Price: FREE — donations at exit**
+## - Price: FREE — donations at exit
 
-**• Dates & hours: Nightly to Jan 2, 2027, 6–9:30 p.m.**
+## - Dates & hours: Nightly to Jan 2, 2027, 6–9:30 p.m.
 
-**• Drive time: Approx. 1 h–1 h 15 from Mississauga area**
+## - Drive time: Approx. 1 h–1 h 15 from Mississauga area
 
-•**Address:** Elgin Park, Uxbridge
+- **Address:** Elgin Park, Uxbridge
 
 Source: [https://www.todocanada.ca/city/toronto/event/uxbridge-optimist-fantasy-lights/](https://www.todocanada.ca/city/toronto/event/uxbridge-optimist-fantasy-lights/)
 
@@ -146,21 +130,19 @@ Google Maps directions: [https://www.google.com/maps/dir/?api=1&destination=Elgi
 
 Apple Maps directions: [https://maps.apple.com/?daddr=Elgin+Park+Uxbridge](https://maps.apple.com/?daddr=Elgin+Park+Uxbridge)
 
-**5. SPARKLES IN THE PARK — RIVERSIDE PARK, GUELPH**
+## 5. SPARKLES IN THE PARK — RIVERSIDE PARK, GUELPH
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img5-5_guelph_sparkles.jpg" alt="5 guelph sparkles" title="5 guelph sparkles" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img5-5_guelph_sparkles.jpg" alt="5 guelph sparkles" %}
 
-**• 🚗 DRIVE-THROUGH — drive through or walk; closest to Mississauga area**
+## - 🚗 DRIVE-THROUGH — drive through or walk; closest to Mississauga area
 
-**• Price: FREE — donations welcome**
+## - Price: FREE — donations welcome
 
-• Dates & hours: Nightly to Dec 31, 2026, 5:30–9:30 p.m.; carousel Dec 26 6–8 p.m. and Dec 31 5:30–9 p.m.; New Year’s Eve **fireworks Dec 31 8 p.m.**
+- Dates & hours: Nightly to Dec 31, 2026, 5:30–9:30 p.m.; carousel Dec 26 6–8 p.m. and Dec 31 5:30–9 p.m.; New Year’s Eve **fireworks Dec 31 8 p.m.**
 
-**• Drive time: Approx. 45–50 min from Mississauga area**
+## - Drive time: Approx. 45–50 min from Mississauga area
 
-•**Address:** Riverside Park, 709 Woolwich St, Guelph
+- **Address:** Riverside Park, 709 Woolwich St, Guelph
 
 Source: [https://www.rotaryguelph.ca/Stories/sparkles-in-the-park-2026](https://www.rotaryguelph.ca/Stories/sparkles-in-the-park-2026)
 
@@ -168,31 +150,24 @@ Google Maps directions: [https://www.google.com/maps/dir/?api=1&destination=709+
 
 Apple Maps directions: [https://maps.apple.com/?daddr=709+Woolwich+St+Guelph](https://maps.apple.com/?daddr=709+Woolwich+St+Guelph)
 
-**COMPARISON**
+## COMPARISON
 
-• Closest & free: Guelph Sparkles (45–50 min) — ends Dec 31
+- Closest & free: Guelph Sparkles (45–50 min) — ends Dec 31
 
-• Free & latest finish: Uxbridge (to Jan 2, 2027)
+- Free & latest finish: Uxbridge (to Jan 2, 2027)
 
-• Ticketed, longest season: Barrie Magic of Lights (to Jan 2, 2027)
+- Ticketed, longest season: Barrie Magic of Lights (to Jan 2, 2027)
 
-• Ticketed, most displays: Kitchener Gift of Lights (300+, to Jan 1, 2027 for cars)
+- Ticketed, most displays: Kitchener Gift of Lights (300+, to Jan 1, 2027 for cars)
 
-• Tonight only: Ajax Journey Into Enchantment — last night Dec 26, 2026
+- Tonight only: Ajax Journey Into Enchantment — last night Dec 26, 2026
 
-**PLAN YOUR VISIT**
+## PLAN YOUR VISIT
 
-• Book ticketed shows online before you leave; timed slots can sell out.
+- Book ticketed shows online before you leave; timed slots can sell out.
 
-• Drive times are approx. from Mississauga area — allow extra for holiday traffic and weather.
+- Drive times are approx. from Mississauga area — allow extra for holiday traffic and weather.
 
-• Bring a donation for the free shows, and check the source link for same-day changes.
+- Bring a donation for the free shows, and check the source link for same-day changes.
 
-• Prefer walking? See our Top 5 Christmas Lights Near Mississauga page: [https://hubcollective.ca/content/mississauga-commuters/top-5-christmas-lights-near-mississauga–drive-through-kids-friendly–free-options–approx-1-hour-drive.html](https://hubcollective.ca/content/mississauga-commuters/top-5-christmas-lights-near-mississauga--drive-through-kids-friendly--free-options--approx-1-hour-drive.html)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
+- Prefer walking? See our Top 5 Christmas Lights Near Mississauga page: [https://hubcollective.ca/content/mississauga-commuters/top-5-christmas-lights-near-mississauga–drive-through-kids-friendly–free-options–approx-1-hour-drive.html](https://hubcollective.ca/content/mississauga-commuters/top-5-christmas-lights-near-mississauga--drive-through-kids-friendly--free-options--approx-1-hour-drive.html)
