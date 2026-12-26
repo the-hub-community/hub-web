@@ -18,48 +18,40 @@ submission_id: "page-my4p9ewt-rpx3zgdx"
 last_checked: "2026-12-26"
 
 date: 2026-12-26T17:35:06.111Z
+content_type: wiki
+community: "delhi-events-festive-deals"
+last_verified: 2026-12-05
+summary: "Glow-Up Season ✨ Top 5 Christmas Lights & Festive Spots — Kids Friendly, Free Entry & Photo Spots Dec 2026"
 ---
 
-# Glow-Up Season ✨ Top 5 Christmas Lights & Festive Spots — Kids Friendly, Free Entry & Photo Spots Dec 2026
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img0-1_connaught_place.jpg" alt="1 connaught place" %}✨ Golden lights, giant trees and Santa photo corners — five kids-friendly festive stops for an easy evening out, with free entry at most spots and plenty of photo spots.
 
-<div class="lh-content-body">
+## Last checked: Dec 26, 2026
 
-<div class="lh-section">
+## QUICK PICKS
 
+- Best free walking loop: Connaught Place Inner Circle
 
-<div class="lh-text">
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img0-1_connaught_place.jpg" alt="1 connaught place" title="1 connaught place" class="lh-fluid-img">
-</figure></div>✨ Golden lights, giant trees and Santa photo corners — five kids-friendly festive stops for an easy evening out, with free entry at most spots and plenty of photo spots.
+- Best ticketed kids' experience: Santa's Atelier at Nexus Select CITYWALK, Saket
 
-**Last checked: Dec 26, 2026**
+- Best light tunnel: DLF CyberHub, Gurugram
 
-**QUICK PICKS**
+- Biggest tree: 33 ft tree at DLF Mall of India, Sector 18, Noida
 
-• Best free walking loop: Connaught Place Inner Circle
+- Best illuminated-tree stroll: Ambience Mall, Gurugram
 
-• Best ticketed kids' experience: Santa's Atelier at Nexus Select CITYWALK, Saket
+## 1. CONNAUGHT PLACE INNER CIRCLE — GOLDEN LIGHTS
 
-• Best light tunnel: DLF CyberHub, Gurugram
-
-• Biggest tree: 33 ft tree at DLF Mall of India, Sector 18, Noida
-
-• Best illuminated-tree stroll: Ambience Mall, Gurugram
-
-**1. CONNAUGHT PLACE INNER CIRCLE — GOLDEN LIGHTS**
-
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img1-1_connaught_place.jpg" alt="1 connaught place" title="1 connaught place" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img1-1_connaught_place.jpg" alt="1 connaught place" %}
 Stroll the Inner Circle under golden lights — an easy, kids-friendly loop for photos.
 
-**🚶 WALKING: Inner Circle loop**
+## 🚶 WALKING: Inner Circle loop
 
-**Price: Free entry**
+## Price: Free entry
 
-**Dates: Dec 2026 festive season**
+## Dates: Dec 2026 festive season
 
-**Metro / parking: Rajiv Chowk metro; parking nearby**
+## Metro / parking: Rajiv Chowk metro; parking nearby
 
 Google Maps:
 
@@ -73,21 +65,20 @@ Source:
 
 [https://www.district.in:443/blog/delhi-spots-with-christmas-decor-live-music](https://www.district.in:443/blog/delhi-spots-with-christmas-decor-live-music)
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/yaOnR2e526U" title="YouTube video" allowfullscreen></iframe></div></div>
-**2. NEXUS SELECT CITYWALK, SAKET — SANTA'S ATELIER**
+{% include video-embed.html provider="youtube" id="yaOnR2e526U" title="Video" %}
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img2-2_select_citywalk.jpg" alt="2 select citywalk" title="2 select citywalk" class="lh-fluid-img">
-</figure></div>
+## 2. NEXUS SELECT CITYWALK, SAKET — SANTA'S ATELIER
+
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img2-2_select_citywalk.jpg" alt="2 select citywalk" %}
 Santa's Atelier brings a ticketed festive experience for kids inside the mall.
 
-**🚶 WALKING: Mall stroll to Santa's Atelier**
+## 🚶 WALKING: Mall stroll to Santa's Atelier
 
-**Price: Mall free entry; Santa's Atelier ticketed from ₹299**
+## Price: Mall free entry; Santa's Atelier ticketed from ₹299
 
-**Dates: Dec 15, 2026 – Jan 3, 2027**
+## Dates: Dec 15, 2026 – Jan 3, 2027
 
-**Metro / parking: Malviya Nagar metro; mall parking**
+## Metro / parking: Malviya Nagar metro; mall parking
 
 Google Maps:
 
@@ -101,21 +92,20 @@ Source:
 
 [https://www.boldsky.com/insync/nexus-select-citywalk-santas-atelier-christmas-2026-173823.html](https://www.boldsky.com/insync/nexus-select-citywalk-santas-atelier-christmas-2026-173823.html)
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/S0HBj0IM_y8" title="YouTube video" allowfullscreen></iframe></div></div>
-**3. DLF CYBERHUB, GURUGRAM — LIGHT TUNNEL & TREE**
+{% include video-embed.html provider="youtube" id="S0HBj0IM_y8" title="Video" %}
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img3-3_cyberhub.jpg" alt="3 cyberhub" title="3 cyberhub" class="lh-fluid-img">
-</figure></div>
+## 3. DLF CYBERHUB, GURUGRAM — LIGHT TUNNEL & TREE
+
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img3-3_cyberhub.jpg" alt="3 cyberhub" %}
 Walk through the light tunnel and pose by the tree — a bright, kids-friendly photo stop.
 
-**🚶 WALKING: Light tunnel and tree walk**
+## 🚶 WALKING: Light tunnel and tree walk
 
-**Price: Free entry**
+## Price: Free entry
 
-**Dates: Dec 2026 festive season**
+## Dates: Dec 2026 festive season
 
-**Metro / parking: Cyber City metro; parking nearby**
+## Metro / parking: Cyber City metro; parking nearby
 
 Google Maps:
 
@@ -129,21 +119,20 @@ Source:
 
 [https://www.district.in:443/blog/delhi-spots-with-christmas-decor-live-music](https://www.district.in:443/blog/delhi-spots-with-christmas-decor-live-music)
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/fgAPQQop93c" title="YouTube video" allowfullscreen></iframe></div></div>
-**4. DLF MALL OF INDIA, SECTOR 18, NOIDA — 33 FT TREE**
+{% include video-embed.html provider="youtube" id="fgAPQQop93c" title="Video" %}
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img4-4_dlf_mall_india.jpg" alt="4 dlf mall india" title="4 dlf mall india" class="lh-fluid-img">
-</figure></div>
+## 4. DLF MALL OF INDIA, SECTOR 18, NOIDA — 33 FT TREE
+
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img4-4_dlf_mall_india.jpg" alt="4 dlf mall india" %}
 See the 33 ft tree — a towering, kids-friendly photo backdrop inside the mall.
 
-**🚶 WALKING: Mall walk to the 33 ft tree**
+## 🚶 WALKING: Mall walk to the 33 ft tree
 
-**Price: Free entry**
+## Price: Free entry
 
-**Dates: Dec 2026 festive season**
+## Dates: Dec 2026 festive season
 
-**Metro / parking: Sector 18 metro; mall parking**
+## Metro / parking: Sector 18 metro; mall parking
 
 Google Maps:
 
@@ -157,20 +146,18 @@ Source:
 
 [https://www.herzindagi.com/lite/society-culture/christmas-week-in-delhi-2026-festive-brunches-restaurants-and-events-to-check-out-article-1074322](https://www.herzindagi.com/lite/society-culture/christmas-week-in-delhi-2026-festive-brunches-restaurants-and-events-to-check-out-article-1074322)
 
-**5. AMBIENCE MALL, GURUGRAM — ILLUMINATED TREES**
+## 5. AMBIENCE MALL, GURUGRAM — ILLUMINATED TREES
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img5-5_ambience_gurugram.jpg" alt="5 ambience gurugram" title="5 ambience gurugram" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img5-5_ambience_gurugram.jpg" alt="5 ambience gurugram" %}
 Stroll past illuminated trees for festive photos with the kids.
 
-**🚶 WALKING: Illuminated-tree mall stroll**
+## 🚶 WALKING: Illuminated-tree mall stroll
 
-**Price: Free entry**
+## Price: Free entry
 
-**Dates: Dec 2026 festive season**
+## Dates: Dec 2026 festive season
 
-**Metro / parking: NH-8; mall parking**
+## Metro / parking: NH-8; mall parking
 
 Google Maps:
 
@@ -184,32 +171,26 @@ Source:
 
 [https://www.herzindagi.com/lite/society-culture/christmas-week-in-delhi-2026-festive-brunches-restaurants-and-events-to-check-out-article-1074322](https://www.herzindagi.com/lite/society-culture/christmas-week-in-delhi-2026-festive-brunches-restaurants-and-events-to-check-out-article-1074322)
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/H5-pX1VYUj8" title="YouTube video" allowfullscreen></iframe></div></div>
-**COMPARISON**
+{% include video-embed.html provider="youtube" id="H5-pX1VYUj8" title="Video" %}
 
-**• Connaught Place — Free entry — golden lights, Rajiv Chowk metro**
+## COMPARISON
 
-**• Nexus Select CITYWALK — Mall free; Santa's Atelier from ₹299, Dec 15, 2026 – Jan 3, 2027 — Malviya Nagar metro**
+## - Connaught Place — Free entry — golden lights, Rajiv Chowk metro
 
-**• DLF CyberHub — Free entry — light tunnel and tree, Cyber City metro**
+## - Nexus Select CITYWALK — Mall free; Santa's Atelier from ₹299, Dec 15, 2026 – Jan 3, 2027 — Malviya Nagar metro
 
-**• DLF Mall of India — Free entry — 33 ft tree, Sector 18 metro**
+## - DLF CyberHub — Free entry — light tunnel and tree, Cyber City metro
 
-**• Ambience Mall — Free entry — illuminated trees, NH-8**
+## - DLF Mall of India — Free entry — 33 ft tree, Sector 18 metro
 
-**PLAN**
+## - Ambience Mall — Free entry — illuminated trees, NH-8
 
-• Pick one cluster per evening so kids are not rushed.
+## PLAN
 
-• Start with the free photo spots, then add Santa's Atelier if you want the ticketed experience.
+- Pick one cluster per evening so kids are not rushed.
 
-• Go after dark for the lights, and check the source links above before you travel.
+- Start with the free photo spots, then add Santa's Atelier if you want the ticketed experience.
 
-**Last checked: Dec 26, 2026**
-</div>
-<div class="lh-clear"></div>
-</div>
+- Go after dark for the lights, and check the source links above before you travel.
 
-
-
-</div>
+## Last checked: Dec 26, 2026
