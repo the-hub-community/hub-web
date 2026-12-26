@@ -193,7 +193,7 @@
     const imageFromSource = source.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1] ||
       source.match(/{%\s*include\s+media-figure\.html\b[^%]*?\bsrc=["']([^"']+)["'][^%]*%}/i)?.[1];
     const rawStatus = String(post.status || "").toLowerCase();
-    const title = decodeText(post.title);
+    const title = readableText(post.title);
     const topic = `${title} ${readableText(post.summary)}`.toLowerCase();
     const isRetailDeal = /\bamazon appliances\b|\bflipkart\b|\bajio winterwear\b|\bblack friday\b|\bhay!\s*offer\b/i.test(topic);
     const isEvent = post.category !== "deals" &&
@@ -247,8 +247,8 @@
       publicSlug: slugifyPost(decodeText(post.publicSlug || post.public_slug)) ||
         createPostSlug(title, decodeText(post.hub), post.createdAt),
       summary: readableText(post.summary).replace(/\s+/g, " ").trim(),
-      details: decodeText(post.source || post.details),
-      hub: decodeText(post.hub),
+      details: readableText(post.source || post.details),
+      hub: readableText(post.hub),
       category: isRetailDeal ? "deals" : isEvent ? "events" : resolvePrimaryCategory(post),
       listingType: isRetailDeal ? "Local Deals" : post.listingType,
       city: resolvePostCity(post),
@@ -256,7 +256,7 @@
       pageUrl,
       communityKey,
       author: decodeText(post.author),
-      source,
+      source: readableText(source),
       image: decodeText(post.image || imageFromSource || ""),
       priority: String(post.priority || "").toLowerCase() === "high" ||
         String(post.priority || "").toLowerCase() === "critical" ? "Urgent" : post.priority,
@@ -279,7 +279,7 @@
       canResolve: Boolean(post.canResolve),
       canEdit: Boolean(post.canEdit),
       voted: Boolean(post.voted),
-      facts: Object.fromEntries(Object.entries(post.facts || {}).map(([label, value]) => [decodeText(label), decodeText(value)])),
+      facts: Object.fromEntries(Object.entries(post.facts || {}).map(([label, value]) => [readableText(label), readableText(value)])),
     };
   }
 
@@ -314,6 +314,18 @@
 
   function readableText(value) {
     let text = String(value ?? "");
+    for (let pass = 0; pass < 3; pass += 1) {
+      const decoded = decodeText(text);
+      if (decoded === text) break;
+      text = decoded;
+    }
+    text = text
+      .replace(/{%[\s\S]*?(?:%}|$)/g, " ")
+      .replace(/{{[\s\S]*?(?:}|$)/g, " ")
+      .replace(/{#[\s\S]*?(?:#}|$)/g, " ")
+      .replace(/```(?:[a-z0-9_-]+)?\s*\n[\s\S]*?\n```/gi, " ")
+      .replace(/```[\s\S]*$/g, " ")
+      .replace(/\n{3,}/g, "\n\n");
     const blockTags = new Set([
       "ADDRESS", "ARTICLE", "BLOCKQUOTE", "DD", "DIV", "DL", "DT",
       "H1", "H2", "H3", "H4", "H5", "H6", "LI", "OL", "P", "SECTION",
@@ -322,7 +334,7 @@
     const extractText = (node) => {
       if (node.nodeType === Node.TEXT_NODE) return node.textContent || "";
       if (node.nodeType !== Node.ELEMENT_NODE) return "";
-      if (["IFRAME", "OBJECT", "SCRIPT", "STYLE", "SVG"].includes(node.tagName)) return "";
+      if (["CODE", "IFRAME", "OBJECT", "PRE", "SCRIPT", "STYLE", "SVG"].includes(node.tagName)) return "";
       if (node.tagName === "BR") return "\n";
       const content = Array.from(node.childNodes, extractText).join("");
       return blockTags.has(node.tagName) ? `\n${content}\n` : content;
@@ -334,8 +346,16 @@
         .replace(/[ \t]+\n/g, "\n")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
-      if (extracted === text) break;
-      text = extracted;
+      const cleaned = extracted
+        .replace(/{%[\s\S]*?(?:%}|$)/g, " ")
+        .replace(/{{[\s\S]*?(?:}|$)/g, " ")
+        .replace(/{#[\s\S]*?(?:#}|$)/g, " ")
+        .replace(/```(?:[a-z0-9_-]+)?\s*\n[\s\S]*?\n```/gi, " ")
+        .replace(/```[\s\S]*$/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+      if (cleaned === text) break;
+      text = cleaned;
     }
     return text;
   }
@@ -1170,8 +1190,8 @@
     return `<article class="civic-card civic-resource-card">
       <div class="civic-card__body">
         <div class="civic-card__meta"><span>${escapeHtml(label)}</span></div>
-        <h2><a href="${escapeHtml(url)}">${escapeHtml(title)}</a></h2>
-        <p>${escapeHtml(summary)}</p>
+        <h2><a href="${escapeHtml(url)}">${escapeHtml(readableText(title))}</a></h2>
+        <p>${escapeHtml(readableText(summary))}</p>
       </div>
     </article>`;
   }
@@ -1434,8 +1454,8 @@
         <div class="civic-card__meta">        ${postIsUrgent(post) ? '<span class="civic-urgent"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Urgent</span></span>' : ""}
           ${metadata(post)}
         </div>
-        <h2><button type="button" data-open-post="${escapeHtml(post.id)}">${escapeHtml(post.title)}</button></h2>
-        <p>${escapeHtml(post.summary)}</p>
+        <h2><button type="button" data-open-post="${escapeHtml(post.id)}">${escapeHtml(readableText(post.title))}</button></h2>
+        <p>${escapeHtml(readableText(post.summary))}</p>
         ${regularMedia}
         ${extra}
       </div>
@@ -1740,6 +1760,12 @@
       const preparePageElement = (element) => {
         element.querySelectorAll("script, style, object, embed").forEach((child) => child.remove());
         element.querySelectorAll(".page-share-bottom").forEach((share) => share.remove());
+        const textWalker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (textWalker.nextNode()) textNodes.push(textWalker.currentNode);
+        textNodes.forEach((textNode) => {
+          textNode.textContent = readableText(textNode.textContent);
+        });
         element.querySelectorAll("iframe").forEach((frame) => {
           try {
             const url = new URL(frame.getAttribute("src") || "", pageUrl);

@@ -153,7 +153,20 @@
   }
 
   function markdownToHtml(markdown) {
-    let source = String(markdown || "")
+    let source = String(markdown || "");
+    for (let pass = 0; pass < 3; pass += 1) {
+      const decoder = document.createElement("textarea");
+      decoder.innerHTML = source;
+      const decoded = decoder.value;
+      if (decoded === source) break;
+      source = decoded;
+    }
+    source = source
+      .replace(/{%[\s\S]*?(?:%}|$)/g, " ")
+      .replace(/{{[\s\S]*?(?:}|$)/g, " ")
+      .replace(/{#[\s\S]*?(?:#}|$)/g, " ")
+      .replace(/```(?:[a-z0-9_-]+)?\s*\n[\s\S]*?\n```/gi, " ")
+      .replace(/```[\s\S]*$/g, " ")
       .trim()
       .replace(/^```(?:markdown|md)?\s*\n([\s\S]*?)\n```$/i, "$1")
       .replace(/(^|[\s>])((?:Price|Address|Website|Map|Date|Time|Location|What to try)):/gim, "$1**$2:**")
