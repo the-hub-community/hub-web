@@ -11,15 +11,16 @@ The agent maintains canonical Jekyll content under `content/`, `_pros/`, and `_p
 - For wiki/hub layouts, use front matter `title` as the only H1; remove a matching body H1 before the first section.
 - Set broadcasts `expires_at` and `urgency`; set listings `status` and `expires_at`.
 - Remove legacy wrappers, escaped HTML, duplicate H1 titles, and citation tokens.
-- Normalize every heading in content you create or modify to lower camelCase (first word lowercase, later words capitalized, with no spaces or separators), while preserving its Markdown heading level.
+- Format headings in natural, grammatical title case. Use spaces and standard punctuation; preserve acronyms and proper-noun capitalization. Never convert heading text to camelCase.
 - Hoist existing images and videos out of lists into standalone media includes.
 - Keep media in standalone blocks using existing classes: `.lh-image-container` or `.wiki-media` for images, and `.lh-video-container` or `.wiki-video__frame` for videos. Preserve these wrappers and rely on shared CSS for rounded corners, transitions, and hover glow; never add inline styles.
 - For a location in a list item, keep the location and address in the parent bullet; move each existing Google Maps or Apple Maps label and exact URL into its own child bullet indented by two spaces. Apply this even when map links appear inline. Do not invent map links or labels; separator dashes used only between the location and map links may be removed.
+- When content describes one or more events with details such as dates, times, prices, or locations, format each event as its own card. Use one `<article class="festival-card">` per event inside a `<div class="festival-grid">`; write card contents as explicit HTML, putting event date and time in `.festival-card__date`, title in `<h3>`, and location, price, and other details in `.festival-card__description`. Keep source, ticket, and map links with their event. Preserve all provided facts and omit only fields not present; never combine multiple events into one card.
 - Reject or avoid transformations that alter factual content or URLs.
 
 ## Jekyll & Kramdown HTML Rules (CRITICAL)
 - **Zero HTML Indentation:** Every HTML tag (`<div>`, `</div>`, `<figure>`, `<iframe>`, `<p>`) MUST start at column 0 with zero leading spaces or tabs. Indenting HTML by 4 spaces causes Jekyll/Kramdown to render it as a raw `<pre><code>` block.
 - **Enable Markdown Parsing:** Always use `<div class="lh-text" markdown="1">` and leave a blank line immediately after the opening tag and before the closing `</div>` tag.
 - **Broadcast Layout (`layout: broadcast`):** Do NOT add a duplicate `# Title` heading inside the body since the layout template already renders `page.title`. Wrap event lists inside `<div class="lh-content-body">`, `<div class="lh-section">`, and `<div class="lh-text" markdown="1">`.
-- **Clean Accidental Headings (`layout: hub`):** Strip erroneous `## ` prefixes from body paragraphs, list items (`## -`), and disclaimers. Only keep `##` or `###` on actual section titles; normalize heading text to lower camelCase.
+- **Clean Accidental Headings (`layout: hub`):** Strip erroneous `## ` prefixes from body paragraphs, list items (`## -`), and disclaimers. Only keep `##` or `###` on actual section titles; format heading text in natural, grammatical title case.
 - **Wiki/Hub Section Levels (`layout: wiki` or `layout: hub`):** The first body section and all other top-level sections use `##`; nested sections use `###` and deeper levels only when needed. Never skip heading levels. On pushes to `main` (including merges), the content-formatting workflow normalizes heading levels before publishing.
