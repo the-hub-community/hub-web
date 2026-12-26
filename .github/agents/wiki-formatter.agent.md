@@ -4,6 +4,7 @@ The agent maintains canonical Jekyll content under `content/`, `_pros/`, and `_p
 
 ## Contract
 - Preserve facts, numbers, URLs, dates, and media placeholder tokens.
+- Before finishing, run `node scripts/format-wiki-pages.mjs` with every page created or changed for main as arguments in one batch. Do not rely on the main-branch workflow to format pages after merge.
 - Never invent or add videos/iframes. Only normalize video embeds already present in the input, preserving their exact source/ID and count; add one only when explicitly requested.
 - Canonicalize YAML front matter and Markdown body only.
 - Preserve existing valid `layout: wiki` or `layout: hub`, including on `index.md`; infer a default only when layout is missing or invalid (`hub` for index pages, `wiki` for other content pages). Keep `content_type` aligned with that layout.

@@ -117,7 +117,15 @@ function normalizeHeadingLevels(markdown) {
 }
 
 function cleanBody(body) {
+  const preservedHtml = [];
+  const preserveHtml = (html) => {
+    const token = `__PRESERVED_FESTIVAL_HTML_${preservedHtml.length}__`;
+    preservedHtml.push({ token, html });
+    return token;
+  };
   let out = body
+    .replace(/<article class="festival-card">[\s\S]*?<\/article>/gi, preserveHtml)
+    .replace(/<div class="festival-grid">[\s\S]*?<\/div>/gi, preserveHtml)
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")
@@ -194,7 +202,11 @@ function cleanBody(body) {
     return chunks.join("\n\n");
   }).join("\n");
   out = out.replace(/^-\s*({%\s*include\s+(?:media-figure|video-embed)[^%]*%})\s*(.+)$/gm, "$1\n\n- $2");
-  return indentInlineMapLinks(out) + "\n";
+  out = indentInlineMapLinks(out);
+  for (const { token, html } of preservedHtml.reverse()) {
+    out = out.replace(token, html);
+  }
+  return out + "\n";
 }
 
 const expiredBroadcastNames = [
@@ -243,8 +255,12 @@ for (const file of files) {
           : isIndex ? "hub" : "wiki";
         fm = unquotedYamlSet(fm, "layout", contentLayout);
         fm = unquotedYamlSet(fm, "content_type", contentLayout);
-        fm = yamlSet(fm, "community", fm.match(/^condo:\s*(.+)$/m)?.[1]?.replace(/["']/g, "") || "General");
-        fm = unquotedYamlSet(fm, "last_verified", "2026-12-05");
+        if (!/^community:/m.test(fm)) {
+          fm = yamlSet(fm, "community", fm.match(/^condo:\s*(.+)$/m)?.[1]?.replace(/["']/g, "") || "General");
+        }
+        if (!/^last_verified:/m.test(fm)) {
+          fm = unquotedYamlSet(fm, "last_verified", "2026-12-05");
+        }
         if (!/^summary:/m.test(fm)) {
           const summary = String(fm.match(/^title:\s*(.+)$/m)?.[1] || "Community resource").replace(/^["']|["']$/g, "");
           fm = yamlSet(fm, "summary", summary);
