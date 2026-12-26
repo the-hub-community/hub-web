@@ -18,164 +18,153 @@ submission_id: "page-my3p2uh1-nu3elrl6"
 last_checked: "2026-12-25"
 
 date: 2026-12-26T00:42:12.330Z
+content_type: wiki
+community: "mississauga-commuters"
+last_verified: 2026-12-05
+summary: "Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly & Free Options — Approx 1 Hour Drive"
 ---
 
-# Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly & Free Options — Approx 1 Hour Drive
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 TOP 5 CHRISTMAS LIGHTS NEAR MISSISSAUGA — KIDS FRIENDLY, DRIVE-THROUGH AND FREE ENTRY OPTIONS FOR THIS WEEKEND
 Last checked Dec 25, 2026. Looking for Christmas lights near Mississauga this weekend? This Top 5 guide covers kids friendly drive-through and walk-through displays, free entry favourites and ticketed nights out, most approx 1 hour drive from Mississauga. Best time to go is right at opening or just before closing for shorter lines and easier parking.
 
 1. WINTER FESTIVAL OF LIGHTS — NIAGARA FALLS (FREE ENTRY, DRIVE-THROUGH)
 
-• Why kids friendly: giant glowing animals, trees and a nightly fireworks moment through Jan 2 make this an easy wow for little passengers.
+- Why kids friendly: giant glowing animals, trees and a nightly fireworks moment through Jan 2 make this an easy wow for little passengers.
 
-• Drive-through or walk-through: drive-through route along the Niagara Parkway, Dufferin Islands and surrounding streets; you can also park and walk sections.
+- Drive-through or walk-through: drive-through route along the Niagara Parkway, Dufferin Islands and surrounding streets; you can also park and walk sections.
 
-• Free entry / ticketed: free entry; parking costs extra and donations are welcome.
+- Free entry / ticketed: free entry; parking costs extra and donations are welcome.
 
-• Dates and hours: Nov 14, 2026–Jan 10, 2027, nightly 5 p.m.–midnight; fireworks at 8 p.m. nightly Dec 18–Jan 2, weather permitting.
+- Dates and hours: Nov 14, 2026–Jan 10, 2027, nightly 5 p.m.–midnight; fireworks at 8 p.m. nightly Dec 18–Jan 2, weather permitting.
 
-• Approx drive time from Mississauga: approx 1 hour 15 minutes.
+- Approx drive time from Mississauga: approx 1 hour 15 minutes.
 
-• Parking / transit tip: use a paid lot near the falls and walk a short section, or use WEGO buses around the tourist area; best time to go is before the 8 p.m. fireworks.
+- Parking / transit tip: use a paid lot near the falls and walk a short section, or use WEGO buses around the tourist area; best time to go is before the 8 p.m. fireworks.
 
-• Source:
+- Source:
 
 [https://www.niagarafallstourism.com/wfol/](https://www.niagarafallstourism.com/wfol/)
 
-• Google Maps:
+- Google Maps:
 
 [https://www.google.com/maps/search/?api=1&query=Winter+Festival+of+Lights+Niagara+Falls](https://www.google.com/maps/search/?api=1&query=Winter+Festival+of+Lights+Niagara+Falls)
 
-• Apple Maps:
+- Apple Maps:
 
 [https://maps.apple.com/?q=Winter+Festival+of+Lights+Niagara+Falls](https://maps.apple.com/?q=Winter+Festival+of+Lights+Niagara+Falls)
 
 2. WINTERFEST AT CANADA'S WONDERLAND — VAUGHAN (KIDS FRIENDLY, WALK-THROUGH)
 
-• Why kids friendly: millions of lights, festive shows, a kids' dance party, treats and select rides turn this into a full family night out.
+- Why kids friendly: millions of lights, festive shows, a kids' dance party, treats and select rides turn this into a full family night out.
 
-• Drive-through or walk-through: walk-through theme-park event.
+- Drive-through or walk-through: walk-through theme-park event.
 
-• Free entry / ticketed: ticketed; daily tickets from $39.99 online plus fees and taxes, parking $39.99, children under 3 free and guests 65+ free with valid ID.
+- Free entry / ticketed: ticketed; daily tickets from $39.99 online plus fees and taxes, parking $39.99, children under 3 free and guests 65+ free with valid ID.
 
-• Dates and hours: select dates Nov 21, 2026–Jan 3, 2027; Dec 26–Jan 3 hours are 3–9 p.m. on open days — check the calendar before you go.
+- Dates and hours: select dates Nov 21, 2026–Jan 3, 2027; Dec 26–Jan 3 hours are 3–9 p.m. on open days — check the calendar before you go.
 
-• Approx drive time from Mississauga: approx 45–60 minutes.
+- Approx drive time from Mississauga: approx 45–60 minutes.
 
-• Parking / transit tip: on-site parking is simplest with kids; York Region Transit also serves the area. Best time to go is at 3 p.m. opening this weekend.
+- Parking / transit tip: on-site parking is simplest with kids; York Region Transit also serves the area. Best time to go is at 3 p.m. opening this weekend.
 
-• Source:
+- Source:
 
 [https://www.sixflags.com/canadaswonderland/events/winterfest](https://www.sixflags.com/canadaswonderland/events/winterfest)
 
-• Google Maps:
+- Google Maps:
 
 [https://www.google.com/maps/search/?api=1&query=Canada%27s+Wonderland+WinterFest+Vaughan](https://www.google.com/maps/search/?api=1&query=Canada%27s+Wonderland+WinterFest+Vaughan)
 
-• Apple Maps:
+- Apple Maps:
 
 [https://maps.apple.com/?q=Canada%27s+Wonderland+Vaughan](https://maps.apple.com/?q=Canada%27s+Wonderland+Vaughan)
 
 3. HOLIDAY LIGHTS AT CASA LOMA — TORONTO (KIDS FRIENDLY, WALK-THROUGH)
 
-• Why kids friendly: a real castle, glowing gardens, a light tunnel and festive performances feel like stepping into a storybook.
+- Why kids friendly: a real castle, glowing gardens, a light tunnel and festive performances feel like stepping into a storybook.
 
-• Drive-through or walk-through: walk-through indoor and outdoor experience; expect stairs.
+- Drive-through or walk-through: walk-through indoor and outdoor experience; expect stairs.
 
-• Free entry / ticketed: ticketed; Holiday Lights $50 online Dec 19–Jan 2 ($55 on site), children 3 and under free.
+- Free entry / ticketed: ticketed; Holiday Lights $50 online Dec 19–Jan 2 ($55 on site), children 3 and under free.
 
-• Dates and hours: select dates Dec 4, 2026–Jan 2, 2027; Holiday Lights entry 5:30–8 p.m., closes 8:30 p.m. Closed Dec 25.
+- Dates and hours: select dates Dec 4, 2026–Jan 2, 2027; Holiday Lights entry 5:30–8 p.m., closes 8:30 p.m. Closed Dec 25.
 
-• Approx drive time from Mississauga: approx 40–55 minutes.
+- Approx drive time from Mississauga: approx 40–55 minutes.
 
-• Parking / transit tip: limited parking nearby, so consider Dupont subway station and the uphill walk; best time to go is the first entry slot.
+- Parking / transit tip: limited parking nearby, so consider Dupont subway station and the uphill walk; best time to go is the first entry slot.
 
-• Source:
+- Source:
 
 [https://casaloma.ca/project/christmas-at-the-castle/](https://casaloma.ca/project/christmas-at-the-castle/)
 
-• Google Maps:
+- Google Maps:
 
 [https://www.google.com/maps/search/?api=1&query=Casa+Loma+Toronto](https://www.google.com/maps/search/?api=1&query=Casa+Loma+Toronto)
 
-• Apple Maps:
+- Apple Maps:
 
 [https://maps.apple.com/?q=Casa+Loma+Toronto](https://maps.apple.com/?q=Casa+Loma+Toronto)
 
 4. GLOW IN THE WILD AT TORONTO ZOO — TORONTO (KIDS FRIENDLY, WALK-THROUGH)
 
-• Why kids friendly: glowing animal lanterns, a light tunnel and s'mores make the zoo feel magical after dark.
+- Why kids friendly: glowing animal lanterns, a light tunnel and s'mores make the zoo feel magical after dark.
 
-• Drive-through or walk-through: walk-through, about 1 km, fully accessible and stroller-friendly.
+- Drive-through or walk-through: walk-through, about 1 km, fully accessible and stroller-friendly.
 
-• Free entry / ticketed: ticketed; $18 adult, $12 child ages 2–12, under 2 free; parking $18 per vehicle. Timed tickets required.
+- Free entry / ticketed: ticketed; $18 adult, $12 child ages 2–12, under 2 free; parking $18 per vehicle. Timed tickets required.
 
-• Dates and hours: select dates Nov 27, 2026–Jan 3, 2027, including Dec 26–Jan 3; 5:30–9:30 p.m., last entry 8:30 p.m.
+- Dates and hours: select dates Nov 27, 2026–Jan 3, 2027, including Dec 26–Jan 3; 5:30–9:30 p.m., last entry 8:30 p.m.
 
-• Approx drive time from Mississauga: approx 55–70 minutes.
+- Approx drive time from Mississauga: approx 55–70 minutes.
 
-• Parking / transit tip: on-site parking is easiest at night; TTC buses also run to the zoo. Best time to go is 5:30 p.m. for younger kids.
+- Parking / transit tip: on-site parking is easiest at night; TTC buses also run to the zoo. Best time to go is 5:30 p.m. for younger kids.
 
-• Source:
+- Source:
 
 [https://www.torontozoo.com/glowinthewild](https://www.torontozoo.com/glowinthewild)
 
-• Google Maps:
+- Google Maps:
 
 [https://www.google.com/maps/search/?api=1&query=Toronto+Zoo](https://www.google.com/maps/search/?api=1&query=Toronto+Zoo)
 
-• Apple Maps:
+- Apple Maps:
 
 [https://maps.apple.com/?q=Toronto+Zoo](https://maps.apple.com/?q=Toronto+Zoo)
 
 5. CAVALCADE OF LIGHTS — NATHAN PHILLIPS SQUARE, TORONTO (FREE ENTRY, WALK-THROUGH)
 
-• Why kids friendly: a huge glowing tree, light installations, skating and room to run around in the middle of downtown.
+- Why kids friendly: a huge glowing tree, light installations, skating and room to run around in the middle of downtown.
 
-• Drive-through or walk-through: walk-through public square display.
+- Drive-through or walk-through: walk-through public square display.
 
-• Free entry / ticketed: free entry; skate rentals and food cost extra.
+- Free entry / ticketed: free entry; skate rentals and food cost extra.
 
-• Dates and hours: Nov 28, 2026–Jan 7, 2027; tree lit daily 5 p.m.–11 p.m.
+- Dates and hours: Nov 28, 2026–Jan 7, 2027; tree lit daily 5 p.m.–11 p.m.
 
-• Approx drive time from Mississauga: approx 40–55 minutes.
+- Approx drive time from Mississauga: approx 40–55 minutes.
 
-• Parking / transit tip: use the City Hall Green P garage or take the subway to Queen station; best time to go is just before 5 p.m. this weekend.
+- Parking / transit tip: use the City Hall Green P garage or take the subway to Queen station; best time to go is just before 5 p.m. this weekend.
 
-• Source:
+- Source:
 
 [https://www.toronto.ca/explore-enjoy/festivals-events/cavalcade-of-lights/](https://www.toronto.ca/explore-enjoy/festivals-events/cavalcade-of-lights/)
 
-• Google Maps:
+- Google Maps:
 
 [https://www.google.com/maps/search/?api=1&query=Nathan+Phillips+Square+Toronto](https://www.google.com/maps/search/?api=1&query=Nathan+Phillips+Square+Toronto)
 
-• Apple Maps:
+- Apple Maps:
 
 [https://maps.apple.com/?q=Nathan+Phillips+Square+Toronto](https://maps.apple.com/?q=Nathan+Phillips+Square+Toronto)
 
 QUICK PICKS NEAR MISSISSAUGA THIS WEEKEND
 
-• Best drive-through and free entry: Winter Festival of Lights, Niagara Falls.
+- Best drive-through and free entry: Winter Festival of Lights, Niagara Falls.
 
-• Best kids friendly full evening: WinterFest in Vaughan or Glow in the Wild at Toronto Zoo.
+- Best kids friendly full evening: WinterFest in Vaughan or Glow in the Wild at Toronto Zoo.
 
-• Best free entry downtown stroll: Cavalcade of Lights.
+- Best free entry downtown stroll: Cavalcade of Lights.
 
-• Best time to go: arrive at opening, dress for standing outdoors, and recheck the official source before leaving — hours can change with weather.
+- Best time to go: arrive at opening, dress for standing outdoors, and recheck the official source before leaving — hours can change with weather.
 
 Last checked Dec 25, 2026.
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
