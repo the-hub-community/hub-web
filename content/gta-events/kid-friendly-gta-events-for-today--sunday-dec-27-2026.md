@@ -18,16 +18,14 @@ submission_id: "page-my6a11mk-0f9ykmk7"
 last_checked: "2026-12-27"
 
 date: 2026-12-27T20:04:13.144Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "Kid-Friendly GTA Events for Today – Sunday, Dec 27, 2026"
 ---
 
-# Kid-Friendly GTA Events for Today – Sunday, Dec 27, 2026
+{% include video-embed.html provider="youtube" id="MsYfl0Gd0YE" title="Video" %}
 
-<div class="lh-content-body">
-
-<div class="lh-section">
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/MsYfl0Gd0YE" allowfullscreen></iframe></div></div>
-
-<div class="lh-text">
 Here is a curated list of kid-friendly events happening today, Sunday, December 27, 2026, across the Greater Toronto Area. It focuses on indoor options for the winter weather, with two notable outdoor winter highlights included at the end. Note that as of late afternoon, a few earlier matinees have already passed, so remaining afternoon and evening hours/showtimes are highlighted.
 
 INDOOR EVENTS & ACTIVITIES
@@ -89,10 +87,3 @@ OUTDOOR WINTER HIGHLIGHTS
 - Details & Cost: Millions of holiday lights, live festive shows, ice skating beneath Wonder Mountain, and seasonal treats. Tickets start from approximately $45.
 - Official Link: [https://www.canadaswonderland.com/events/winterfest](https://www.canadaswonderland.com/events/winterfest)
 - YouTube Video: [https://www.youtube.com/watch?v=v4b79OX7Gws](https://www.youtube.com/watch?v=v4b79OX7Gws)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
