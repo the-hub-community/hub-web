@@ -11,13 +11,14 @@ notice_category: "other"
 
 date: 2026-12-28T16:02:19.194Z
 expires_at: 2027-01-02T16:02:19.194Z
+community: "mississauga-commuters"
 ---
 
-**Mississauga, your winter-break reset is here ✨**
+## Mississauga, your winter-break reset is here ✨
 
 Last checked: Dec 28, 2026
 
-**1. PAI Square One is now open — new Thai food near me in Mississauga**
+## 1. PAI Square One is now open — new Thai food near me in Mississauga
 
 - Where: PAI Northern Thai Kitchen, The Food District, Square One, 100 City Centre Drive, Mississauga.
 
@@ -37,7 +38,7 @@ Directions: Google Maps [https://www.google.com/maps/dir/?api=1&destination=100+
 
 Directions: Apple Maps [https://maps.apple.com/?daddr=100+City+Centre+Drive+Mississauga+ON](https://maps.apple.com/?daddr=100+City+Centre+Drive+Mississauga+ON)
 
-**2. PAMA winter break — kids friendly workshops Dec 29–Jan 3**
+## 2. PAMA winter break — kids friendly workshops Dec 29–Jan 3
 
 - Where: Peel Art Gallery, Museum and Archives (PAMA), 9 Wellington Street East, Brampton.
 
@@ -61,7 +62,7 @@ Directions: Google Maps [https://www.google.com/maps/dir/?api=1&destination=9+We
 
 Directions: Apple Maps [https://maps.apple.com/?daddr=9+Wellington+Street+East+Brampton+ON](https://maps.apple.com/?daddr=9+Wellington+Street+East+Brampton+ON)
 
-**3. Christmas tree collection in Mississauga — free drop-off in January**
+## 3. Christmas tree collection in Mississauga — free drop-off in January
 
 - Curbside: Peel Region collects real Christmas trees on select days in January; check your collection calendar for your day.
 
@@ -83,7 +84,7 @@ Directions: Google Maps [https://www.google.com/maps/dir/?api=1&destination=2255
 
 Directions: Apple Maps [https://maps.apple.com/?daddr=2255+Battleford+Road+Mississauga+ON](https://maps.apple.com/?daddr=2255+Battleford+Road+Mississauga+ON)
 
-**Before you go**
+## Before you go
 
 - Hours and workshop spots can change over the holidays, so open the source link for your pick before heading out.
 
