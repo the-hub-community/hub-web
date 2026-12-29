@@ -550,3 +550,29 @@ button, input, select, textarea { font: inherit; }
   }
   .civic-related-posts .civic-feed-grid { grid-template-columns: 1fr; }
 }
+
+.amcss {
+  margin: 0 0 12px;
+  border: 1px solid var(--civic-border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 16px;
+}
+
+.amcss h3 {
+  margin: 0 0 8px;
+  color: var(--civic-ink);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.amcss p {
+  margin: 0 0 8px;
+  color: var(--civic-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.amcss > :last-child {
+  margin-bottom: 0;
+}
