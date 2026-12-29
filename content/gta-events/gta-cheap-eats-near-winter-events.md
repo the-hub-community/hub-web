@@ -18,19 +18,15 @@ submission_id: "update-my945vjy-rnd5fqlr"
 last_checked: "2026-12-29"
 
 date: 2026-12-29T19:43:21.130Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "Countdown Crew Eats 🎆 Top 5 GTA Cheap Restaurants for New Year Parties & Catering Near Me — Dec 29, 2026"
 ---
 
-# Countdown Crew Eats 🎆 Top 5 GTA Cheap Restaurants for New Year Parties & Catering Near Me — Dec 29, 2026
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 New Year party food, sorted — dine in, order party trays, or book catering near me in the GTA. Prices and dates below were checked on each restaurant source. Last checked: Dec 29, 2026.
 
-**⚡ QUICK PICKS**
+## ⚡ QUICK PICKS
 
 - Best New Year dinner + catering: MOBA Toronto — Gala Dinner Dec 30–31, 2026, catering from $16.99 per person
 
@@ -42,13 +38,9 @@ New Year party food, sorted — dine in, order party trays, or book catering nea
 
 - Pasta trays for home parties: Palma Pasta Mississauga — trays serving 6–8, 15–18 and 20–24 people
 
-**1. MOBA Toronto — New Year Gala Dinner Dec 30–31 + Catering Near Trinity-Bellwoods**
+## 1. MOBA Toronto — New Year Gala Dinner Dec 30–31 + Catering Near Trinity-Bellwoods
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img0-moba_gucchi.jpg" alt="moba gucchi" title="moba gucchi" class="lh-fluid-img">
-</figure></div><div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img1-moba_interior.jpg" alt="moba interior" title="moba interior" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img0-moba_gucchi.jpg" alt="moba gucchi" %}{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img1-moba_interior.jpg" alt="moba interior" %}
 - 🎆 New Year Gala Dinner: Dec 30 and Dec 31, 2026 — a specially curated festive menu; tables are limited, reserve ahead.
 
 Source: [https://www.instagram.com/p/Dha5fu3FumI/](https://www.instagram.com/p/Dha5fu3FumI/)
@@ -79,11 +71,9 @@ Source: [https://www.instagram.com/p/Dhail0HoVyU/](https://www.instagram.com/p/D
 
 - 🧭 Apple Maps directions: [https://maps.apple.com/?daddr=MOBA%20Restaurant%2C%20869%20Dundas%20St%20W%2C%20Toronto%2C%20ON%20M6J%201V6](https://maps.apple.com/?daddr=MOBA%20Restaurant%2C%20869%20Dundas%20St%20W%2C%20Toronto%2C%20ON%20M6J%201V6)
 
-**2. Habibz Corner — Halal Party Special, Open Late Till 6 AM in Toronto**
+## 2. Habibz Corner — Halal Party Special, Open Late Till 6 AM in Toronto
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img2-habibz.jpg" alt="habibz" title="habibz" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img2-habibz.jpg" alt="habibz" %}
 - 🎉 Party Special $82.46: 4 platters, 4 pounds of wings, 4 sides and 4 pops — made for a home New Year party.
 
 Source: [https://order.online/en-AU/store/habibz-corner-toronto-32136679](https://order.online/en-AU/store/habibz-corner-toronto-32136679)
@@ -106,11 +96,9 @@ Source: [https://habibzcorner.com/](https://habibzcorner.com/)
 
 - 🧭 Apple Maps directions: [https://maps.apple.com/?daddr=Habibz%20Corner%2C%20578%20Queen%20St%20W%2C%20Toronto%2C%20ON](https://maps.apple.com/?daddr=Habibz%20Corner%2C%20578%20Queen%20St%20W%2C%20Toronto%2C%20ON)
 
-**3. Matka Biryani House — Cheap Catering in Mississauga, Hall for 125 Guests**
+## 3. Matka Biryani House — Cheap Catering in Mississauga, Hall for 125 Guests
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img3-matka_catering.jpg" alt="matka catering" title="matka catering" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img3-matka_catering.jpg" alt="matka catering" %}
 - 🍛 Vegetarian catering $13.99 per person takeout (9 items, minimum 25 people); dine-in $21.99 per person.
 
 Source: [https://matkabiryani.ca/catering](https://matkabiryani.ca/catering)
@@ -133,11 +121,9 @@ Source: [https://matkabiryani.ca/catering](https://matkabiryani.ca/catering)
 
 - 🧭 Apple Maps directions: [https://maps.apple.com/?daddr=Matka%20Biryani%20House%2C%201590%20Dundas%20St%20E%2C%20Mississauga%2C%20ON](https://maps.apple.com/?daddr=Matka%20Biryani%20House%2C%201590%20Dundas%20St%20E%2C%20Mississauga%2C%20ON)
 
-**4. Affy's Premium Grill — $12.99 Per Person Catering in Scarborough**
+## 4. Affy's Premium Grill — $12.99 Per Person Catering in Scarborough
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img4-affys_grill.jpg" alt="affys grill" title="affys grill" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img4-affys_grill.jpg" alt="affys grill" %}
 - 💸 Catering Package #1: $12.99 per person — 1 chicken dish, 1 rice dish, 1 pasta dish, roasted potatoes and garden salad included.
 
 Source: [https://affyspremiumgrillscarborough.com/catering/](https://affyspremiumgrillscarborough.com/catering/)
@@ -160,11 +146,9 @@ Source: [https://affyspremiumgrillscarborough.com/catering/](https://affyspremiu
 
 - 🧭 Apple Maps directions: [https://maps.apple.com/?daddr=Affy%27s%20Premium%20Grill%2C%2055%20Lebovic%20Ave%2C%20Scarborough%2C%20ON%20M1L%204V9](https://maps.apple.com/?daddr=Affy%27s%20Premium%20Grill%2C%2055%20Lebovic%20Ave%2C%20Scarborough%2C%20ON%20M1L%204V9)
 
-**5. Palma Pasta — Italian Pasta Trays for Home Parties in Mississauga & GTA**
+## 5. Palma Pasta — Italian Pasta Trays for Home Parties in Mississauga & GTA
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img5-palma_lasagna.jpg" alt="palma lasagna" title="palma lasagna" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798573398936-sec0-img5-palma_lasagna.jpg" alt="palma lasagna" %}
 - 🍝 Catering pasta trays — meat lasagna, vegetable lasagna, cannelloni, penne and ravioli for family celebrations and holiday gatherings.
 
 Source: [https://palmapasta.com/catering/pasta-trays/](https://palmapasta.com/catering/pasta-trays/)
@@ -187,7 +171,7 @@ Source: [https://palmapasta.com/catering/pasta-trays/](https://palmapasta.com/ca
 
 - 🧭 Apple Maps directions: [https://maps.apple.com/?daddr=Palma%20Pasta%2C%203485%20Semenyk%20Ct%2C%20Mississauga%2C%20ON](https://maps.apple.com/?daddr=Palma%20Pasta%2C%203485%20Semenyk%20Ct%2C%20Mississauga%2C%20ON)
 
-**📌 Plan your visit**
+## 📌 Plan your visit
 
 - Book MOBA first for Dec 30–31 — Gala Dinner tables are limited.
 
@@ -196,10 +180,3 @@ Source: [https://palmapasta.com/catering/pasta-trays/](https://palmapasta.com/ca
 - After midnight: Habibz Corner Queen West is open till 6 AM.
 
 - Prices can change. Check the source link before you order. Last checked: Dec 29, 2026.
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
