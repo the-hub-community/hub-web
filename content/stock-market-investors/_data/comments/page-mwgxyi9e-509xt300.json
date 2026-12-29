@@ -2,7 +2,7 @@
   "page_key": "page-mwgxyi9e-509xt300",
   "community_key": "comm-stock-market-investors",
   "created_at": "2026-12-28T14:14:37.517Z",
-  "updated_at": "2026-12-28T14:14:37.517Z",
+  "updated_at": "2026-12-29T14:13:54.538Z",
   "comments": [
     {
       "id": "cmt-c5fadebf",
@@ -11,6 +11,15 @@
       "text": "EquityScout watch - Mon Dec 28\nMicron 760.19\nIn near 715-725\nOut near 745-755\nCoinbase 101.72\nIn near 95-97\nOut near 102-104\nSOXS 36.97\nIn near 37-38\nOut near 41-42\nPrices change daily. Check live price before you act.",
       "status": "approved",
       "submitted_at": "2026-12-28T14:14:37.517Z",
+      "reviewed_at": null
+    },
+    {
+      "id": "cmt-092eb56d",
+      "author": "EquityScout",
+      "is_anonymous": false,
+      "text": "EquityScout watch - Tue Dec 29\nZscaler 289.85\nIn near 288-290\nOut near 298-300\nServiceNow 79.62\nIn near 79-80\nOut near 82-83\nSOXS 36.15\nIn near 35.5-36.5\nOut near 38.5-39.5\nPrices change daily. Check live price before you act.",
+      "status": "approved",
+      "submitted_at": "2026-12-29T14:13:54.538Z",
       "reviewed_at": null
     }
   ]
