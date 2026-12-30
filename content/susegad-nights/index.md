@@ -18,16 +18,12 @@ submission_id: "update-myajgvxw-ypu45f4c"
 last_checked: "2026-12-30"
 
 date: 2026-12-30T19:39:33.562Z
+content_type: wiki
+community: "Susegad Nights"
+last_verified: 2026-12-05
+summary: "Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, Cruise & Village Dance"
 ---
 
-# Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, Cruise & Village Dance
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 Welcome to Susegad Nights — your friendly corner for Goa events, beaches, food, parties and nearby areas. For Dec 31, 2026, choose your midnight mood: a beachfront electronic party, a famous club night, a family dinner cruise, a psytrance season gathering, or a joyful village dance. Book early, carry ID, and plan your ride home before the countdown.
 
 ## 🎉 QUICK COMPARISON
@@ -148,10 +144,3 @@ Apple Maps:
 - Alternate source:
 
 [https://www.goa.me/post/new-year-s-eve-in-goa-2026-big-parties-village-dances-and-quiet-midnights](https://www.goa.me/post/new-year-s-eve-in-goa-2026-big-parties-village-dances-and-quiet-midnights)
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
