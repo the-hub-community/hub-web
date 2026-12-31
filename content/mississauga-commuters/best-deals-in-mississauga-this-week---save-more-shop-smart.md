@@ -4,7 +4,7 @@ title: "Steals Before the Snow Melts ❄️ Mississauga Boxing Day Dec 26, 2026 
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-mwefwfvj-0c6qbf7z"
-submission_id: "update-my371jqr-0pjhgfuz"
+submission_id: "update-mybv5z78-zj2ogwie"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-my371jqr-0pjhgfuz"
 
 
 
-last_checked: "2026-12-25"
+last_checked: "2026-12-31"
 
-date: 2026-12-25T16:17:20.009Z
+date: 2026-12-31T17:54:46.099Z
 ---
 
 # Steals Before the Snow Melts ❄️ Mississauga Boxing Day Dec 26, 2026 Deals & Mall Hours
@@ -28,9 +28,11 @@ date: 2026-12-25T16:17:20.009Z
 
 
 <div class="lh-text">
+# Steals Before the Snow Melts ❄️ Mississauga Boxing Day Dec 26, 2026 Deals & Mall Hours
+
 # Last checked: Dec 25, 2026. Boxing Day is Sat Dec 26, 2026. Most malls are closed Dec 25.
 
-TOP PICKS: Samsung The Frame 65-inch TV Save $700 (41% off) at Best Buy ends Dec 28 — Beats Studio Pro Save $270 (57% off) ends Dec 31 — Mark's extra 25% off Dec 26-28
+TOP PICKS: Samsung The Frame 65-inch TV Save $700 (41% off) at Best Buy ends Dec 28 — Beats Studio Pro Save $270 (57% off) ends Dec 31 — Mark’s extra 25% off Dec 26-28
 
 Information only. Check the store link before you shop. Prices in CAD before tax.
 
@@ -50,7 +52,7 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario](https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario)
 
-- Lay's Potato Chips 177-235g $2.75 at No Frills, ends Dec 31, 2026
+- Lay’s Potato Chips 177-235g $2.75 at No Frills, ends Dec 31, 2026
 
 [https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2](https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2)
 
@@ -58,7 +60,7 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario](https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario)
 
-- Chapman's Premium Ice Cream 2L $4.99 at No Frills, ends Dec 31, 2026
+- Chapman’s Premium Ice Cream 2L $4.99 at No Frills, ends Dec 31, 2026
 
 [https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2](https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2)
 
@@ -110,7 +112,7 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img2-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
 </figure></div>
 
-- Mark's Boxing Week up to 60% off Dec 24-30, extra 25% off Dec 26-28, 2026, conditions on the link
+- Mark’s Boxing Week up to 60% off Dec 24-30, extra 25% off Dec 26-28, 2026, conditions on the link
 
 [https://www.marks.com/en.html](https://www.marks.com/en.html)
 
@@ -148,7 +150,7 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img3-food.jpg" alt="food" title="food" class="lh-fluid-img">
 </figure></div>
 
-- McDonald's buy $25 in gift cards by Dec 31, 2026 and get a free sandwich coupon, redeemable Jan 1-Feb 28, 2027, check details on the link
+- McDonald’s buy $25 in gift cards by Dec 31, 2026 and get a free sandwich coupon, redeemable Jan 1-Feb 28, 2027, check details on the link
 
 [https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
 
@@ -184,7 +186,7 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
 **EVENTS**
 
-- New Year's Eve at Celebration Square, 300 City Centre Dr, Thu Dec 31, 8 PM-midnight, free, fireworks, free MiWay 7 PM-4 AM
+- New Year’s Eve at Celebration Square, 300 City Centre Dr, Thu Dec 31, 8 PM-midnight, free, fireworks, free MiWay 7 PM-4 AM
 
 [https://www.mississauga.ca/city-of-mississauga-news/news/music-fireworks-and-fun-await-at-mississaugas-new-years-eve-celebration/](https://www.mississauga.ca/city-of-mississauga-news/news/music-fireworks-and-fun-await-at-mississaugas-new-years-eve-celebration/)
 
@@ -199,6 +201,15 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=5500+Rose+Cherry+Place+Mississauga](https://www.google.com/maps/dir/?api=1&destination=5500+Rose+Cherry+Place+Mississauga)
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=5500+Rose+Cherry+Place+Mississauga](https://maps.apple.com/?daddr=5500+Rose+Cherry+Place+Mississauga)
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+
+
+<div class="lh-text">
+⏰ Deal update — Last checked Dec 31, 2026: Boxing Day Dec 26 mall hours above are over. Ending today Dec 31, 2026: No Frills flyer items and Acer Swift Air 14; McDonald's $25 gift-card offer buy by Dec 31. Correction verified Dec 31 on Best Buy: Beats Studio Pro sale now ends Jan 7, 2027 (not Dec 31); iPhone 17 Pro deal ends Jan 7, 2027. 🔒 CLOSED — Samsung The Frame deal ended Dec 28, 2026; Mark's Boxing Week ended Dec 30, 2026. Dixie Outlet offers had no end date listed — check in store. Happy New Year!
 </div>
 <div class="lh-clear"></div>
 </div>
