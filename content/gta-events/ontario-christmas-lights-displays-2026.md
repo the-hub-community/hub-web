@@ -4,7 +4,7 @@ title: "Ontario Christmas Lights Displays 2026"
 condo: "gta-events"
 community_key: "comm-gta-events"
 page_key: "page-mx16qiod-v16pha4k"
-submission_id: "update-mxruvfam-3w9f787f"
+submission_id: "update-mybv2fhn-r4im4aez"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-mxruvfam-3w9f787f"
 
 
 
-last_checked: "2026-12-17"
+last_checked: "2026-12-31"
 
-date: 2026-12-17T17:51:10.671Z
+date: 2026-12-31T17:52:00.447Z
 ---
 
 # Ontario Christmas Lights Displays 2026
@@ -28,6 +28,8 @@ date: 2026-12-17T17:51:10.671Z
 
 
 <div class="lh-text">
+# Ontario Christmas Lights Displays 2026
+
 # Ontario Christmas Lights Displays 2026
 
 **Ontario Christmas Lights Displays** 2026
@@ -124,9 +126,12 @@ Last checked: Dec 17, 2026. Thirteen free Christmas lights displays across Ontar
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1796909708493-sec0-img3-uxbridge_fantasy_of_lights.jpg" alt="uxbridge fantasy of lights" title="uxbridge fantasy of lights" class="lh-fluid-img">
 </figure></div>
 
-- **<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
+- <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1797529869277-sec0-img0-lights_on_stratford.jpg" alt="lights on stratford" title="lights on stratford" class="lh-fluid-img">
-</figure></div>Lights On Stratford — Stratford**
+</figure></div>
+
+Lights On Stratford — Stratford
+
 - 7th annual winter festival of lights, theme Canada: Northern Lights — interactive light art across downtown Stratford, Market Square and Tom Patterson Island
 - Fri Dec 18, 2026 to Sun Jan 10, 2027, Thursdays to Sundays, 5–10 PM; free
 - Opening night Fri Dec 18, 6 PM, Market Square, with free hot chocolate
@@ -140,6 +145,15 @@ Last checked: Dec 17, 2026. Thirteen free Christmas lights displays across Ontar
 - **Christkindl Market — Kitchener — Dec 3–13, 2026 — Free entry**
 - Market stalls Dec 3–6 and 10–13, free live entertainment, some special events ticketed — full details on the Ontario Christmas Markets page
   - [https://hubcollective.ca/content/gta-events/ontario-christmas-markets-2026](https://hubcollective.ca/content/gta-events/ontario-christmas-markets-2026)
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+
+
+<div class="lh-text">
+🎉 Season update — Last checked Dec 31, 2026: Christmas is over, but most displays are still running — Oakville to Feb 15, 2027; Burlington, STACKT and Niagara to Jan 3–10, 2027; Waterloo and Uxbridge to Jan 2, 2027; Toronto Cavalcade to Jan 7, 2027; Whitby to Jan 4, 2027; Stratford to Jan 10, 2027. Last day Dec 31, 2026: Orangeville Christmas in the Park and Bloor-Yorkville Holiday Magic. 🔒 CLOSED — Singleton Family Christmas Display ended Dec 28, 2026; Christkindl Market ended Dec 13, 2026; Richmond Hill Merry Marketplace ended Dec 12, 2026. Happy New Year!
 </div>
 <div class="lh-clear"></div>
 </div>
