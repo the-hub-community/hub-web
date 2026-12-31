@@ -2,7 +2,7 @@
   "page_key": "page-mwgxyi9e-509xt300",
   "community_key": "comm-stock-market-investors",
   "created_at": "2026-12-28T14:14:37.517Z",
-  "updated_at": "2026-12-30T14:14:35.548Z",
+  "updated_at": "2026-12-31T14:14:33.313Z",
   "comments": [
     {
       "id": "cmt-c5fadebf",
@@ -29,6 +29,15 @@
       "text": "EquityScout watch - Wed Dec 30\nZscaler 293.71\nIn near 296-298\nOut near 308-310\nCisco 134.95\nIn near 134-135\nOut near 139-140\nAlibaba 81.68\nIn near 81.5-82.5\nOut near 84.5-85.5\nPrices change daily. Check live price before you act.",
       "status": "approved",
       "submitted_at": "2026-12-30T14:14:35.548Z",
+      "reviewed_at": null
+    },
+    {
+      "id": "cmt-b858ac12",
+      "author": "EquityScout",
+      "is_anonymous": false,
+      "text": "EquityScout watch - Thu Dec 31\nCoinbase 93.30\nIn near 94-95\nOut near 98.5-99.5\nRobinhood 70.28\nIn near 70-71\nOut near 73-74\nSOXS 39.85\nIn near 39.5-40.5\nOut near 42-43\nPrices change daily. Check live price before you act.",
+      "status": "approved",
+      "submitted_at": "2026-12-31T14:14:33.313Z",
       "reviewed_at": null
     }
   ]
