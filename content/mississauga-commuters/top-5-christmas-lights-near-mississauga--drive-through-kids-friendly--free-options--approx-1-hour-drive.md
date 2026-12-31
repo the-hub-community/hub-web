@@ -4,7 +4,7 @@ title: "Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-my3p2ufz-asamtj0a"
-submission_id: "update-my4nab5d-rinw9jai"
+submission_id: "update-mybrr3rs-5txb16cp"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-my4nab5d-rinw9jai"
 
 
 
-last_checked: "2026-12-26"
+last_checked: "2026-12-31"
 
-date: 2026-12-26T16:39:47.265Z
+date: 2026-12-31T16:19:13.024Z
 ---
 
 # Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly & Free Options — Approx 1 to 1.5 Hour Drive
@@ -36,7 +36,7 @@ date: 2026-12-26T16:39:47.265Z
 
 Christmas lights near Mississauga this weekend: kids friendly drive-through and walk-through displays, free entry favourites and ticketed nights out, most approx 1 to 1.5 hour drive from Mississauga — running on select dates through early January 2027.
 
-Last checked Dec 26, 2026.
+Last checked Dec 31, 2026.
 
 ### ✨ QUICK PICKS
 
@@ -44,7 +44,7 @@ Last checked Dec 26, 2026.
 
 **🚗 Drive-through: Winter Festival of Lights, Niagara Falls — drive the Niagara Parkway route.**
 
-**🚶 Walking only: WinterFest, Casa Loma, Toronto Zoo and Cavalcade - park and walk, not drive-through.**
+**🚶 Walking only: Winter Fest, Casa Loma, Toronto Zoo and Cavalcade - park and walk, not drive-through.**
 
 👨‍👩‍👧 Kids friendly: Winter Fest in Vaughan and Glow in the Wild at Toronto Zoo — full evenings for kids.
 
@@ -74,13 +74,9 @@ Last checked Dec 26, 2026.
 
 [https://www.niagarafallstourism.com/wfol/](https://www.niagarafallstourism.com/wfol/)
 
-• Google Maps:
+[🧭 Google Maps directions](https://www.google.com/maps/search/?api=1&query=Winter+Festival+of+Lights+Niagara+Falls)
 
-[https://www.google.com/maps/search/?api=1&query=Winter+Festival+of+Lights+Niagara+Falls](https://www.google.com/maps/search/?api=1&query=Winter+Festival+of+Lights+Niagara+Falls)
-
-• Apple Maps:
-
-[https://maps.apple.com/?q=Winter+Festival+of+Lights+Niagara+Falls](https://maps.apple.com/?q=Winter+Festival+of+Lights+Niagara+Falls)
+[🧭 Apple Maps directions](https://maps.apple.com/?q=Winter+Festival+of+Lights+Niagara+Falls)
 
 **2. WINTERFEST AT CANADA’S WONDERLAND — VAUGHAN (KIDS FRIENDLY, WALK-THROUGH)**
 
@@ -106,13 +102,9 @@ Last checked Dec 26, 2026.
 
 [https://www.sixflags.com/canadaswonderland/events/winterfest](https://www.sixflags.com/canadaswonderland/events/winterfest)
 
-• Google Maps:
+[🧭 Google Maps directions](https://www.google.com/maps/search/?api=1&query=Canada%27s+Wonderland+WinterFest+Vaughan)
 
-[https://www.google.com/maps/search/?api=1&query=Canada%27s+Wonderland+WinterFest+Vaughan](https://www.google.com/maps/search/?api=1&query=Canada%27s+Wonderland+WinterFest+Vaughan)
-
-• Apple Maps:
-
-[https://maps.apple.com/?q=Canada%27s+Wonderland+Vaughan](https://maps.apple.com/?q=Canada%27s+Wonderland+Vaughan)
+[🧭 Apple Maps directions](https://maps.apple.com/?q=Canada%27s+Wonderland+Vaughan)
 
 **3. HOLIDAY LIGHTS AT CASA LOMA — TORONTO (KIDS FRIENDLY, WALK-THROUGH)**
 
@@ -138,13 +130,9 @@ Last checked Dec 26, 2026.
 
 [https://casaloma.ca/project/christmas-at-the-castle/](https://casaloma.ca/project/christmas-at-the-castle/)
 
-• Google Maps:
+[🧭 Google Maps directions](https://www.google.com/maps/search/?api=1&query=Casa+Loma+Toronto)
 
-[https://www.google.com/maps/search/?api=1&query=Casa+Loma+Toronto](https://www.google.com/maps/search/?api=1&query=Casa+Loma+Toronto)
-
-• Apple Maps:
-
-[https://maps.apple.com/?q=Casa+Loma+Toronto](https://maps.apple.com/?q=Casa+Loma+Toronto)
+[🧭 Apple Maps directions](https://maps.apple.com/?q=Casa+Loma+Toronto)
 
 **4. GLOW IN THE WILD AT TORONTO ZOO — TORONTO (KIDS FRIENDLY, WALK-THROUGH)**
 
@@ -172,13 +160,9 @@ Last checked Dec 26, 2026.
 
 [https://www.torontozoo.com/glowinthewild](https://www.torontozoo.com/glowinthewild)
 
-• Google Maps:
+[🧭 Google Maps directions](https://www.google.com/maps/search/?api=1&query=Toronto+Zoo)
 
-[https://www.google.com/maps/search/?api=1&query=Toronto+Zoo](https://www.google.com/maps/search/?api=1&query=Toronto+Zoo)
-
-• Apple Maps:
-
-[https://maps.apple.com/?q=Toronto+Zoo](https://maps.apple.com/?q=Toronto+Zoo)
+[🧭 Apple Maps directions](https://maps.apple.com/?q=Toronto+Zoo)
 
 **5. CAVALCADE OF LIGHTS — NATHAN PHILLIPS SQUARE, TORONTO (FREE ENTRY, WALK-THROUGH)**
 
@@ -204,13 +188,9 @@ Last checked Dec 26, 2026.
 
 [https://www.toronto.ca/explore-enjoy/festivals-events/cavalcade-of-lights/](https://www.toronto.ca/explore-enjoy/festivals-events/cavalcade-of-lights/)
 
-• Google Maps:
+[🧭 Google Maps directions](https://www.google.com/maps/search/?api=1&query=Nathan+Phillips+Square+Toronto)
 
-[https://www.google.com/maps/search/?api=1&query=Nathan+Phillips+Square+Toronto](https://www.google.com/maps/search/?api=1&query=Nathan+Phillips+Square+Toronto)
-
-• Apple Maps:
-
-[https://maps.apple.com/?q=Nathan+Phillips+Square+Toronto](https://maps.apple.com/?q=Nathan+Phillips+Square+Toronto)
+[🧭 Apple Maps directions](https://maps.apple.com/?q=Nathan+Phillips+Square+Toronto)
 
 ### 🧭 PLAN YOUR VISIT
 
