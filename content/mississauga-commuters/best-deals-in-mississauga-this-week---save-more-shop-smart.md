@@ -18,29 +18,19 @@ submission_id: "update-mybv5z78-zj2ogwie"
 last_checked: "2026-12-31"
 
 date: 2026-12-31T17:54:46.099Z
+content_type: wiki
+community: "mississauga-commuters"
+last_verified: 2026-12-05
+summary: "Steals Before the Snow Melts ❄️ Mississauga Boxing Day Dec 26, 2026 Deals & Mall Hours"
 ---
-
-# Steals Before the Snow Melts ❄️ Mississauga Boxing Day Dec 26, 2026 Deals & Mall Hours
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-# Steals Before the Snow Melts ❄️ Mississauga Boxing Day Dec 26, 2026 Deals & Mall Hours
-
-# Last checked: Dec 25, 2026. Boxing Day is Sat Dec 26, 2026. Most malls are closed Dec 25.
 
 TOP PICKS: Samsung The Frame 65-inch TV Save $700 (41% off) at Best Buy ends Dec 28 — Beats Studio Pro Save $270 (57% off) ends Dec 31 — Mark’s extra 25% off Dec 26-28
 
 Information only. Check the store link before you shop. Prices in CAD before tax.
 
-**GROCERIES**
+## GROCERIES
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img0-groceries.jpg" alt="groceries" title="groceries" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img0-groceries.jpg" alt="groceries" %}
 
 No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
@@ -68,11 +58,9 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario](https://maps.apple.com/?daddr=No+Frills+Mississauga+Ontario)
 
-**ELECTRONICS**
+## ELECTRONICS
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img1-electronics.jpg" alt="electronics" title="electronics" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img1-electronics.jpg" alt="electronics" %}
 
 - Samsung The Frame 65-inch QLED TV $999.99, Save $700 (41% off) at Best Buy, ends Dec 28, 2026
 
@@ -106,11 +94,9 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga](https://maps.apple.com/?daddr=Best+Buy+Express+5100+Erin+Mills+Pkwy+Mississauga)
 
-**FASHION**
+## FASHION
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img2-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img2-fashion.jpg" alt="fashion" %}
 
 - Mark’s Boxing Week up to 60% off Dec 24-30, extra 25% off Dec 26-28, 2026, conditions on the link
 
@@ -144,11 +130,9 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
 
-**FOOD**
+## FOOD
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img3-food.jpg" alt="food" title="food" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798215438051-sec0-img3-food.jpg" alt="food" %}
 
 - McDonald’s buy $25 in gift cards by Dec 31, 2026 and get a free sandwich coupon, redeemable Jan 1-Feb 28, 2027, check details on the link
 
@@ -158,7 +142,7 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=McDonalds+Mississauga+Ontario](https://maps.apple.com/?daddr=McDonalds+Mississauga+Ontario)
 
-**MALL HOURS - BOXING DAY DEC 26**
+## MALL HOURS - BOXING DAY DEC 26
 
 - Square One, 100 City Centre Dr, Mississauga, Dec 26 8 AM-9 PM, Dec 25 closed
 
@@ -184,7 +168,7 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga](https://maps.apple.com/?daddr=Dixie+Outlet+Mall+1250+South+Service+Rd+Mississauga)
 
-**EVENTS**
+## EVENTS
 
 - New Year’s Eve at Celebration Square, 300 City Centre Dr, Thu Dec 31, 8 PM-midnight, free, fireworks, free MiWay 7 PM-4 AM
 
@@ -201,19 +185,7 @@ No Frills flyer Dec 25-31, 2026, prices can vary by store.
 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=5500+Rose+Cherry+Place+Mississauga](https://www.google.com/maps/dir/?api=1&destination=5500+Rose+Cherry+Place+Mississauga)
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=5500+Rose+Cherry+Place+Mississauga](https://maps.apple.com/?daddr=5500+Rose+Cherry+Place+Mississauga)
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
+⏰ Deal update — Last checked Dec 31, 2026: Boxing Day Dec 26 mall hours above are over. Ending today Dec 31, 2026: No Frills flyer items and Acer Swift Air 14; McDonald's $25 gift-card offer buy by Dec 31. Correction verified Dec 31 on Best Buy: Beats Studio Pro sale now ends Jan 7, 2027 (not Dec 31); iPhone 17 Pro deal ends Jan 7, 2027. 🔒 CLOSED — Samsung The Frame deal ended Dec 28, 2026; Mark's Boxing Week ended Dec 30, 2026.
 
-
-<div class="lh-text">
-⏰ Deal update — Last checked Dec 31, 2026: Boxing Day Dec 26 mall hours above are over. Ending today Dec 31, 2026: No Frills flyer items and Acer Swift Air 14; McDonald's $25 gift-card offer buy by Dec 31. Correction verified Dec 31 on Best Buy: Beats Studio Pro sale now ends Jan 7, 2027 (not Dec 31); iPhone 17 Pro deal ends Jan 7, 2027. 🔒 CLOSED — Samsung The Frame deal ended Dec 28, 2026; Mark's Boxing Week ended Dec 30, 2026. Dixie Outlet offers had no end date listed — check in store. Happy New Year!
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
+Dixie Outlet offers had no end date listed — check in store. Happy New Year!
