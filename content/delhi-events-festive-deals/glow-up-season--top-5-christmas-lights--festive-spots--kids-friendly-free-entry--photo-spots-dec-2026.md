@@ -4,7 +4,7 @@ title: "Glow-Up Season ✨ Top 5 Christmas Lights & Festive Spots — Kids Frien
 condo: "delhi-events-festive-deals"
 community_key: "comm-delhi-events-festive-deals"
 page_key: "page-my4p9f34-qt2y9pfm"
-submission_id: "update-mybv4huo-fvz47avt"
+submission_id: "update-mydd85fv-f6wbugnf"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mybv4huo-fvz47avt"
 
 last_checked: "2026-12-31"
 
-date: 2026-12-31T17:53:36.579Z
+date: 2027-01-01T19:08:06.354Z
 ---
 
 # Glow-Up Season ✨ Top 5 Christmas Lights & Festive Spots — Kids Friendly, Free Entry & Photo Spots Dec 2026
@@ -28,7 +28,7 @@ date: 2026-12-31T17:53:36.579Z
 
 
 <div class="lh-text">
-✨ Golden lights, giant trees and Santa photo corners — five kids-friendly festive stops for an easy evening out, with free entry at most spots and plenty of photo spots.
+# ✨ Golden lights, giant trees and Santa photo corners — five kids-friendly festive stops for an easy evening out, with free entry at most spots and plenty of photo spots.
 
 Last checked: Dec 26, 2026
 
@@ -175,15 +175,8 @@ Stroll past illuminated trees for festive photos with the kids.
 - Go after dark for the lights, and check each source link before you travel.
 
 Last checked: Dec 26, 2026
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
-
-
-<div class="lh-text">
-🎉 Season update — Last checked Dec 31, 2026: Christmas is over — Happy New Year! Still running: Santa's Atelier at Nexus Select CITYWALK to Jan 3, 2027. Connaught Place, DLF Cyber Hub, DLF Mall of India and Ambience Mall were listed for the Dec 2026 festive season with no end date given — check each source before going; do not assume they are still up.
+🎉 Season update — Last checked Dec 31, 2026: Christmas is over — Happy New Year! Still running: Santa’s Atelier at Nexus Select CITYWALK to Jan 3, 2027. Connaught Place, DLF Cyber Hub, DLF Mall of India and Ambience Mall were listed for the Dec 2026 festive season with no end date given — check each source before going; do not assume they are still up.
 </div>
 <div class="lh-clear"></div>
 </div>
