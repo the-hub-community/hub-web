@@ -4,7 +4,7 @@ title: "Niagara Falls Winter Festival of Lights 2026–27"
 condo: "gta-events"
 community_key: "comm-gta-events"
 page_key: "page-mwq3eiab-nb3f0dyd"
-submission_id: "update-myd6xozy-4433i9ut"
+submission_id: "update-mydd2v5d-wkhicqz0"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-myd6xozy-4433i9ut"
 
 last_checked: "2026-12-31"
 
-date: 2027-01-01T16:12:00.718Z
+date: 2027-01-01T19:03:59.635Z
 ---
 
 # Niagara Falls Winter Festival of Lights 2026–27
@@ -28,7 +28,7 @@ date: 2027-01-01T16:12:00.718Z
 
 
 <div class="lh-text">
-# Niagara Falls Winter Festival of Lights 2026–27
+#
 
 ## Last checked: Dec 19, 2026
 
@@ -91,15 +91,10 @@ Video
   - [https://www.facebook.com/reel/1183165877703061/](https://www.facebook.com/reel/1183165877703061/)
 
 🎉 Season update — Last checked Dec 31, 2026: Christmas is over, but the Winter Festival of Lights is still running to Jan 10, 2027. Tonight Dec 31, 2026: fireworks 9 p.m. and midnight, plus Riley Green concert. Fireworks nightly 8 p.m. to Jan 2, 2027, final shows Jan 8–9, 2027. 🔒 CLOSED — Santa visits ended Dec 19, 2026. Happy New Year!
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/8uQbP5vc8Vg" allowfullscreen></iframe></div></div>
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/8uQbP5vc8Vg" title="YouTube video" allowfullscreen></iframe></div></div>
 
-<div class="lh-text">
-🎆 WATCH: NIAGARA FALLS NEW YEAR'S EVE FIREWORKS — Dec. 31, 2026 / Jan. 1, 2027. 9 p.m. complete show welcoming 2027 (Moments With Naved, posted Dec. 31, 2026). Video title: NIAGARA FALLS NEW YEAR’S EVE FIREWORKS! 🎆🇨🇦 | 9 PM Complete Show Welcoming 2027
+🎆 WATCH: NIAGARA FALLS NEW YEAR’S EVE FIREWORKS — Dec. 31, 2026 / Jan. 1, 2027. 9 p.m. complete show welcoming 2027 (Moments With Naved, posted Dec. 31, 2026). Video title: NIAGARA FALLS NEW YEAR’S EVE FIREWORKS! 🎆🇨🇦 | 9 PM Complete Show Welcoming 2027
 </div>
 <div class="lh-clear"></div>
 </div>
