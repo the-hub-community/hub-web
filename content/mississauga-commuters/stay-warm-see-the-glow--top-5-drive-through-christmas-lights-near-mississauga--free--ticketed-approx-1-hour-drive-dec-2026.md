@@ -4,7 +4,7 @@ title: "Stay Warm, See the Glow Top 5 Drive-Through Christmas Lights in the GTA 
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-my4nj5tq-hu3h4k7n"
-submission_id: "update-mybqest8-gmjp1bl1"
+submission_id: "update-mydcxpvu-dg60xhpi"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mybqest8-gmjp1bl1"
 
 last_checked: "2026-12-31"
 
-date: 2026-12-31T15:41:39.364Z
+date: 2027-01-01T18:59:59.777Z
 ---
 
 # Stay Warm, See the Glow Top 5 Drive-Through Christmas Lights in the GTA — Free & Ticketed, Approx 1 Hour Drive Dec 2026
@@ -28,7 +28,7 @@ date: 2026-12-31T15:41:39.364Z
 
 
 <div class="lh-text">
-🔒 CLOSED — Journey Into Enchantment, Ajax ended Dec 26, 2026; kept for reference/comparison. Free and ticketed options for Dec 2026, with drive times, prices.
+# 🔒 CLOSED — Journey Into Enchantment, Ajax ended Dec 26, 2026; kept for reference/comparison. Free and ticketed options for Dec 2026, with drive times, prices.
 
 **Last checked:** Dec 31, 2026
 
@@ -99,7 +99,7 @@ Cars nightly to Jan 1, 2027 (Jan 2 walk-only 5–9 p.m.); hours vary 5–11 p.m.
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798303599780-sec0-img3-3_journey_ajax.jpg" alt="3 journey ajax" title="3 journey ajax" class="lh-fluid-img">
 </figure></div>
 
-🔒 CLOSED — ended Dec 26, 2026,  5:15–10:30 p.m., 15-min slots
+🔒 CLOSED — ended Dec 26, 2026, 5:15–10:30 p.m., 15-min slots
 
 ### Journey Into Enchantment — Ajax — 🔒 CLOSED — ended Dec 26, 2026
 
