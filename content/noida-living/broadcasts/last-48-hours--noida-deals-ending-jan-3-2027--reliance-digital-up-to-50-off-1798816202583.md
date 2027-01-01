@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2027-01-01T15:10:03.370Z
 expires_at: 2027-01-06T15:10:03.370Z
+community: "Noida Living"
 ---
 
 Ending Jan 3, 2027 in Noida: Reliance Digital up to 50% off (BPL 8kg washer INR 16,990, 47% off) at DLF Mall of India, Sector 18 — https://www.reliancedigital.in/c/resource-center/bg/new-year-washing-machine-offers
