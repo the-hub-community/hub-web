@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2027-01-01T15:11:19.223Z
 expires_at: 2027-01-06T15:11:19.223Z
+community: "North York Living"
 ---
 
 Ending Jan 3, 2027 in North York: Best Buy Sony WF-1000XM6 CAD 279.99, save CAD 150 (about 35% off) — https://www.bestbuy.ca/en-ca/product/sony-wf-1000xm6-in-ear-noise-cancelling-true-wireless-earbuds-silver/19741474
