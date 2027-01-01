@@ -4,7 +4,7 @@ title: "Ontario Christmas Markets 2026"
 condo: "gta-events"
 community_key: "comm-gta-events"
 page_key: "page-mwwi30u4-r4f8j7u7"
-submission_id: "update-mybux8kb-hrzsaj6y"
+submission_id: "update-mydd1zsk-bexaazsq"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mybux8kb-hrzsaj6y"
 
 last_checked: "2026-12-31"
 
-date: 2026-12-31T17:47:58.611Z
+date: 2027-01-01T19:03:19.106Z
 ---
 
 # Ontario Christmas Markets 2026
@@ -28,11 +28,7 @@ date: 2026-12-31T17:47:58.611Z
 
 
 <div class="lh-text">
-# Ontario Christmas Markets 2026
-
-# Ontario Christmas Markets 2026
-
-# Ontario Christmas Markets 2026
+#
 
 Last checked: Dec 9, 2026. Christmas markets across Ontario for the 2026 holiday season. Check each official link before you go.
 
@@ -88,17 +84,10 @@ Last checked: Dec 9, 2026. Christmas markets across Ontario for the 2026 holiday
 
 ### Video
 
-### Video
+###
 
 Video
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
-
-
-<div class="lh-text">
 🎉 Season update — Last checked Dec 31, 2026: Christmas is over, but Distillery Winter Village and Elora Christmas Market are still running to Jan 3, 2027. 🔒 CLOSED — Niemi Family Farm Christmas Market ended Dec 19, 2026; St. Lawrence Market Winter Market ended Dec 22, 2026; Evergreen Winter Market ended Dec 20, 2026; Christkindl Market ended Dec 13, 2026; Holiday Fair in the Square ended Dec 20, 2026. Happy New Year — check each official link before you go.
 </div>
 <div class="lh-clear"></div>
