@@ -4,7 +4,7 @@ title: "Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, 
 condo: "Susegad Nights"
 community_key: "comm-susegad-nights"
 page_key: "page-my4prf0h-g4zghhcs"
-submission_id: "update-mycblyaj-5e30dtce"
+submission_id: "update-myd73pft-95pmsc5q"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mycblyaj-5e30dtce"
 
 last_checked: "2026-12-30"
 valid_until: "2027-01-01"
-date: 2027-01-01T01:35:04.743Z
+date: 2027-01-01T16:16:41.317Z
 ---
 
 # Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, Cruise & Village Dance
@@ -28,6 +28,8 @@ date: 2027-01-01T01:35:04.743Z
 
 
 <div class="lh-text">
+# Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, Cruise & Village Dance
+
 Welcome to Susegad Nights — your friendly corner for Goa events, beaches, food, parties and nearby areas. For Dec 31, 2026, choose your midnight mood: a beachfront electronic party, a famous club night, a family dinner cruise, a psytrance season gathering, or a joyful village dance. Book early, carry ID, and plan your ride home before the countdown.
 
 ## 🎉 QUICK COMPARISON
@@ -40,7 +42,7 @@ Welcome to Susegad Nights — your friendly corner for Goa events, beaches, food
 
 ## 🎉 1. ANJUNADEEP OPEN AIR — THALASSA, ASHWEM
 
-🎉
+### 🎉
 
 **Price:** final phase from ₹6,500, earlier phases sold out.**Time:** Dec 31, 2026, 4:00 p.m.–3:00 a.m. Area: Ashwem. Age: 21+; carry government ID.
 
@@ -58,7 +60,7 @@ Source:
 
 ## 🎉 2. TITO’S — BAGA
 
-🎉
+### 🎉
 
 **Price:** couple ₹3,000, stag ₹3,500, lady ₹1,000 cover.**Time:** Dec 31, 2026, 7:00 p.m.–3:00 a.m. Area: Baga.
 
@@ -76,7 +78,7 @@ Source:
 
 ## 🎉 3. PARADISE CRUISES — MANDOVI RIVER, PANJIM
 
-🎉
+### 🎉
 
 **Price:** from ₹2,300; children under 5 free.**Time:** Dec 31, 2026, 9:30 p.m.–12:30 a.m. Area: Mandovi River, Panjim.
 
@@ -94,7 +96,7 @@ Source:
 
 ## 🎉 4. HILLTOP ENTER THE VOID — VAGATOR
 
-🎉
+### 🎉
 
 **Price:** season pass ₹8,999–₹39,999.**Time:** Dec 30, 2026–Jan 1, 2027. Area: Vagator.
 
@@ -112,7 +114,7 @@ Source:
 
 ## 🎉 5. CRYSTAL BALL — NAVELIM, SALCETE
 
-🎉
+### 🎉
 
 **Price:** early bird ₹500; tables ₹1,500–₹5,000, fees extra.**Time:** Dec 31, 2026, 10:00 p.m.–6:00 a.m. Area: Navelim, Salcete.
 
@@ -138,6 +140,15 @@ Source:
 - Alternate source:
 
 [https://www.goa.me/post/new-year-s-eve-in-goa-2026-big-parties-village-dances-and-quiet-midnights](https://www.goa.me/post/new-year-s-eve-in-goa-2026-big-parties-village-dances-and-quiet-midnights)
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/LOJioiUqXEo" allowfullscreen></iframe></div></div>
+
+<div class="lh-text">
+🎆 WATCH: CANDOLIM BEACH, GOA NEW YEAR 2027 FIREWORKS — Jan. 1, 2027. Midnight fireworks celebration at Candolim Beach (bangaloretravelin, posted Dec. 31, 2026). Video title: Candolim Beach Goa New Year 2027 🎆 Midnight Fireworks Celebration | Insane Crowd & Nightlife!
 </div>
 <div class="lh-clear"></div>
 </div>
