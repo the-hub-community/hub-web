@@ -11,6 +11,7 @@ notice_category: "other"
 
 date: 2027-01-01T15:10:39.067Z
 expires_at: 2027-01-06T15:10:39.067Z
+community: "Bangalore Living"
 ---
 
 Ending Jan 3, 2027 in Bangalore: AJIO Bank of Baroda debit 10% instant discount, max INR 1,000, min INR 3,000, online — https://www.ajio.com/bankofbaroda-tnc
