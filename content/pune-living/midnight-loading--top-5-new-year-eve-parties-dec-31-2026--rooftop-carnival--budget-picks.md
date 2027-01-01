@@ -4,7 +4,7 @@ title: "Midnight Loading… ⏳ Top 5 New Year Eve Parties Dec 31, 2026 — Roof
 condo: "pune-living"
 community_key: "comm-pune-living"
 page_key: "page-my4pmbty-uko352mn"
-submission_id: "update-myd72m6f-x0s3h0k9"
+submission_id: "update-mydd5hot-k0irqbup"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-myd72m6f-x0s3h0k9"
 
 last_checked: "2026-12-30"
 valid_until: "2027-01-01"
-date: 2027-01-01T16:15:50.457Z
+date: 2027-01-01T19:06:02.307Z
 ---
 
 # Midnight Loading… ⏳ Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Carnival & Budget Picks
@@ -28,8 +28,6 @@ date: 2027-01-01T16:15:50.457Z
 
 
 <div class="lh-text">
-# Midnight Loading… ⏳ Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Carnival & Budget Picks
-
 # 🎉 Five New Year Eve parties for Dec 31, 2026 — rooftop, carnival and budget picks, with price, time and area for each.
 
 - Last checked: Dec 30, 2026.
@@ -165,14 +163,9 @@ date: 2027-01-01T16:15:50.457Z
 - 🪪 Carry photo ID; every party here is 21+.
 - 🚕 Book the ride home early, or name a driver who is not drinking.
 - ⏳ Last checked Dec 30, 2026 — early-bird prices can rise, so book soon.
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/GB0vZwN_Uus" allowfullscreen></iframe></div></div>
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/GB0vZwN_Uus" title="YouTube video" allowfullscreen></iframe></div></div>
 
-<div class="lh-text">
 🎆 WATCH: PUNE NEW YEAR 2027 FIREWORKS — Jan. 1, 2027. Pune welcomes 2027 with fireworks (Digant_The Limitless Horizon, posted Jan. 1, 2027). Video title: Pune Welcomes 2027 🎆 | New Year Celebration & Fireworks | Happy New Year!
 </div>
 <div class="lh-clear"></div>
