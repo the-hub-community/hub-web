@@ -4,7 +4,7 @@ title: "NYC Is Glowing ✨ Christmas & New Year 2026 — Trees, Markets, Lights 
 condo: "Empire State of Fun"
 community_key: "comm-empire-state-of-fun"
 page_key: "page-my1vexf7-krjkzegn"
-submission_id: "update-mybv569c-04umoz26"
+submission_id: "update-myd6z1t4-lfih5oz6"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mybv569c-04umoz26"
 
 last_checked: "2026-12-31"
 
-date: 2026-12-31T17:54:08.446Z
+date: 2027-01-01T16:13:04.070Z
 ---
 
 # NYC Is Glowing ✨ Christmas & New Year 2026 — Trees, Markets, Lights & Times Square + Nearby Gems
@@ -28,6 +28,8 @@ date: 2026-12-31T17:54:08.446Z
 
 
 <div class="lh-text">
+# NYC Is Glowing ✨ Christmas & New Year 2026 — Trees, Markets, Lights & Times Square + Nearby Gems
+
 - New York City plus nearby New Jersey, Long Island and Westchester — trees, markets, rinks, lights and Times Square.
 - Prices are in US dollars where shown. Check the official source before you go; weather can change hours.
 
@@ -200,15 +202,17 @@ Video
 
 - Best market and rink together: Bryant Park Winter Village
 - Best New Year’s Eve moment: Times Square ball drop
+
+🎉 Season update — Last checked Dec 31, 2026: Christmas is over — tonight is Times Square New Year’s Eve, ball drop at midnight. Still running: Rockefeller Tree to mid-Jan 2027 (5 a.m.–9 p.m. Dec 31); Bryant Park Shops to Jan 3, 2027, rink to Feb 28, 2027; Rockettes to Jan 4, 2027; Wollman Rink to Mar 16, 2027; Lightscape, Magic of Lights and Untermyer to Jan 3, 2027; NYBG Train Show to Jan 10, 2027. Last day Dec 31, 2026: Columbus Circle Holiday Market and Turtle Back Zoo Holiday Lights. Happy New Year!
 </div>
 <div class="lh-clear"></div>
 </div>
 
 <div class="lh-section">
-
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/1pfJJ2zwwmg" allowfullscreen></iframe></div></div>
 
 <div class="lh-text">
-🎉 Season update — Last checked Dec 31, 2026: Christmas is over — tonight is Times Square New Year's Eve, ball drop at midnight. Still running: Rockefeller Tree to mid-Jan 2027 (5 a.m.–9 p.m. Dec 31); Bryant Park Shops to Jan 3, 2027, rink to Feb 28, 2027; Rockettes to Jan 4, 2027; Wollman Rink to Mar 16, 2027; Lightscape, Magic of Lights and Untermyer to Jan 3, 2027; NYBG Train Show to Jan 10, 2027. Last day Dec 31, 2026: Columbus Circle Holiday Market and Turtle Back Zoo Holiday Lights. Happy New Year!
+🎆 WATCH: TIMES SQUARE, NEW YORK NEW YEAR FIREWORKS — Dec. 31, 2026 / Jan. 1, 2027. New Year's countdown 2027 ball drop and fireworks in New York (Associated Press, streamed Dec. 31, 2026). Video title: New Year’s countdown 2027: LIVE ball drop and fireworks in New York
 </div>
 <div class="lh-clear"></div>
 </div>
