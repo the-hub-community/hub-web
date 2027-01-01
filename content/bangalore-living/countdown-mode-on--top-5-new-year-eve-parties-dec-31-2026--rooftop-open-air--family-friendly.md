@@ -4,7 +4,7 @@ title: "Countdown Mode On 🎆 Top 5 New Year Eve Parties Dec 31, 2026 — Rooft
 condo: "bangalore-living"
 community_key: "comm-bangalore-living"
 page_key: "page-my4pg64x-r3sdj03m"
-submission_id: "update-myak0hx1-eh09dbtb"
+submission_id: "update-myd71ce4-l0zo80g1"
 
 
 
@@ -17,21 +17,21 @@ submission_id: "update-myak0hx1-eh09dbtb"
 
 last_checked: "2026-12-30"
 valid_until: "2027-01-01"
-date: 2026-12-30T19:54:48.410Z
-content_type: wiki
-community: "bangalore-living"
-last_verified: 2026-12-05
-summary: "Countdown Mode On 🎆 Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Open Air & Family Friendly"
+date: 2027-01-01T16:14:51.065Z
 ---
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306819324-sec0-img0-1_high_ultra.jpg" alt="Countdown Mode On 🎆 Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Open Air & Family Friendly" %}
+# Countdown Mode On 🎆 Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Open Air & Family Friendly
 
+<div class="lh-content-body">
+
+<div class="lh-section">
+
+
+<div class="lh-text">
 Five ways to ring in Dec 31, 2026 — a rooftop DJ night, a big open-air party, a carnival-style celebration, a hotel party and a family-friendly bhajan clubbing night. Prices can rise as Dec 31 approaches, so book early. Check police closing rules before you go, as closing times can change.
 Last checked: Dec 26, 2026
 
 1. HIGH ULTRA LOUNGE — SHERATON GRAND BRIGADE GATEWAY
-
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306819324-sec0-img1-1_high_ultra.jpg" alt="1 high ultra" %}
 
 ## 🎉 Rooftop with DJ Suketu | ₹4,499 woman / ₹5,999 man / ₹8,999 couple, incl. taxes, food & beverages | Dec 31, 2026, 8 p.m.–1 a.m. | Brigade Gateway, Rajajinagar
 
@@ -45,8 +45,6 @@ Source: [https://in.bookmyshow.com/events/new-year-s-2027-dj-suketu-live-at-sher
 
 ## 2. NOVALAND — MANPHO CONVENTION CENTRE, NEAR MANYATA
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306819324-sec0-img2-2_novland.jpg" alt="2 novland" %}
-
 ## 🎉 Big open-air party | GA single ₹1,199 · kids ₹799 | Dec 31, 2026, 6 p.m.–1 a.m. | Near Manyata Tech Park, Nagavara
 
 ## Address: Manpho Convention Centre, Thanisandra Main Road, near Manyata Tech Park, Nagavara, Bengaluru
@@ -58,8 +56,6 @@ Apple Maps: [https://maps.apple.com/?q=Manpho+Convention+Centre+near+Manyata+Tec
 Source: [https://allevents.in/bangalore/new-year](https://allevents.in/bangalore/new-year)
 
 ## 3. CHAPTER 27 — THE YARD, WHITEFIELD
-
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306819324-sec0-img3-3_chapter27_yard.jpg" alt="3 chapter27 yard" %}
 
 ## 🎉 Carnival-style party | female ₹1,999 · male ₹2,499 · couple ₹3,999 · kids ₹499 | Dec 31, 2026, 8 p.m.–12:45 a.m. | Whitefield
 
@@ -73,8 +69,6 @@ Source: [https://luru.life/bangalore/new-years-eve/theatre](https://luru.life/ba
 
 ## 4. AURA — COURTYARD BY MARRIOTT, BELLANDUR
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306819324-sec0-img4-4_aura_courtyard.jpg" alt="4 aura courtyard" %}
-
 ## 🎉 Hotel party | female ₹4,999 · male ₹5,999 · couple ₹8,999 · kids ₹2,499 | Dec 31, 2026, 8 p.m.–1 a.m. | Bellandur, Outer Ring Road
 
 **Address:** Aura, Courtyard by Marriott, Marathahalli–Sarjapur Outer Ring Road, Bellandur, Bengaluru
@@ -86,8 +80,6 @@ Apple Maps: [https://maps.apple.com/?q=Courtyard+by+Marriott+Bellandur+Outer+Rin
 Source: [https://luru.life/bangalore/new-years-eve/theatre](https://luru.life/bangalore/new-years-eve/theatre)
 
 ## 5. NEW YEAR BHAJAN CLUBBING — MLR CONVENTION CENTRE
-
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306819324-sec0-img5-5_bhajan_clubbing.jpg" alt="5 bhajan clubbing" %}
 
 ## 🎉 Family-friendly, no-alcohol vibe | ₹899–₹1,999 | Dec 31, 2026, 7 p.m. | MLR Convention Centre, JP Nagar
 
@@ -102,23 +94,32 @@ Source: [https://allevents.in/bangalore/new-year](https://allevents.in/bangalore
 ## QUICK PICKS
 
 - Rooftop splurge: High Ultra Lounge — DJ Suketu, food and beverages included, ₹4,499 / ₹5,999 / ₹8,999, 8 p.m.–1 a.m.
-
 - Big open-air night: NOVALAND at Manpho Convention Centre — GA single ₹1,199 · kids ₹799, 6 p.m.–1 a.m., near Manyata.
-
 - Lowest starting**price:** Chapter 27, The Yard, Whitefield — carnival-style, female ₹1,999 · male ₹2,499 · couple ₹3,999 · kids ₹499, 8 p.m.–12:45 a.m.
-
 - Hotel party: AURA, Courtyard by Marriott, Bellandur — female ₹4,999 · male ₹5,999 · couple ₹8,999 · kids ₹2,499, 8 p.m.–1 a.m.
-
 - Family-friendly / no alcohol: New Year Bhajan Clubbing, MLR Convention Centre — ₹899–₹1,999, 7 p.m.
 
 ## PLAN YOUR NIGHT
 
 - Book early — prices can rise as Dec 31, 2026 approaches and popular categories sell out.
-
 - Check police closing rules before you go; closing times can change.
-
 - Confirm what your ticket includes, entry cut-off, ID rules and whether re-entry is allowed.
-
 - Plan your ride home in advance and leave buffer for traffic and security checks.
 
 Last checked: Dec 30, 2026
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/cquFXjgEKQU" allowfullscreen></iframe></div></div>
+
+<div class="lh-text">
+🎆 WATCH: BENGALURU NEW YEAR 2027 FIREWORKS — Jan. 1, 2027. Midnight fireworks at Forum South Bengaluru (kriz, posted Jan. 1, 2027). Video title: 🎆 New Year 2027 Celebration & Midnight Fireworks | Forum South Bengaluru ❤️
+</div>
+<div class="lh-clear"></div>
+</div>
+
+
+
+</div>
