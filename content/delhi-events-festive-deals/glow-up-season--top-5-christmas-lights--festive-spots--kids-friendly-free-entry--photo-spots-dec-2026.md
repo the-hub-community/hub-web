@@ -18,17 +18,11 @@ submission_id: "update-mydd85fv-f6wbugnf"
 last_checked: "2026-12-31"
 
 date: 2027-01-01T19:08:06.354Z
+content_type: wiki
+community: "delhi-events-festive-deals"
+last_verified: 2026-12-05
+summary: "Glow-Up Season ✨ Top 5 Christmas Lights & Festive Spots — Kids Friendly, Free Entry & Photo Spots Dec 2026"
 ---
-
-# Glow-Up Season ✨ Top 5 Christmas Lights & Festive Spots — Kids Friendly, Free Entry & Photo Spots Dec 2026
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-# ✨ Golden lights, giant trees and Santa photo corners — five kids-friendly festive stops for an easy evening out, with free entry at most spots and plenty of photo spots.
 
 Last checked: Dec 26, 2026
 
@@ -42,9 +36,7 @@ Last checked: Dec 26, 2026
 
 ## Festive Spots
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img1-1_connaught_place.jpg" alt="1 connaught place" title="1 connaught place" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img1-1_connaught_place.jpg" alt="1 connaught place" %}
 
 Dec 2026 festive season
 
@@ -64,11 +56,9 @@ Stroll the Inner Circle under golden lights — an easy, kids-friendly loop for 
 
 **Source:** [https://www.district.in:443/blog/delhi-spots-with-christmas-decor-live-music](https://www.district.in:443/blog/delhi-spots-with-christmas-decor-live-music)
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/yaOnR2e526U" title="YouTube video" allowfullscreen></iframe></div></div>
+{% include video-embed.html provider="youtube" id="yaOnR2e526U" title="Video" %}
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img2-2_select_citywalk.jpg" alt="2 select citywalk" title="2 select citywalk" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img2-2_select_citywalk.jpg" alt="2 select citywalk" %}
 
 Dec 15, 2026 – Jan 3, 2027
 
@@ -88,11 +78,9 @@ Santa’s Atelier brings a ticketed festive experience for kids inside the mall.
 
 **Source:** [https://www.boldsky.com/insync/nexus-select-citywalk-santas-atelier-christmas-2026-173823.html](https://www.boldsky.com/insync/nexus-select-citywalk-santas-atelier-christmas-2026-173823.html)
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/S0HBj0IM_y8" title="YouTube video" allowfullscreen></iframe></div></div>
+{% include video-embed.html provider="youtube" id="S0HBj0IM_y8" title="Video" %}
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img3-3_cyberhub.jpg" alt="3 cyberhub" title="3 cyberhub" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img3-3_cyberhub.jpg" alt="3 cyberhub" %}
 
 Dec 2026 festive season
 
@@ -112,11 +100,9 @@ Walk through the light tunnel and pose by the tree — a bright, kids-friendly p
 
 **Source:** [https://www.district.in:443/blog/delhi-spots-with-christmas-decor-live-music](https://www.district.in:443/blog/delhi-spots-with-christmas-decor-live-music)
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/fgAPQQop93c" title="YouTube video" allowfullscreen></iframe></div></div>
+{% include video-embed.html provider="youtube" id="fgAPQQop93c" title="Video" %}
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img4-4_dlf_mall_india.jpg" alt="4 dlf mall india" title="4 dlf mall india" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img4-4_dlf_mall_india.jpg" alt="4 dlf mall india" %}
 
 Dec 2026 festive season
 
@@ -136,9 +122,7 @@ See the 33 ft tree — a towering, kids-friendly photo backdrop inside the mall.
 
 **Source:** [https://www.herzindagi.com/lite/society-culture/christmas-week-in-delhi-2026-festive-brunches-restaurants-and-events-to-check-out-article-1074322](https://www.herzindagi.com/lite/society-culture/christmas-week-in-delhi-2026-festive-brunches-restaurants-and-events-to-check-out-article-1074322)
 
-<div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
-<img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img5-5_ambience_gurugram.jpg" alt="5 ambience gurugram" title="5 ambience gurugram" class="lh-fluid-img">
-</figure></div>
+{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/wiki-1798306504402-sec0-img5-5_ambience_gurugram.jpg" alt="5 ambience gurugram" %}
 
 Dec 2026 festive season
 
@@ -158,7 +142,7 @@ Stroll past illuminated trees for festive photos with the kids.
 
 **Source:** [https://www.herzindagi.com/lite/society-culture/christmas-week-in-delhi-2026-festive-brunches-restaurants-and-events-to-check-out-article-1074322](https://www.herzindagi.com/lite/society-culture/christmas-week-in-delhi-2026-festive-brunches-restaurants-and-events-to-check-out-article-1074322)
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/H5-pX1VYUj8" title="YouTube video" allowfullscreen></iframe></div></div>
+{% include video-embed.html provider="youtube" id="H5-pX1VYUj8" title="Video" %}
 
 ## Comparison
 
@@ -177,10 +161,3 @@ Stroll past illuminated trees for festive photos with the kids.
 Last checked: Dec 26, 2026
 
 🎉 Season update — Last checked Dec 31, 2026: Christmas is over — Happy New Year! Still running: Santa’s Atelier at Nexus Select CITYWALK to Jan 3, 2027. Connaught Place, DLF Cyber Hub, DLF Mall of India and Ambience Mall were listed for the Dec 2026 festive season with no end date given — check each source before going; do not assume they are still up.
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
