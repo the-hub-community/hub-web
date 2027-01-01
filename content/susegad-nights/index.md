@@ -4,7 +4,7 @@ title: "Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, 
 condo: "Susegad Nights"
 community_key: "comm-susegad-nights"
 page_key: "page-my4prf0h-g4zghhcs"
-submission_id: "update-myd73pft-95pmsc5q"
+submission_id: "update-mydd6cby-fwawsdw6"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-myd73pft-95pmsc5q"
 
 last_checked: "2026-12-30"
 valid_until: "2027-01-01"
-date: 2027-01-01T16:16:41.317Z
+date: 2027-01-01T19:06:41.798Z
 ---
 
 # Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, Cruise & Village Dance
@@ -28,9 +28,7 @@ date: 2027-01-01T16:16:41.317Z
 
 
 <div class="lh-text">
-# Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, Cruise & Village Dance
-
-Welcome to Susegad Nights — your friendly corner for Goa events, beaches, food, parties and nearby areas. For Dec 31, 2026, choose your midnight mood: a beachfront electronic party, a famous club night, a family dinner cruise, a psytrance season gathering, or a joyful village dance. Book early, carry ID, and plan your ride home before the countdown.
+# Welcome to Susegad Nights — your friendly corner for Goa events, beaches, food, parties and nearby areas. For Dec 31, 2026, choose your midnight mood: a beachfront electronic party, a famous club night, a family dinner cruise, a psytrance season gathering, or a joyful village dance. Book early, carry ID, and plan your ride home before the countdown.
 
 ## 🎉 QUICK COMPARISON
 
@@ -140,14 +138,9 @@ Source:
 - Alternate source:
 
 [https://www.goa.me/post/new-year-s-eve-in-goa-2026-big-parties-village-dances-and-quiet-midnights](https://www.goa.me/post/new-year-s-eve-in-goa-2026-big-parties-village-dances-and-quiet-midnights)
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/LOJioiUqXEo" allowfullscreen></iframe></div></div>
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/LOJioiUqXEo" title="YouTube video" allowfullscreen></iframe></div></div>
 
-<div class="lh-text">
 🎆 WATCH: CANDOLIM BEACH, GOA NEW YEAR 2027 FIREWORKS — Jan. 1, 2027. Midnight fireworks celebration at Candolim Beach (bangaloretravelin, posted Dec. 31, 2026). Video title: Candolim Beach Goa New Year 2027 🎆 Midnight Fireworks Celebration | Insane Crowd & Nightlife!
 </div>
 <div class="lh-clear"></div>
