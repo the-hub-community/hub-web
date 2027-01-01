@@ -4,7 +4,7 @@ title: "GTA Events - Winter 2026-27"
 condo: "GTA Events"
 community_key: "comm-gta-events"
 page_key: "page-mwdzydth-vu7xtahc"
-submission_id: "update-mybv2xx2-a9to883l"
+submission_id: "update-mydd3eal-noj58d6k"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mybv2xx2-a9to883l"
 
 last_checked: "2026-12-31"
 
-date: 2026-12-31T17:52:24.399Z
+date: 2027-01-01T19:04:24.508Z
 ---
 
 # GTA Events - Winter 2026-27
@@ -28,6 +28,8 @@ date: 2026-12-31T17:52:24.399Z
 
 
 <div class="lh-text">
+#
+
 Last checked: Dec 18, 2026. Upcoming events in the GTA, winter 2026-27. Check each official link before you go.
 
 ## Explore this community
@@ -101,15 +103,8 @@ Last checked: Dec 18, 2026. Upcoming events in the GTA, winter 2026-27. Check ea
   - Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Canada%27s%20Wonderland%2C%201%20Canada%27s%20Wonderland%20Drive%2C%20Vaughan%2C%20ON](https://www.google.com/maps/dir/?api=1&destination=Canada%27s%20Wonderland%2C%201%20Canada%27s%20Wonderland%20Drive%2C%20Vaughan%2C%20ON)
 - 🧭
   - Apple Maps: [https://maps.apple.com/?daddr=Canada%27s%20Wonderland%2C%201%20Canada%27s%20Wonderland%20Drive%2C%20Vaughan%2C%20ON](https://maps.apple.com/?daddr=Canada%27s%20Wonderland%2C%201%20Canada%27s%20Wonderland%20Drive%2C%20Vaughan%2C%20ON)
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
-
-
-<div class="lh-text">
-🎉 Season update — Last checked Dec 31, 2026: Christmas is over — Happy New Year! Still running: Distillery Winter Village to Jan 3, 2027; Canada's Wonderland WinterFest to Jan 3, 2027 with New Year's Eve Dec 31, 2026; Casa Loma to Jan 2, 2027; The Nutcracker final day Dec 31, 2026. 🔒 CLOSED — Yorkdale Santa ended Dec 24, 2026; CF Fairview Santa's Mailroom ended Dec 23, 2026; CF Shops at Don Mills Santa's Snow Globe ended Dec 23, 2026; Orchestra Toronto Dec 6, 2026; Menorah Lighting Dec 7, 2026; Toy Drive Dec 10, 2026; Black Creek Festive Nights Dec 19, 2026; Santa at the Village Dec 23, 2026; Aga Khan workshops Dec 30, 2026; Santa Claus Parade Nov 22, 2026; Cavalcade of Lights Nov 28, 2026; Mississauga Santa Parade Nov 21, 2026; Festival of Trees Dec 13, 2026; Pickering Winter Wonderland Dec 12, 2026.
+🎉 Season update — Last checked Dec 31, 2026: Christmas is over — Happy New Year! Still running: Distillery Winter Village to Jan 3, 2027; Canada’s Wonderland Winter Fest to Jan 3, 2027 with New Year’s Eve Dec 31, 2026; Casa Loma to Jan 2, 2027; The Nutcracker final day Dec 31, 2026. 🔒 CLOSED — Yorkdale Santa ended Dec 24, 2026; CF Fairview Santa’s Mailroom ended Dec 23, 2026; CF Shops at Don Mills Santa’s Snow Globe ended Dec 23, 2026; Orchestra Toronto Dec 6, 2026; Menorah Lighting Dec 7, 2026; Toy Drive Dec 10, 2026; Black Creek Festive Nights Dec 19, 2026; Santa at the Village Dec 23, 2026; Aga Khan workshops Dec 30, 2026; Santa Claus Parade Nov 22, 2026; Cavalcade of Lights Nov 28, 2026; Mississauga Santa Parade Nov 21, 2026; Festival of Trees Dec 13, 2026; Pickering Winter Wonderland Dec 12, 2026.
 </div>
 <div class="lh-clear"></div>
 </div>
