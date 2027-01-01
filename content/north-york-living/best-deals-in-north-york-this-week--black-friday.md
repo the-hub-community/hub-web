@@ -4,7 +4,7 @@ title: "Bag It Before It Is Gone 🛍️ North York Boxing Day Deals Dec 26, 202
 condo: "north-york-living"
 community_key: "comm-north-york-living"
 page_key: "page-mwjyklqa-xio82y8c"
-submission_id: "update-my33vhui-5ekcc7n8"
+submission_id: "update-myd4p1xa-pcbu9opv"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-my33vhui-5ekcc7n8"
 
 
 
-last_checked: "2026-12-25"
+last_checked: "2027-01-01"
 
-date: 2026-12-25T14:48:38.183Z
+date: 2027-01-01T15:09:18.633Z
 ---
 
 # Bag It Before It Is Gone 🛍️ North York Boxing Day Deals Dec 26, 2026
@@ -28,6 +28,19 @@ date: 2026-12-25T14:48:38.183Z
 
 
 <div class="lh-text">
+🔒 CLOSED — week ended Dec 31, 2026. This page is locked as an archive for comparison. Current deals: [https://hubcollective.ca/success?type=community&submission_id=page-myd4jlmm-zjte5uon](https://hubcollective.ca/success?type=community&submission_id=page-myd4jlmm-zjte5uon)
+
+Last checked: Jan 1, 2027
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+
+
+<div class="lh-text">
+# Bag It Before It Is Gone 🛍️ North York Boxing Day Deals Dec 26, 2026
+
 Last checked: Dec 25, 2026. Boxing Day is Sat Dec 26, 2026. Most malls are closed Dec 25.
 
 **TOP PICKS: Samsung The Frame 65-inch TV Save $700 (41% off) at Best Buy ends Dec 28 — Beats Studio Pro Save $270 (57% off) at Best Buy**ends Dec 31 — ASUS Chromebook Save $120 (24% off) at Best Buy ends Dec 31
@@ -39,6 +52,7 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210116592-sec0-img0-groceries.jpg" alt="groceries" title="groceries" class="lh-fluid-img">
 </figure></div>
+
 **• Coca-Cola or Pepsi soft drinks 2L $1.69 at No Frills, Dec 25-31, 2026**
 
 [https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2](https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2)
@@ -47,7 +61,7 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=No+Frills+North+York+Toronto](https://maps.apple.com/?daddr=No+Frills+North+York+Toronto)
 
-**• Lay's Potato Chips 177-235g $2.75 at No Frills, Dec 25-31, 2026**
+**• Lay’s Potato Chips 177-235g $2.75 at No Frills, Dec 25-31, 2026**
 
 [https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2](https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2)
 
@@ -55,7 +69,7 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=No+Frills+North+York+Toronto](https://maps.apple.com/?daddr=No+Frills+North+York+Toronto)
 
-**• Chapman's Premium Ice Cream 2L $4.99 at No Frills, Dec 25-31, 2026**
+**• Chapman’s Premium Ice Cream 2L $4.99 at No Frills, Dec 25-31, 2026**
 
 [https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2](https://flyers.nofrills.ca/flyers/accessibility/nofrills-weeklyflyer?flyer_run_id=403804&locale=en&store_code=3968&type=2)
 
@@ -68,6 +82,7 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210116592-sec0-img1-electronics.jpg" alt="electronics" title="electronics" class="lh-fluid-img">
 </figure></div>
+
 **• Samsung The Frame 65-inch QLED TV $999.99, Save $700 (41% off) at Best Buy, ends Dec 28, 2026**
 
 [https://www.bestbuy.ca/en-ca/product/samsung-the-frame-65-ls03he-series-4k-uhd-hdr-qled-144hz-glare-free-art-mode-tizen-smart-tv-qn65ls03hefxzc-2026/19789853](https://www.bestbuy.ca/en-ca/product/samsung-the-frame-65-ls03he-series-4k-uhd-hdr-qled-144hz-glare-free-art-mode-tizen-smart-tv-qn65ls03hefxzc-2026/19789853)
@@ -105,11 +120,12 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210116592-sec0-img2-fashion.jpg" alt="fashion" title="fashion" class="lh-fluid-img">
 </figure></div>
+
 **• Simons Yoga Jeans stretch jean $69.95, Save 45% (regular $138) at Simons, online, check sizes on the link**
 
-[https://m.simons.ca/en/webview/ios/women-clothing/pants/wide-leg/fall-colour-stretch-jean-fit-wide-leg-high-rise--5533-2742C61?colourId=61&catId=6660-brands-31179](https://m.simons.ca/en/webview/ios/women-clothing/pants/wide-leg/fall-colour-stretch-jean-fit-wide-leg-high-rise--5533-2742C61?colourId=61&catId=6660-brands-31179)
+[https://m.simons.ca/en/webview/ios/women-clothing/pants/wide-leg/fall-colour-stretch-jean-fit-wide-leg-high-rise–5533-2742C61?colourId=61&catId=6660-brands-31179](https://m.simons.ca/en/webview/ios/women-clothing/pants/wide-leg/fall-colour-stretch-jean-fit-wide-leg-high-rise--5533-2742C61?colourId=61&catId=6660-brands-31179)
 
-**• Mark's Boxing Week up to 60% off Dec 24-30, 2026, extra 25% off Dec 26-28 at Mark's**
+**• Mark’s Boxing Week up to 60% off Dec 24-30, 2026, extra 25% off Dec 26-28 at Mark’s**
 
 [https://www.marks.com/en.html](https://www.marks.com/en.html)
 
@@ -122,7 +138,8 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210116592-sec0-img3-food.jpg" alt="food" title="food" class="lh-fluid-img">
 </figure></div>
-**• McDonald's buy $25 in gift cards by Dec 31, 2026 and get a free sandwich coupon, coupon redeemable Jan 1-Feb 28, 2027**
+
+**• McDonald’s buy $25 in gift cards by Dec 31, 2026 and get a free sandwich coupon, coupon redeemable Jan 1-Feb 28, 2027**
 
 [https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html](https://www.mcdonalds.com/ca/en-ca/newsroom/article/McDonald-s-Invites-Fans-to-Rediscover-Their-Inner-Kevin-with-the-Home-Alone-Meal.html)
 
