@@ -18,16 +18,12 @@ submission_id: "update-mycbx5na-jfz01pbs"
 last_checked: "2026-12-29"
 valid_until: "2027-01-01"
 date: 2027-01-01T01:43:47.908Z
+content_type: wiki
+community: "gta-events"
+last_verified: 2026-12-05
+summary: "Countdown Crew Eats 🎆 Top 5 GTA Cheap Restaurants for New Year Parties & Catering Near Me — Dec 29, 2026"
 ---
 
-# Countdown Crew Eats 🎆 Top 5 GTA Cheap Restaurants for New Year Parties & Catering Near Me — Dec 29, 2026
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
 New Year party food, sorted — dine in, order party trays, or book catering near me in the GTA. Prices and dates below were checked on each restaurant source. Last checked: Dec 29, 2026.
 
 ## ⚡ QUICK PICKS
@@ -164,10 +160,3 @@ Source: [https://palmapasta.com/catering/pasta-trays/](https://palmapasta.com/ca
 - Order catering early: Palma Pasta asks 48 hours, Matka Biryani House asks 1–2 days.
 - After midnight: Habibz Corner Queen West is open till 6 AM.
 - Prices can change. Check the source link before you order. Last checked: Dec 29, 2026.
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
