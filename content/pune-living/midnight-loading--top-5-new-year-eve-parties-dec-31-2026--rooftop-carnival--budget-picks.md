@@ -4,7 +4,7 @@ title: "Midnight Loading… ⏳ Top 5 New Year Eve Parties Dec 31, 2026 — Roof
 condo: "pune-living"
 community_key: "comm-pune-living"
 page_key: "page-my4pmbty-uko352mn"
-submission_id: "update-mybreo4h-tyxskyad"
+submission_id: "update-myd72m6f-x0s3h0k9"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mybreo4h-tyxskyad"
 
 last_checked: "2026-12-30"
 valid_until: "2027-01-01"
-date: 2026-12-31T16:09:34.057Z
+date: 2027-01-01T16:15:50.457Z
 ---
 
 # Midnight Loading… ⏳ Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Carnival & Budget Picks
@@ -28,6 +28,8 @@ date: 2026-12-31T16:09:34.057Z
 
 
 <div class="lh-text">
+# Midnight Loading… ⏳ Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Carnival & Budget Picks
+
 # 🎉 Five New Year Eve parties for Dec 31, 2026 — rooftop, carnival and budget picks, with price, time and area for each.
 
 - Last checked: Dec 30, 2026.
@@ -61,6 +63,7 @@ date: 2026-12-31T16:09:34.057Z
 - <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798733372019-sec0-img0-1_asilo.jpg" alt="1 asilo" title="1 asilo" class="lh-fluid-img">
 </figure></div>
+
 - 🎉 The open-air rooftop lounge at The Westin, with a carnival, live acts and a DJ for midnight.
 - 🕘 When: Dec 31, 2026, 9:00 pm–1:30 am
 - 🎟️ **Price:** ₹2,000 women · ₹4,000 couple · ₹6,000 men
@@ -80,6 +83,7 @@ date: 2026-12-31T16:09:34.057Z
 - <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798733372019-sec0-img1-2_ballr.jpg" alt="2 ballr" title="2 ballr" class="lh-fluid-img">
 </figure></div>
+
 - 🎉 A big club night with aerial acts, a large stage and a masquerade theme — plan a mask.
 - 🕘 When: Dec 31, 2026, 8:30 pm–1:30 am
 - 🎟️ **Price:** ₹2,000 women · couple ₹6,000, full cover · standard men sold out · VIP men ₹7,000
@@ -99,6 +103,7 @@ date: 2026-12-31T16:09:34.057Z
 - <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798733372019-sec0-img2-3_epitome.jpg" alt="3 epitome" title="3 epitome" class="lh-fluid-img">
 </figure></div>
+
 - 🎉 HRJ headlines and the party runs late; the listing marks the food as vegetarian only.
 - 🕘 When: Dec 31, 2026, 9:30 pm–4:00 am
 - 🎟️ **Price:** ₹1,499 women · ₹2,999 couple, full cover
@@ -118,6 +123,7 @@ date: 2026-12-31T16:09:34.057Z
 - <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798733372019-sec0-img3-4_fc_road_social.jpg" alt="4 fc road social" title="4 fc road social" class="lh-fluid-img">
 </figure></div>
+
 - 🎉 Built around the party game, with its own card deck, DJs and a winter menu.
 - 🕘 When: Dec 31, 2026, 7:00 pm–4:30 am
 - 🎟️ **Price:** women ₹2,000 · men ₹3,000 · couple ₹4,000
@@ -137,6 +143,7 @@ date: 2026-12-31T16:09:34.057Z
 - <div class="lh-align-center lh-inline-image-size-medium"><figure class="lh-image-container">
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798733372019-sec0-img4-5_flo_hinjawadi.jpg" alt="5 flo hinjawadi" title="5 flo hinjawadi" class="lh-fluid-img">
 </figure></div>
+
 - 🎉 A Times Square-style countdown with a club floor, rooftop and open-air space — the budget pick.
 - 🕘 When: Dec 31, 2026, 8:00 pm–12:15 am
 - 🎟️ **Price:** ₹2,500 couple
@@ -158,6 +165,15 @@ date: 2026-12-31T16:09:34.057Z
 - 🪪 Carry photo ID; every party here is 21+.
 - 🚕 Book the ride home early, or name a driver who is not drinking.
 - ⏳ Last checked Dec 30, 2026 — early-bird prices can rise, so book soon.
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/GB0vZwN_Uus" allowfullscreen></iframe></div></div>
+
+<div class="lh-text">
+🎆 WATCH: PUNE NEW YEAR 2027 FIREWORKS — Jan. 1, 2027. Pune welcomes 2027 with fireworks (Digant_The Limitless Horizon, posted Jan. 1, 2027). Video title: Pune Welcomes 2027 🎆 | New Year Celebration & Fireworks | Happy New Year!
 </div>
 <div class="lh-clear"></div>
 </div>
