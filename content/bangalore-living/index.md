@@ -1,10 +1,10 @@
 ---
-layout: hub
+layout: wiki
 title: "Year-End Bag Alert ✨ Bangalore Deals Dec 25-31, 2026 — Phones, Fashion and Food"
 condo: "Bangalore Living"
 community_key: "comm-bangalore-living"
 page_key: "page-mwefur36-vdmjm2tm"
-submission_id: "update-my3445xi-d2b7d2xu"
+submission_id: "update-myd4nokg-5nmdkodp"
 
 
 
@@ -15,22 +15,35 @@ submission_id: "update-my3445xi-d2b7d2xu"
 
 
 
-last_checked: "2026-12-25"
+last_checked: "2027-01-01"
 
-date: 2026-12-25T14:55:22.516Z
-content_type: hub
-community: "Bangalore Living"
-last_verified: 2026-12-05
-summary: "Year-End Bag Alert ✨ Bangalore Deals Dec 25-31, 2026 — Phones, Fashion and Food"
+date: 2027-01-01T15:08:14.497Z
 ---
 
+# Year-End Bag Alert ✨ Bangalore Deals Dec 25-31, 2026 — Phones, Fashion and Food
+
+<div class="lh-content-body">
+
+<div class="lh-section">
+
+
+<div class="lh-text">
+🔒 CLOSED — week ended Dec 31, 2026. This page is locked as an archive for comparison. Current deals: [https://hubcollective.ca/success?type=community&submission_id=page-myd4bwqb-91glhaen](https://hubcollective.ca/success?type=community&submission_id=page-myd4bwqb-91glhaen)
+
+Last checked: Jan 1, 2027
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+
+
+<div class="lh-text">
 **TOP PICKS: Allen Solly bomber jacket Save ₹2,359 (56% off) at AJIO — Allen Solly pullover Save ₹1,649 (55% off) at AJIO — BigBasket atta Save**₹161 (29% off)
 
 Information only. Updated Fri Dec 25, 2026. Check the store link before you shop. Prices in INR, grocery prices can vary by pincode.
 
 ## GROCERIES
-
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210521047-sec0-img0-groceries.jpg" alt="groceries" %}
 
 ## - bb Royal Chakki Fresh Wheat Atta 10 kg ₹389, MRP ₹550, Save ₹161 (29% off) at BigBasket, online
 
@@ -46,8 +59,6 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 
 ## ELECTRONICS
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210521047-sec0-img1-electronics.jpg" alt="electronics" %}
-
 ## - Apple iPhone 17 256GB ₹94,990, MRP ₹99,900, Save ₹4,910 (4.91% off) at Croma Jayanagar Bengaluru
 
 [https://www.croma.com/a/p/324468](https://www.croma.com/a/p/324468)
@@ -56,7 +67,7 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=Croma+Jayanagar+Outer+Ring+Road+Bengaluru+560011](https://maps.apple.com/?daddr=Croma+Jayanagar+Outer+Ring+Road+Bengaluru+560011)
 
-## - HP OmniBook 5 14-inch laptop ₹97,990, MRP ₹1,92,577, Save ₹94,587 (49% off) at Croma Jayanagar Bengaluru
+## - HP Omni Book 5 14-inch laptop ₹97,990, MRP ₹1,92,577, Save ₹94,587 (49% off) at Croma Jayanagar Bengaluru
 
 [https://www.croma.com/campaign/best-offers/c/7555](https://www.croma.com/campaign/best-offers/c/7555)
 
@@ -74,8 +85,6 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 
 ## FASHION
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210521047-sec0-img2-fashion.jpg" alt="fashion" %}
-
 ## - Allen Solly Men Bomber Jacket ₹1,854, MRP ₹4,213, Save ₹2,359 (56% off) at AJIO, online
 
 [https://www.ajio.com/allen-solly-men-regular-fit-zip-front-bomber-jacket/p/469576344_maroon](https://www.ajio.com/allen-solly-men-regular-fit-zip-front-bomber-jacket/p/469576344_maroon)
@@ -86,9 +95,7 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 
 ## FOOD
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210521047-sec0-img3-food.jpg" alt="food" %}
-
-## - Domino's 2 Regular pizzas at ₹99 each at Domino's, eligible pizzas and stores shown by location on the link
+## - Domino’s 2 Regular pizzas at ₹99 each at Domino’s, eligible pizzas and stores shown by location on the link
 
 [https://m.dominos.co.in/searchAddress?&deliveryType=D&isFromHome=true](https://m.dominos.co.in/searchAddress?&deliveryType=D&isFromHome=true)
 
@@ -99,3 +106,10 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 📍 Google Maps: [https://www.google.com/maps/dir/?api=1&destination=Global+Buffet+Svenska+Design+Hotel+Electronic+City+Bengaluru+560100](https://www.google.com/maps/dir/?api=1&destination=Global+Buffet+Svenska+Design+Hotel+Electronic+City+Bengaluru+560100)
 
 📍 Apple Maps: [https://maps.apple.com/?daddr=Global+Buffet+Svenska+Design+Hotel+Electronic+City+Bengaluru+560100](https://maps.apple.com/?daddr=Global+Buffet+Svenska+Design+Hotel+Electronic+City+Bengaluru+560100)
+</div>
+<div class="lh-clear"></div>
+</div>
+
+
+
+</div>
