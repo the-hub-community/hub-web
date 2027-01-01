@@ -4,7 +4,7 @@ title: "Countdown Crew Eats 🎆 Top 5 GTA Cheap Restaurants for New Year Partie
 condo: "gta-events"
 community_key: "comm-gta-events"
 page_key: "page-mwe1wdeq-d7gn1idx"
-submission_id: "update-my94vu6d-13en38ht"
+submission_id: "update-mycbx5na-jfz01pbs"
 
 
 
@@ -16,14 +16,18 @@ submission_id: "update-my94vu6d-13en38ht"
 
 
 last_checked: "2026-12-29"
-
-date: 2026-12-29T20:03:30.579Z
-content_type: wiki
-community: "gta-events"
-last_verified: 2026-12-05
-summary: "Countdown Crew Eats 🎆 Top 5 GTA Cheap Restaurants for New Year Parties & Catering Near Me — Dec 29, 2026"
+valid_until: "2027-01-01"
+date: 2027-01-01T01:43:47.908Z
 ---
 
+# Countdown Crew Eats 🎆 Top 5 GTA Cheap Restaurants for New Year Parties & Catering Near Me — Dec 29, 2026
+
+<div class="lh-content-body">
+
+<div class="lh-section">
+
+
+<div class="lh-text">
 New Year party food, sorted — dine in, order party trays, or book catering near me in the GTA. Prices and dates below were checked on each restaurant source. Last checked: Dec 29, 2026.
 
 ## ⚡ QUICK PICKS
@@ -130,7 +134,7 @@ Source: [https://affyspremiumgrillscarborough.com/catering/](https://affyspremiu
 
 - **Address:** 55 Lebovic Ave, Unit 101–103, Scarborough. Catering: [https://affyspremiumgrillscarborough.com/catering/](https://affyspremiumgrillscarborough.com/catering/)
 - 🧭 [Google Maps directions](https://www.google.com/maps/dir/?api=1&destination=Affy%27s%20Premium%20Grill%2C%2055%20Lebovic%20Ave%2C%20Scarborough%2C%20ON%20M1L%204V9)
-- 🧭 A[pple Maps directions](https://maps.apple.com/?daddr=Affy%27s%20Premium%20Grill%2C%2055%20Lebovic%20Ave%2C%20Scarborough%2C%20ON%20M1L%204V9)
+- 🧭 A [pple Maps directions](https://maps.apple.com/?daddr=Affy%27s%20Premium%20Grill%2C%2055%20Lebovic%20Ave%2C%20Scarborough%2C%20ON%20M1L%204V9)
 
 ## 5. Palma Pasta — Italian Pasta Trays for Home Parties in Mississauga & GTA
 
@@ -151,7 +155,7 @@ Source: [https://palmapasta.com/catering/pasta-trays/](https://palmapasta.com/ca
 Source: [https://palmapasta.com/catering/pasta-trays/](https://palmapasta.com/catering/pasta-trays/)
 
 - **Address:** 3485 Semenyk Ct, Mississauga. Catering: [https://palmapasta.com/catering/pasta-trays/](https://palmapasta.com/catering/pasta-trays/)
-- 🧭 Goo[gle Maps directions](https://www.google.com/maps/dir/?api=1&destination=Palma%20Pasta%2C%203485%20Semenyk%20Ct%2C%20Mississauga%2C%20ON)
+- 🧭 Goo [gle Maps directions](https://www.google.com/maps/dir/?api=1&destination=Palma%20Pasta%2C%203485%20Semenyk%20Ct%2C%20Mississauga%2C%20ON)
 - 🧭 [Apple Maps directions](https://maps.apple.com/?daddr=Palma%20Pasta%2C%203485%20Semenyk%20Ct%2C%20Mississauga%2C%20ON)
 
 ## 📌 Plan your visit
@@ -160,3 +164,10 @@ Source: [https://palmapasta.com/catering/pasta-trays/](https://palmapasta.com/ca
 - Order catering early: Palma Pasta asks 48 hours, Matka Biryani House asks 1–2 days.
 - After midnight: Habibz Corner Queen West is open till 6 AM.
 - Prices can change. Check the source link before you order. Last checked: Dec 29, 2026.
+</div>
+<div class="lh-clear"></div>
+</div>
+
+
+
+</div>
