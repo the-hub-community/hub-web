@@ -4,7 +4,7 @@ title: "Last Loot of 2026 🔥 Noida Year-End Sale Deals Dec 25-31, 2026"
 condo: "Noida Living"
 community_key: "comm-noida-living"
 page_key: "page-mwefs55i-27sv99f6"
-submission_id: "update-my340c22-yc9fxw94"
+submission_id: "update-myd4mpmb-rm2pvqd7"
 
 
 
@@ -15,9 +15,9 @@ submission_id: "update-my340c22-yc9fxw94"
 
 
 
-last_checked: "2026-12-25"
+last_checked: "2027-01-01"
 
-date: 2026-12-25T14:52:24.140Z
+date: 2027-01-01T15:07:29.490Z
 ---
 
 # Last Loot of 2026 🔥 Noida Year-End Sale Deals Dec 25-31, 2026
@@ -28,6 +28,19 @@ date: 2026-12-25T14:52:24.140Z
 
 
 <div class="lh-text">
+🔒 CLOSED — week ended Dec 31, 2026. This page is locked as an archive for comparison. Current deals: [https://hubcollective.ca/success?type=community&submission_id=page-myd46qbj-ck137deo](https://hubcollective.ca/success?type=community&submission_id=page-myd46qbj-ck137deo)
+
+Last checked: Jan 1, 2027
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+
+
+<div class="lh-text">
+# Last Loot of 2026 🔥 Noida Year-End Sale Deals Dec 25-31, 2026
+
 # Last checked: Dec 25, 2026. Year-End Sale week in Noida.
 
 **TOP PICKS: Sansui 32-inch TV Save ₹13,500 (45% off) at Vijay Sales — AJIO Christmas Sale 50% to 90% off online — BigBasket groceries 10% off**ends Dec 28
@@ -102,7 +115,7 @@ Information only. Updated Fri Dec 25, 2026. Check the store link before you shop
 <img src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798210342529-sec0-img3-food.jpg" alt="food" title="food" class="lh-fluid-img">
 </figure></div>
 
-**• Domino's 2 Regular pizzas at ₹99 each at Domino's, eligible pizzas and stores shown by location on the link**
+**• Domino’s 2 Regular pizzas at ₹99 each at Domino’s, eligible pizzas and stores shown by location on the link**
 
 [https://m.dominos.co.in/searchAddress?&deliveryType=D&isFromHome=true](https://m.dominos.co.in/searchAddress?&deliveryType=D&isFromHome=true)
 
