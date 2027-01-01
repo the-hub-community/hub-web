@@ -4,7 +4,7 @@ title: "Countdown Mode On 🎆 Top 5 New Year Eve Parties Dec 31, 2026 — Rooft
 condo: "bangalore-living"
 community_key: "comm-bangalore-living"
 page_key: "page-my4pg64x-r3sdj03m"
-submission_id: "update-myd71ce4-l0zo80g1"
+submission_id: "update-mydd4sei-ju3s6zht"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-myd71ce4-l0zo80g1"
 
 last_checked: "2026-12-30"
 valid_until: "2027-01-01"
-date: 2027-01-01T16:14:51.065Z
+date: 2027-01-01T19:05:29.558Z
 ---
 
 # Countdown Mode On 🎆 Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Open Air & Family Friendly
@@ -28,7 +28,7 @@ date: 2027-01-01T16:14:51.065Z
 
 
 <div class="lh-text">
-Five ways to ring in Dec 31, 2026 — a rooftop DJ night, a big open-air party, a carnival-style celebration, a hotel party and a family-friendly bhajan clubbing night. Prices can rise as Dec 31 approaches, so book early. Check police closing rules before you go, as closing times can change.
+# Five ways to ring in Dec 31, 2026 — a rooftop DJ night, a big open-air party, a carnival-style celebration, a hotel party and a family-friendly bhajan clubbing night. Prices can rise as Dec 31 approaches, so book early. Check police closing rules before you go, as closing times can change.
 Last checked: Dec 26, 2026
 
 1. HIGH ULTRA LOUNGE — SHERATON GRAND BRIGADE GATEWAY
@@ -95,7 +95,7 @@ Source: [https://allevents.in/bangalore/new-year](https://allevents.in/bangalore
 
 - Rooftop splurge: High Ultra Lounge — DJ Suketu, food and beverages included, ₹4,499 / ₹5,999 / ₹8,999, 8 p.m.–1 a.m.
 - Big open-air night: NOVALAND at Manpho Convention Centre — GA single ₹1,199 · kids ₹799, 6 p.m.–1 a.m., near Manyata.
-- Lowest starting**price:** Chapter 27, The Yard, Whitefield — carnival-style, female ₹1,999 · male ₹2,499 · couple ₹3,999 · kids ₹499, 8 p.m.–12:45 a.m.
+- Lowest starting **price:** Chapter 27, The Yard, Whitefield — carnival-style, female ₹1,999 · male ₹2,499 · couple ₹3,999 · kids ₹499, 8 p.m.–12:45 a.m.
 - Hotel party: AURA, Courtyard by Marriott, Bellandur — female ₹4,999 · male ₹5,999 · couple ₹8,999 · kids ₹2,499, 8 p.m.–1 a.m.
 - Family-friendly / no alcohol: New Year Bhajan Clubbing, MLR Convention Centre — ₹899–₹1,999, 7 p.m.
 
@@ -107,14 +107,9 @@ Source: [https://allevents.in/bangalore/new-year](https://allevents.in/bangalore
 - Plan your ride home in advance and leave buffer for traffic and security checks.
 
 Last checked: Dec 30, 2026
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/cquFXjgEKQU" allowfullscreen></iframe></div></div>
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/cquFXjgEKQU" title="YouTube video" allowfullscreen></iframe></div></div>
 
-<div class="lh-text">
 🎆 WATCH: BENGALURU NEW YEAR 2027 FIREWORKS — Jan. 1, 2027. Midnight fireworks at Forum South Bengaluru (kriz, posted Jan. 1, 2027). Video title: 🎆 New Year 2027 Celebration & Midnight Fireworks | Forum South Bengaluru ❤️
 </div>
 <div class="lh-clear"></div>
