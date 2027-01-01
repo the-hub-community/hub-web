@@ -4,7 +4,7 @@ title: "Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-my3p2ufz-asamtj0a"
-submission_id: "update-mybrr3rs-5txb16cp"
+submission_id: "update-mycbi6xb-xsyrzmef"
 
 
 
@@ -16,8 +16,8 @@ submission_id: "update-mybrr3rs-5txb16cp"
 
 
 last_checked: "2026-12-31"
-
-date: 2026-12-31T16:19:13.024Z
+valid_until: "2026-12-26"
+date: 2027-01-01T01:32:09.627Z
 ---
 
 # Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly & Free Options — Approx 1 to 1.5 Hour Drive
@@ -28,6 +28,8 @@ date: 2026-12-31T16:19:13.024Z
 
 
 <div class="lh-text">
+# Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly & Free Options — Approx 1 to 1.5 Hour Drive
+
 #
 
 <div class="lh-align-center lh-inline-image-size-full"><figure class="lh-image-container">
