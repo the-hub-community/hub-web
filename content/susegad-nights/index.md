@@ -4,7 +4,7 @@ title: "Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, 
 condo: "Susegad Nights"
 community_key: "comm-susegad-nights"
 page_key: "page-my4prf0h-g4zghhcs"
-submission_id: "update-mybschuf-59qjpfil"
+submission_id: "update-mycblyaj-5e30dtce"
 
 
 
@@ -16,14 +16,18 @@ submission_id: "update-mybschuf-59qjpfil"
 
 
 last_checked: "2026-12-30"
-
-date: 2026-12-31T16:35:52.009Z
-content_type: wiki
-community: "Susegad Nights"
-last_verified: 2026-12-05
-summary: "Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, Cruise & Village Dance"
+valid_until: "2027-01-01"
+date: 2027-01-01T01:35:04.743Z
 ---
 
+# Beach Countdown 🌴 Top 5 New Year Eve Parties Dec 31, 2026 — Beach, Cruise & Village Dance
+
+<div class="lh-content-body">
+
+<div class="lh-section">
+
+
+<div class="lh-text">
 Welcome to Susegad Nights — your friendly corner for Goa events, beaches, food, parties and nearby areas. For Dec 31, 2026, choose your midnight mood: a beachfront electronic party, a famous club night, a family dinner cruise, a psytrance season gathering, or a joyful village dance. Book early, carry ID, and plan your ride home before the countdown.
 
 ## 🎉 QUICK COMPARISON
@@ -38,7 +42,6 @@ Welcome to Susegad Nights — your friendly corner for Goa events, beaches, food
 
 🎉
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798734950052-sec0-img0-1_anjunadeep_thalassa.jpg" alt="1 anjunadeep thalassa" %}
 **Price:** final phase from ₹6,500, earlier phases sold out.**Time:** Dec 31, 2026, 4:00 p.m.–3:00 a.m. Area: Ashwem. Age: 21+; carry government ID.
 
 **Address:** Thalassa, Ashwem Beach, Mandrem, Goa, India.
@@ -57,7 +60,6 @@ Source:
 
 🎉
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798734950052-sec0-img1-2_titos_baga.jpg" alt="2 titos baga" %}
 **Price:** couple ₹3,000, stag ₹3,500, lady ₹1,000 cover.**Time:** Dec 31, 2026, 7:00 p.m.–3:00 a.m. Area: Baga.
 
 **Address:** Tito’s, Tito’s Lane, Baga, Goa, India.
@@ -76,7 +78,6 @@ Source:
 
 🎉
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798734950052-sec0-img2-3_paradise_cruise.jpg" alt="3 paradise cruise" %}
 **Price:** from ₹2,300; children under 5 free.**Time:** Dec 31, 2026, 9:30 p.m.–12:30 a.m. Area: Mandovi River, Panjim.
 
 **Address:** Paradise Cruises, Mandovi River, Panjim, Goa, India.
@@ -95,7 +96,6 @@ Source:
 
 🎉
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798734950052-sec0-img3-4_hilltop_vagator.jpg" alt="4 hilltop vagator" %}
 **Price:** season pass ₹8,999–₹39,999.**Time:** Dec 30, 2026–Jan 1, 2027. Area: Vagator.
 
 **Address:** Hilltop, Vagator, Goa, India.
@@ -114,7 +114,6 @@ Source:
 
 🎉
 
-{% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1798734950052-sec0-img4-5_crystal_ball_navelim.jpg" alt="5 crystal ball navelim" %}
 **Price:** early bird ₹500; tables ₹1,500–₹5,000, fees extra.**Time:** Dec 31, 2026, 10:00 p.m.–6:00 a.m. Area: Navelim, Salcete.
 
 **Address:** Blasco Executive Centre, Navelim, Salcete, Goa, India.
@@ -139,3 +138,10 @@ Source:
 - Alternate source:
 
 [https://www.goa.me/post/new-year-s-eve-in-goa-2026-big-parties-village-dances-and-quiet-midnights](https://www.goa.me/post/new-year-s-eve-in-goa-2026-big-parties-village-dances-and-quiet-midnights)
+</div>
+<div class="lh-clear"></div>
+</div>
+
+
+
+</div>
