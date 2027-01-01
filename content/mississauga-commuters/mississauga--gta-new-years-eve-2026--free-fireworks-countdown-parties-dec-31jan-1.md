@@ -4,7 +4,7 @@ title: "Mississauga & GTA New Year’s Eve 2026 ✨ Free Fireworks, Countdown Pa
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-mybv1x89-g9bgewiw"
-submission_id: "update-myd6wgwy-7xwhx7g6"
+submission_id: "update-mydczhm9-khy73952"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-myd6wgwy-7xwhx7g6"
 
 last_checked: "2026-12-31"
 valid_until: "2027-01-01"
-date: 2027-01-01T16:11:03.786Z
+date: 2027-01-01T19:01:22.331Z
 ---
 
 # Mississauga & GTA New Year’s Eve 2026 ✨ Free Fireworks, Countdown Parties Dec 31–Jan 1
@@ -28,9 +28,7 @@ date: 2027-01-01T16:11:03.786Z
 
 
 <div class="lh-text">
-# Mississauga & GTA New Year’s Eve 2026 ✨ Free Fireworks, Countdown Parties Dec 31–Jan 1
-
-# Mississauga & GTA New Year’s Eve 2026 ✨ Free Fireworks, Countdown Parties Dec 31–Jan 1
+#
 
 Last checked Dec 31, 2026 — Christmas is over, countdown mode is ON. 🎉
 
@@ -118,15 +116,10 @@ Maps — Distillery District:
 - Screenshot your route home before midnight.
 
 Happy New Year, Mississauga & GTA! 🎆
-</div>
-<div class="lh-clear"></div>
-</div>
 
-<div class="lh-section">
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/Tw3CIoOR6LM" allowfullscreen></iframe></div></div>
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/Tw3CIoOR6LM" title="YouTube video" allowfullscreen></iframe></div></div>
 
-<div class="lh-text">
-🎆 WATCH: TORONTO WATERFRONT NEW YEAR FIREWORKS — Jan. 1, 2027. Toronto waterfront fireworks and night walk by the CN Tower (Athir Canada, posted Jan. 1, 2027). Video title: 【4K】TORONTO New Year's Eve 2027 Waterfront Fireworks & Night Walk | CN Tower (January 2027)
+🎆 WATCH: TORONTO WATERFRONT NEW YEAR FIREWORKS — Jan. 1, 2027. Toronto waterfront fireworks and night walk by the CN Tower (Athir Canada, posted Jan. 1, 2027). Video title: 【4K】TORONTO New Year’s Eve 2027 Waterfront Fireworks & Night Walk | CN Tower (January 2027)
 </div>
 <div class="lh-clear"></div>
 </div>
