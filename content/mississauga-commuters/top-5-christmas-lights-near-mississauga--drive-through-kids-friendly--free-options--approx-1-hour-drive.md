@@ -4,7 +4,7 @@ title: "Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly
 condo: "mississauga-commuters"
 community_key: "comm-mississauga-commuters"
 page_key: "page-my3p2ufz-asamtj0a"
-submission_id: "update-mycbi6xb-xsyrzmef"
+submission_id: "update-myd74if4-a5r2s0sz"
 
 
 
@@ -17,7 +17,7 @@ submission_id: "update-mycbi6xb-xsyrzmef"
 
 last_checked: "2026-12-31"
 valid_until: "2026-12-26"
-date: 2027-01-01T01:32:09.627Z
+date: 2027-01-01T16:17:18.811Z
 ---
 
 # Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly & Free Options — Approx 1 to 1.5 Hour Drive
@@ -28,6 +28,8 @@ date: 2027-01-01T01:32:09.627Z
 
 
 <div class="lh-text">
+# Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly & Free Options — Approx 1 to 1.5 Hour Drive
+
 # Top 5 Christmas Lights Near Mississauga ✨ Drive-Through, Kids Friendly & Free Options — Approx 1 to 1.5 Hour Drive
 
 #
@@ -201,6 +203,15 @@ Last checked Dec 31, 2026.
 🎟️ What to book: buy Winter Fest, Casa Loma Holiday Lights and Toronto Zoo Glow in the Wild tickets online in advance — dates and times sell out.
 
 ✅ Check the source: recheck the official source link under each pick before you go, as dates, hours and prices can change. Last checked Dec 26, 2026.
+</div>
+<div class="lh-clear"></div>
+</div>
+
+<div class="lh-section">
+<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/8uQbP5vc8Vg" allowfullscreen></iframe></div></div>
+
+<div class="lh-text">
+🎆 WATCH: NIAGARA FALLS NEW YEAR'S EVE FIREWORKS — Dec. 31, 2026 / Jan. 1, 2027. 9 p.m. complete show welcoming 2027, for the Niagara Falls Winter Festival of Lights pick above (Moments With Naved, posted Dec. 31, 2026). Video title: NIAGARA FALLS NEW YEAR’S EVE FIREWORKS! 🎆🇨🇦 | 9 PM Complete Show Welcoming 2027
 </div>
 <div class="lh-clear"></div>
 </div>
