@@ -20,9 +20,13 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 
 ## stMarksCathedral
 
+
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795633018412-sec0-img0-st_marks.jpg" alt="st marks" %}
 
+
+
 {% include video-embed.html provider="youtube" id="veJzx8175-Q" title="Video" %}
+
 
 - Christmas programme 2026
 - Decorations from Mon Dec 1
@@ -30,11 +34,13 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 - Christmas Program & Parish Dinner
 - **DATE:** Thu Dec 24
 - **Christmas Day Cake Distribution**
-- **Reference:** [https://saintmarks.in/programs_celebrations](https://saintmarks.in/programs_celebrations)
+- **Reference:** [Official Details](https://saintmarks.in/programs_celebrations)
 
 ## christmasMarketAtTheRanch
 
+
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795633018412-sec0-img1-ranch_christmas_market.jpg" alt="ranch christmas market" %}
+
 
 **Venue:** Big Banyan Vineyard & Resort
 
@@ -42,11 +48,13 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 
 **Where:** Mysore Road — concerts: Thaikkudam Bridge Sat Dec 12, 6 PM; Raghu Dixit Project Sun Dec 27, 6 PM.
 
-**Reference:** [https://highape.com/bangalore/events/christmas-market-at-ranch-big-banyan-vineyard–resort-N5k2L2pQWd](https://highape.com/bangalore/events/christmas-market-at-ranch-big-banyan-vineyard--resort-N5k2L2pQWd)
+**Reference:** [Official Details](https://highape.com/bangalore/events/christmas-market-at-ranch-big-banyan-vineyard--resort-N5k2L2pQWd)
 
 ## phoenixFestival2026
 
+
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795633018412-sec0-img2-phoenix_festival.jpg" alt="phoenix festival" %}
+
 
 **Venue:** **Phoenix Mall of Asia** — Oct–Dec 2026
 
@@ -57,21 +65,25 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 - Gajendra Verma Sat Dec 19 — mall entry free
 - concerts **ticketed**.
 
-**Reference:** [https://events.phoenixmallofasia.com/phoenix-festival-2026/](https://events.phoenixmallofasia.com/phoenix-festival-2026/)
+**Reference:** [Official Details](https://events.phoenixmallofasia.com/phoenix-festival-2026/)
 
 ## carolsInTheCityBangaloreMenAndCappellaBangalore
 
+
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795633018412-sec0-img3-carols_in_the_city.jpg" alt="carols in the city" %}
+
 
 **When:** Sun Dec 13, 7:00–8:30 PM
 
 **Venue:** Prestige Centre for Performing Arts, Kanakapura Road — **ticketed**, see the ticket page for prices.
 
-**Reference:** [https://pcpa.co.in/pages/a-story-about-the-son-of-the-god-of-sun](https://pcpa.co.in/pages/a-story-about-the-son-of-the-god-of-sun)
+**Reference:** [Official Details](https://pcpa.co.in/pages/a-story-about-the-son-of-the-god-of-sun)
 
 ## sundaySoulSanteXMasEdition2026
 
+
 {% include media-figure.html src="https://pub-b0e952c65fd94549b83646f95f2b354b.r2.dev/update-1795633018412-sec0-img4-soul_sante.jpg" alt="soul sante" %}
+
 
 **When:** Sun Dec 20, 11:00 AM–10:00 PM
 
@@ -82,7 +94,7 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 - Ultimate (20) ₹5,999
 - under 5 and seniors **free**.
 
-**Reference:** [https://www.sundaysoulsante.com/event-details/xmas-edition-2026](https://www.sundaysoulsante.com/event-details/xmas-edition-2026)
+**Reference:** [Official Details](https://www.sundaysoulsante.com/event-details/xmas-edition-2026)
 
 ## bangaloreShoppingFestival2026
 
@@ -90,7 +102,7 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 
 **Where:** National College Ground, Basavanagudi — 300+ stalls.
 
-**Reference:** [https://www.eventz.co.in/events-list/bangalore-shopping-festival-2026](https://www.eventz.co.in/events-list/bangalore-shopping-festival-2026)
+**Reference:** [Official Details](https://www.eventz.co.in/events-list/bangalore-shopping-festival-2026)
 
 ## candlelightOpenAir
 
@@ -100,4 +112,4 @@ The most beautiful **Christmas places** and events in **Bangalore** for the **20
 
 **Where:** UB City Amphitheatre, Vittal Mallya Road — ₹1,499 (Premium front row).
 
-**Reference:** [https://liveyourcity.com/m/777230](https://liveyourcity.com/m/777230)
+**Reference:** [Official Details](https://liveyourcity.com/m/777230)

@@ -18,17 +18,13 @@ submission_id: "update-mycbfwf6-vfu5rpq2"
 last_checked: "2026-11-28"
 
 date: 2027-01-01T01:30:22.967Z
+content_type: wiki
+community: "stock-market-investors"
+last_verified: 2026-12-05
+summary: "Bluechip Portfolios - Top 10 Large Stocks Down 35-55% in the Last 12 Months"
 ---
 
-# Bluechip Portfolios - Top 10 Large Stocks Down 35-55% in the Last 12 Months
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-**1 of 3**
+## 1 of 3
 
 **Last checked**: Nov 28, 2026.
 
@@ -47,21 +43,14 @@ Prices change daily. Check the live price before you act.
 - **Netflix (NFLX)** -44.12% 🔴 ▼ — 5-day -5.2%
 - **Oracle (ORCL)** -43.75% 🟢 ▲ — 5-day +8.85%
 
-**- Nike (NKE)** -40.80% 🟢 ▲ — 1-month +2.29%
+- **Nike (NKE)** -40.80% 🟢 ▲ — 1-month +2.29%
 
 - **Service Now (NOW)**-39.88% 🔴 ▼ — 5-day -0.11%, 1-month -31.18%
 - **PDD Holdings (PDD)** -39.69% 🔴 ▼ — 5-day -5.93%
 
-**- Trip.com (TCOM)** -39.50% 🟢 ▲ — 1-month +9.14%
+- **Trip.com (TCOM)** -39.50% 🟢 ▲ — 1-month +9.14%
 
 - **Alibaba (BABA)** -38.63% 🔴 ▼ — 5-day -12.67%
 - **Robinhood (HOOD)** -36.44% 🔴 ▼ — Fri -4.29%
 
-**- Zscaler (ZS)** -35.73% 🔴 ▼ — 5-day -5.6%
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
+- **Zscaler (ZS)** -35.73% 🔴 ▼ — 5-day -5.6%

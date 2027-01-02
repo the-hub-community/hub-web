@@ -38,6 +38,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || github.ref }}
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
@@ -88,3 +89,32 @@ jobs:
             git diff --cached --quiet || git commit -m "chore(wiki): auto-format pushed content pages [skip ci]"
             git push
           }
+      - name: Commit same-repository PR formatting
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- content _pros
+          [ -d marketplace ] && git add -A -- marketplace
+          [ -d _posts ] && git add -A -- _posts
+          git diff --cached --quiet || {
+            git commit -m "chore(wiki): auto-format PR content pages [skip ci]"
+            git push origin "HEAD:${PR_BRANCH}"
+          }
+      - name: Report fork PR formatting diff
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          {
+            echo "## Wiki formatting changes"
+            echo
+            if git diff --quiet; then
+              echo "No formatting changes needed."
+            else
+              echo '```diff'
+              git --no-pager diff --no-ext-diff --unified=3
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

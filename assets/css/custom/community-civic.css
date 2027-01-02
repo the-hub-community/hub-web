@@ -576,3 +576,65 @@ button, input, select, textarea { font: inherit; }
 .amcss > :last-child {
   margin-bottom: 0;
 }
+
+.wiki-map-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--civic-border);
+  border-radius: 999px;
+  background: #f5f8f6;
+  color: var(--civic-cobalt);
+  padding: 5px 10px;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.wiki-map-link:hover,
+.wiki-map-link:focus-visible {
+  border-color: var(--civic-cobalt);
+  background: var(--civic-cobalt);
+  color: #fff;
+  outline: none;
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+
+.festival-card {
+  min-width: 0;
+  border: 1px solid var(--civic-border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 16px;
+}
+
+.festival-card__date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 18px;
+  color: var(--civic-muted);
+  font-size: .8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.festival-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.festival-card__description {
+  margin: 0;
+  color: var(--civic-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}

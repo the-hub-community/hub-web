@@ -18,78 +18,183 @@ submission_id: "update-mydd4sei-ju3s6zht"
 last_checked: "2026-12-30"
 valid_until: "2027-01-01"
 date: 2027-01-01T19:05:29.558Z
+content_type: wiki
+community: "bangalore-living"
+last_verified: 2026-12-05
+summary: "Countdown Mode On 🎆 Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Open Air & Family Friendly"
 ---
 
-# Countdown Mode On 🎆 Top 5 New Year Eve Parties Dec 31, 2026 — Rooftop, Open Air & Family Friendly
-
-<div class="lh-content-body">
-
-<div class="lh-section">
-
-
-<div class="lh-text">
-# Five ways to ring in Dec 31, 2026 — a rooftop DJ night, a big open-air party, a carnival-style celebration, a hotel party and a family-friendly bhajan clubbing night. Prices can rise as Dec 31 approaches, so book early. Check police closing rules before you go, as closing times can change.
 Last checked: Dec 26, 2026
 
-1. HIGH ULTRA LOUNGE — SHERATON GRAND BRIGADE GATEWAY
+<div class="festival-grid">
 
-## 🎉 Rooftop with DJ Suketu | ₹4,499 woman / ₹5,999 man / ₹8,999 couple, incl. taxes, food & beverages | Dec 31, 2026, 8 p.m.–1 a.m. | Brigade Gateway, Rajajinagar
+<article class="festival-card">
 
-## Address: High Ultra Lounge, Sheraton Grand, Brigade Gateway, 26/1 Dr Rajkumar Road, Rajajinagar, Bengaluru
+<p class="festival-card__date">Dec 31, 2026, 8 p.m.–1 a.m.</p>
 
-Google Maps: [https://www.google.com/maps/search/?api=1&query=High+Ultra+Lounge+Sheraton+Grand+Brigade+Gateway+Bengaluru](https://www.google.com/maps/search/?api=1&query=High+Ultra+Lounge+Sheraton+Grand+Brigade+Gateway+Bengaluru)
+<h3>High Ultra Lounge — Sheraton Grand Brigade Gateway</h3>
 
-Apple Maps: [https://maps.apple.com/?q=High+Ultra+Lounge+Sheraton+Grand+Brigade+Gateway+Bengaluru](https://maps.apple.com/?q=High+Ultra+Lounge+Sheraton+Grand+Brigade+Gateway+Bengaluru)
+<div class="festival-card__description">
 
-Source: [https://in.bookmyshow.com/events/new-year-s-2027-dj-suketu-live-at-sheraton-grand/ET00525728](https://in.bookmyshow.com/events/new-year-s-2027-dj-suketu-live-at-sheraton-grand/ET00525728)
+<ul>
 
-## 2. NOVALAND — MANPHO CONVENTION CENTRE, NEAR MANYATA
+<li>₹4,499 woman / ₹5,999 man / ₹8,999 couple, incl. taxes, food & beverages</li>
 
-## 🎉 Big open-air party | GA single ₹1,199 · kids ₹799 | Dec 31, 2026, 6 p.m.–1 a.m. | Near Manyata Tech Park, Nagavara
+<li>Source: <a href="https://in.bookmyshow.com/events/new-year-s-2027-dj-suketu-live-at-sheraton-grand/ET00525728">BookMyShow</a></li>
 
-## Address: Manpho Convention Centre, Thanisandra Main Road, near Manyata Tech Park, Nagavara, Bengaluru
+<li>Address: High Ultra Lounge, Sheraton Grand, Brigade Gateway, 26/1 Dr Rajkumar Road, Rajajinagar, Bengaluru</li>
 
-Google Maps: [https://www.google.com/maps/search/?api=1&query=Manpho+Convention+Centre+near+Manyata+Tech+Park+Bengaluru](https://www.google.com/maps/search/?api=1&query=Manpho+Convention+Centre+near+Manyata+Tech+Park+Bengaluru)
+<li>Location: Brigade Gateway, Rajajinagar</li>
 
-Apple Maps: [https://maps.apple.com/?q=Manpho+Convention+Centre+near+Manyata+Tech+Park+Bengaluru](https://maps.apple.com/?q=Manpho+Convention+Centre+near+Manyata+Tech+Park+Bengaluru)
+<li><a class="wiki-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=High+Ultra+Lounge+Sheraton+Grand+Brigade+Gateway+Bengaluru">Google Maps</a></li>
 
-Source: [https://allevents.in/bangalore/new-year](https://allevents.in/bangalore/new-year)
+<li><a class="wiki-map-link" href="https://maps.apple.com/?q=High+Ultra+Lounge+Sheraton+Grand+Brigade+Gateway+Bengaluru">Apple Maps</a></li>
 
-## 3. CHAPTER 27 — THE YARD, WHITEFIELD
+</ul>
 
-## 🎉 Carnival-style party | female ₹1,999 · male ₹2,499 · couple ₹3,999 · kids ₹499 | Dec 31, 2026, 8 p.m.–12:45 a.m. | Whitefield
+</div>
 
-**Address:** Chapter 27, The Yard, Whitefield, Bengaluru
+</article>
 
-Google Maps: [https://www.google.com/maps/search/?api=1&query=Chapter+27+The+Yard+Whitefield+Bengaluru](https://www.google.com/maps/search/?api=1&query=Chapter+27+The+Yard+Whitefield+Bengaluru)
+</div>
 
-Apple Maps: [https://maps.apple.com/?q=Chapter+27+The+Yard+Whitefield+Bengaluru](https://maps.apple.com/?q=Chapter+27+The+Yard+Whitefield+Bengaluru)
+## Rooftop with DJ Suketu
 
-Source: [https://luru.life/bangalore/new-years-eve/theatre](https://luru.life/bangalore/new-years-eve/theatre)
+<div class="festival-grid">
 
-## 4. AURA — COURTYARD BY MARRIOTT, BELLANDUR
+<article class="festival-card">
 
-## 🎉 Hotel party | female ₹4,999 · male ₹5,999 · couple ₹8,999 · kids ₹2,499 | Dec 31, 2026, 8 p.m.–1 a.m. | Bellandur, Outer Ring Road
+<p class="festival-card__date">Dec 31, 2026, 6 p.m.–1 a.m.</p>
 
-**Address:** Aura, Courtyard by Marriott, Marathahalli–Sarjapur Outer Ring Road, Bellandur, Bengaluru
+<h3>Novaland — Manpho Convention Centre, Near Manyata</h3>
 
-Google Maps: [https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Bellandur+Outer+Ring+Road+Bengaluru](https://www.google.com/maps/search/?api=1&query=Courtyard+by+Marriott+Bellandur+Outer+Ring+Road+Bengaluru)
+<div class="festival-card__description">
 
-Apple Maps: [https://maps.apple.com/?q=Courtyard+by+Marriott+Bellandur+Outer+Ring+Road+Bengaluru](https://maps.apple.com/?q=Courtyard+by+Marriott+Bellandur+Outer+Ring+Road+Bengaluru)
+<ul>
 
-Source: [https://luru.life/bangalore/new-years-eve/theatre](https://luru.life/bangalore/new-years-eve/theatre)
+<li>GA single ₹1,199 · kids ₹799</li>
 
-## 5. NEW YEAR BHAJAN CLUBBING — MLR CONVENTION CENTRE
+<li>Source: <a href="https://allevents.in/bangalore/new-year">AllEvents</a></li>
 
-## 🎉 Family-friendly, no-alcohol vibe | ₹899–₹1,999 | Dec 31, 2026, 7 p.m. | MLR Convention Centre, JP Nagar
+<li>Address: Manpho Convention Centre, Thanisandra Main Road, near Manyata Tech Park, Nagavara, Bengaluru</li>
 
-**Address:** MLR Convention Centre, Brigade Millennium Campus, 7th Phase, JP Nagar, Bengaluru
+<li>Location: Near Manyata Tech Park, Nagavara</li>
 
-Google Maps: [https://www.google.com/maps/search/?api=1&query=MLR+Convention+Centre+JP+Nagar+Bengaluru](https://www.google.com/maps/search/?api=1&query=MLR+Convention+Centre+JP+Nagar+Bengaluru)
+<li><a class="wiki-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Manpho+Convention+Centre+near+Manyata+Tech+Park+Bengaluru">Google Maps</a></li>
 
-Apple Maps: [https://maps.apple.com/?q=MLR+Convention+Centre+JP+Nagar+Bengaluru](https://maps.apple.com/?q=MLR+Convention+Centre+JP+Nagar+Bengaluru)
+<li><a class="wiki-map-link" href="https://maps.apple.com/?q=Manpho+Convention+Centre+near+Manyata+Tech+Park+Bengaluru">Apple Maps</a></li>
 
-Source: [https://allevents.in/bangalore/new-year](https://allevents.in/bangalore/new-year)
+</ul>
+
+</div>
+
+</article>
+
+</div>
+
+## Big open-air party
+
+<div class="festival-grid">
+
+<article class="festival-card">
+
+<p class="festival-card__date">Dec 31, 2026, 8 p.m.–12:45 a.m.</p>
+
+<h3>Chapter 27 — The Yard, Whitefield</h3>
+
+<div class="festival-card__description">
+
+<ul>
+
+<li>female ₹1,999 · male ₹2,499 · couple ₹3,999 · kids ₹499</li>
+
+<li>Source: <a href="https://luru.life/bangalore/new-years-eve/theatre">Luru Life</a></li>
+
+<li>Address: Chapter 27, The Yard, Whitefield, Bengaluru</li>
+
+<li>Location: Whitefield</li>
+
+<li><a class="wiki-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chapter+27+The+Yard+Whitefield+Bengaluru">Google Maps</a></li>
+
+<li><a class="wiki-map-link" href="https://maps.apple.com/?q=Chapter+27+The+Yard+Whitefield+Bengaluru">Apple Maps</a></li>
+
+</ul>
+
+</div>
+
+</article>
+
+</div>
+
+## Carnival-style party
+
+<div class="festival-grid">
+
+<article class="festival-card">
+
+<p class="festival-card__date">Dec 31, 2026, 8 p.m.–1 a.m.</p>
+
+<h3>Aura — Courtyard By Marriott, Bellandur</h3>
+
+<div class="festival-card__description">
+
+<ul>
+
+<li>female ₹4,999 · male ₹5,999 · couple ₹8,999 · kids ₹2,499</li>
+
+<li>Source: <a href="https://luru.life/bangalore/new-years-eve/theatre">Luru Life</a></li>
+
+<li>Address: Aura, Courtyard by Marriott, Marathahalli–Sarjapur Outer Ring Road, Bellandur, Bengaluru</li>
+
+<li>Location: Bellandur, Outer Ring Road</li>
+
+<li><a class="wiki-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Courtyard+by+Marriott+Bellandur+Outer+Ring+Road+Bengaluru">Google Maps</a></li>
+
+<li><a class="wiki-map-link" href="https://maps.apple.com/?q=Courtyard+by+Marriott+Bellandur+Outer+Ring+Road+Bengaluru">Apple Maps</a></li>
+
+</ul>
+
+</div>
+
+</article>
+
+</div>
+
+## Hotel party
+
+<div class="festival-grid">
+
+<article class="festival-card">
+
+<p class="festival-card__date">Dec 31, 2026, 7 p.m.</p>
+
+<h3>New Year Bhajan Clubbing — MLR Convention Centre</h3>
+
+<div class="festival-card__description">
+
+<ul>
+
+<li>₹899–₹1,999</li>
+
+<li>Source: <a href="https://allevents.in/bangalore/new-year">AllEvents</a></li>
+
+<li>Address: MLR Convention Centre, Brigade Millennium Campus, 7th Phase, JP Nagar, Bengaluru</li>
+
+<li>Location: MLR Convention Centre, JP Nagar</li>
+
+<li><a class="wiki-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=MLR+Convention+Centre+JP+Nagar+Bengaluru">Google Maps</a></li>
+
+<li><a class="wiki-map-link" href="https://maps.apple.com/?q=MLR+Convention+Centre+JP+Nagar+Bengaluru">Apple Maps</a></li>
+
+</ul>
+
+</div>
+
+</article>
+
+</div>
+
+## Family-friendly, no-alcohol vibe
 
 ## QUICK PICKS
 
@@ -108,13 +213,8 @@ Source: [https://allevents.in/bangalore/new-year](https://allevents.in/bangalore
 
 Last checked: Dec 30, 2026
 
-<div class="lh-align-center"><div class="lh-video-container"><iframe src="https://www.youtube.com/embed/cquFXjgEKQU" title="YouTube video" allowfullscreen></iframe></div></div>
+
+{% include video-embed.html provider="youtube" id="cquFXjgEKQU" title="Video" %}
+
 
 🎆 WATCH: BENGALURU NEW YEAR 2027 FIREWORKS — Jan. 1, 2027. Midnight fireworks at Forum South Bengaluru (kriz, posted Jan. 1, 2027). Video title: 🎆 New Year 2027 Celebration & Midnight Fireworks | Forum South Bengaluru ❤️
-</div>
-<div class="lh-clear"></div>
-</div>
-
-
-
-</div>
