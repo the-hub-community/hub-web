@@ -1222,7 +1222,6 @@
     let list = posts.filter((post) =>
       matchesHubScope(post) &&
       (!savedOnly || post.saved) &&
-      (activeCategory || activeType === "deals" || (post.type !== "wiki" && post.category !== "deals")) &&
       (!activeCategory || categoryForFeed(post) === activeCategory) &&
       (!activeCity || post.city === activeCity),
     );
